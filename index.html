@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Anthropic Built Seven Product Lines on Top of Its AI Models (2023–2026)</title>
+<style>
+  :root {
+    --bg: #FAF9F7;
+    --card: #FFFFFF;
+    --surface: #F8FAFC;
+    --warm: #FDF6F2;
+    --warm-border: #F1DDD3;
+    --border: #E2E8F0;
+    --ink: #0F172A;
+    --body: #334155;
+    --muted: #64748B;
+    --navy: #1E293B;
+    --blue: #2563EB;
+    --orange: #D97757;
+    --orange-dark: #C2410C;
+    --purple: #7C3AED;
+    --green: #059669;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+    --shadow-md: 0 6px 20px rgba(15,23,42,.08);
+    --shadow-lg: 0 16px 40px rgba(15,23,42,.16);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.48; -webkit-font-smoothing: antialiased; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* Sticky Top Nav */
+  .topbar { position: sticky; top: 0; z-index: 40; background: rgba(250,249,247,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .topbar-inner { max-width: 1280px; margin: 0 auto; padding: 11px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; letter-spacing: -.02em; }
+  .brand-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .brand-sub { font-size: 11.5px; color: var(--muted); }
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-btn { border: 1px solid var(--border); background: var(--card); color: var(--body); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: all .15s; display: inline-flex; align-items: center; gap: 6px; }
+  .nav-btn:hover { border-color: #CBD5E1; color: var(--ink); }
+  .nav-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .nav-btn.highlight { border-color: var(--warm-border); background: var(--warm); color: var(--orange-dark); }
+  .nav-btn.highlight.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+  /* Views */
+  .view { display: none; padding: 26px 0 64px; }
+  .view.active { display: block; }
+
+  /* Hero Headers */
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--orange-dark); background: var(--warm); border: 1px solid var(--warm-border); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  h1.hero-title { margin: 0 0 8px; font-size: 27px; line-height: 1.18; letter-spacing: -.02em; color: var(--ink); }
+  .hero-sub { margin: 0 0 18px; font-size: 15px; color: var(--body); max-width: 920px; }
+
+  /* Switcher Bar inside Product Lines */
+  .pl-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 10px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .pl-pill { border: 1px solid var(--border); background: var(--surface); color: var(--body); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: all .15s; }
+  .pl-pill:hover { border-color: #94A3B8; color: var(--ink); background: #fff; }
+  .pl-pill.active { color: #fff; border-color: transparent; box-shadow: var(--shadow-sm); }
+  .pl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .pl-pill.active .pl-dot { background: #fff !important; }
+
+  /* Stage Strip */
+  .stage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stage-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-sm); border-top: 4px solid var(--navy); }
+  .stage-card.s24 { border-top-color: var(--blue); }
+  .stage-card.s25 { border-top-color: var(--orange); background: #FFFBF8; }
+  .stage-card.s26 { border-top-color: var(--purple); }
+  .stage-yr { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .stage-card.s25 .stage-yr { color: var(--orange-dark); }
+  .stage-title { font-size: 15px; font-weight: 700; margin: 4px 0 4px; color: var(--ink); }
+  .stage-q { font-size: 12.5px; font-style: italic; color: var(--body); }
+  .stage-desc { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+  /* Cards & Controls */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0; }
+  .card-note { font-size: 12px; color: var(--muted); }
+
+  /* Filter & Sub-tab Controls */
+  .seg-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .seg-group { display: inline-flex; flex-wrap: wrap; gap: 5px; background: #F1F5F9; padding: 4px; border-radius: 999px; }
+  .seg-btn { border: none; background: transparent; color: var(--body); font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; transition: all .15s; }
+  .seg-btn.active { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+  /* SVG Containers */
+  .svg-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+  svg.chart { display: block; width: 100%; min-width: 980px; height: auto; }
+  .ov-node, .tl-node, .comp-node { cursor: pointer; transition: opacity .14s; }
+  .ov-node:hover, .tl-node:hover, .comp-node:hover { opacity: .82; }
+  .lane-explore { cursor: pointer; }
+  .lane-explore:hover rect { fill: #FFF4EC; stroke: #D97757; }
+  .lane-explore:hover text { fill: #C2410C; }
+
+  /* Legend row */
+  .legend-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 12px; color: var(--body); margin-top: 10px; }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+  /* Takeaway Banner */
+  .takeaway { background: var(--navy); color: #F8FAFC; border-radius: var(--radius); padding: 20px 24px; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .takeaway-kicker { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #FDBA74; }
+  .takeaway p { margin: 0; font-size: 14px; color: #E2E8F0; max-width: 960px; }
+  .takeaway-q { font-size: 15px; font-weight: 700; color: #FFFFFF; margin-top: 4px; }
+
+  /* Parallel Matrix */
+  .matrix-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .matrix-table th, .matrix-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .matrix-table th { background: var(--surface); font-size: 12px; font-weight: 700; color: var(--ink); }
+  .matrix-table td.row-label { font-weight: 700; color: var(--ink); background: var(--surface); width: 175px; }
+  .matrix-hl { background: var(--warm); }
+
+  /* Turning-point before/after */
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ba-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface); }
+  .ba-box.after { background: var(--warm); border-color: var(--warm-border); }
+  .ba-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; color: var(--muted); }
+  .ba-box.after .ba-label { color: var(--orange-dark); }
+  .ba-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--body); }
+  .ba-list li { margin-bottom: 4px; }
+
+  /* Launch Table */
+  .launch-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .launch-table th { background: var(--surface); border-bottom: 2px solid var(--border); text-align: left; padding: 10px 12px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .launch-table td { border-bottom: 1px solid var(--border); padding: 12px; vertical-align: top; color: var(--body); }
+  .launch-table tr:hover td { background: #FAFAF9; }
+  .launch-table tr.is-turning td { background: #FFFBF7; }
+  .badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; letter-spacing: .03em; text-transform: uppercase; }
+  .b-measured { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .b-implication { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+  .b-turn { background: var(--warm); color: var(--orange-dark); border: 1px solid var(--warm-border); margin-left: 4px; }
+
+  /* Comp Stages */
+  .comp-stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .cs-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+  .cs-box.mid { background: var(--warm); border-color: var(--warm-border); }
+  .cs-yr { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .cs-box.mid .cs-yr { color: var(--orange-dark); }
+  .cs-t { font-size: 14px; font-weight: 700; margin: 3px 0; color: var(--ink); }
+  .cs-d { font-size: 12.5px; color: var(--body); }
+
+  /* Strategy Reflection Checklist */
+  .check-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .check-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13.5px; cursor: pointer; }
+  .check-item input { margin-top: 3px; accent-color: var(--orange); width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* Self-Assessment Radar Layout */
+  .assess-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+  .slider-row { display: grid; grid-template-columns: 165px 1fr 44px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12.5px; }
+  .slider-row label { font-weight: 600; color: var(--ink); }
+  .slider-row input[type=range] { width: 100%; accent-color: var(--orange); }
+  .slider-val { text-align: right; font-weight: 700; color: var(--orange-dark); font-variant-numeric: tabular-nums; }
+  .gap-card { border: 1px solid var(--warm-border); background: var(--warm); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+  .gap-title { font-size: 13px; font-weight: 800; color: var(--orange-dark); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+
+  /* Detail Inspector Drawer */
+  .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.28); z-index: 60; display: none; justify-content: flex-end; }
+  .drawer-backdrop.open { display: flex; }
+  .drawer { width: 440px; max-width: 92vw; background: #fff; height: 100%; overflow-y: auto; padding: 22px 24px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 14px; }
+  .drawer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .drawer-close { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; }
+  .drawer-section { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+  .drawer-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 4px; }
+  .drawer-v { font-size: 13.5px; color: var(--body); }
+  .drawer-cta { background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 600; width: 100%; }
+
+  /* Footer */
+  .footer-bar { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 920px) {
+    .stage-grid, .comp-stages, .ba-grid, .assess-grid { grid-template-columns: 1fr; }
+    .slider-row { grid-template-columns: 120px 1fr 38px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">A7</div>
+      <div>
+        <div class="brand-title">Anthropic Product Evolution Study (2023–2026)</div>
+        <div class="brand-sub">Foundation Models + All 7 Product Lines &amp; Competitive Maps</div>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Primary Views">
+      <button class="nav-btn active" data-view="overview" id="nav-overview">Overview (8 Lanes)</button>
+      <button class="nav-btn" data-view="pl" id="nav-pl">Product Lines (01–07)</button>
+      <button class="nav-btn highlight" data-view="assess" id="nav-assess">&#9733; Locate Your Product</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== VIEW 1: OVERVIEW ===================== -->
+  <section class="view active" id="view-overview">
+    <div class="eyebrow">Overview &middot; 8-Lane Portfolio Trajectory</div>
+    <h1 class="hero-title">How Anthropic Built Seven Product Lines on Top of Its AI Models</h1>
+    <p class="hero-sub">2025 marked the turning point: Anthropic expanded into coding agents, industry-specific suites, and browser automation while continuously upgrading its models and core apps. Click any milestone to inspect it, or click <b>Explore &rarr;</b> on any of the 7 product lines.</p>
+
+    <div class="stage-grid">
+      <div class="stage-card">
+        <div class="stage-yr">2023</div>
+        <div class="stage-title">Launch models and chat</div>
+        <div class="stage-q">&ldquo;Can AI answer my questions?&rdquo;</div>
+        <div class="stage-desc">Claude 1 &amp; 2, API, Bedrock, Pro ($20), RSP v1.0</div>
+      </div>
+      <div class="stage-card s24">
+        <div class="stage-yr">2024</div>
+        <div class="stage-title">Work with user information</div>
+        <div class="stage-q">&ldquo;Can AI understand my work?&rdquo;</div>
+        <div class="stage-desc">Claude 3/3.5, Artifacts &amp; Projects, MCP open-sourced</div>
+      </div>
+      <div class="stage-card s25">
+        <div class="stage-yr">2025 &middot; Turning Point</div>
+        <div class="stage-title">Let AI complete tasks</div>
+        <div class="stage-q">&ldquo;Can AI do the work for me?&rdquo;</div>
+        <div class="stage-desc">3 new lines launch: Claude Code (Feb), Verticals (Apr), Browser Agents (Aug)</div>
+      </div>
+      <div class="stage-card s26">
+        <div class="stage-yr">2026 (to Dec 15)</div>
+        <div class="stage-title">Bring work into one place</div>
+        <div class="stage-q">&ldquo;Can AI manage more of my work?&rdquo;</div>
+        <div class="stage-desc">Cowork &amp; Design &rarr; Chat, Managed Agents, Marketplace, Glasswing</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Interactive 8-Lane Product Launch Timeline (Mar 2023 – Dec 2026)</h2>
+          <div class="card-note">Color = strategic role &middot; Marker size = strategic importance &middot; All 7 product lines (01–07) link directly to full deep-dives</div>
+        </div>
+        <div class="seg-group" id="ov-filter-group">
+          <button class="seg-btn active" data-filter="all">All Milestones</button>
+          <button class="seg-btn" data-filter="turning">Turning Points Only</button>
+          <button class="seg-btn" data-filter="major">Turning + Major</button>
+        </div>
+      </div>
+
+      <div class="svg-wrap" id="ov-svg-container"></div>
+
+      <div class="legend-bar">
+        <span class="leg-item"><span class="swatch" style="background:#1E293B"></span> Underlying Tech (Models)</span>
+        <span class="leg-item"><span class="swatch" style="background:#2563EB"></span> Core Products (01, 02)</span>
+        <span class="leg-item"><span class="swatch" style="background:#D97757"></span> Task &amp; Industry Lines (03, 04, 06, 07)</span>
+        <span class="leg-item"><span class="swatch" style="background:#7C3AED"></span> Security &amp; Governance (05)</span>
+        <span style="margin-left:auto; color:var(--muted); font-size:11.5px;">Large ring = Turning Point &middot; Medium = Major &middot; Small = Update</span>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-kicker">What Product Leaders Can Learn</div>
+      <p>Anthropic continued improving its underlying models and core workspaces (2023–2024) as it prepared to enter new categories. Starting in February 2025, it compounded those same primitives—context, tool use, and MCP—into dedicated products for developers, professions, and regulated industries.</p>
+      <div class="takeaway-q">Which capabilities has your product already developed that could support an entirely new product line?</div>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 2: UNIFIED PRODUCT LINES (01–07) ===================== -->
+  <section class="view" id="view-pl">
+    <div class="pl-switcher" id="pl-switcher" aria-label="Product Line Selector"></div>
+
+    <div class="eyebrow" id="pl-eyebrow">Product Line</div>
+    <h1 class="hero-title" id="pl-hero-title"></h1>
+    <p class="hero-sub" id="pl-hero-sub"></p>
+
+    <div class="seg-row">
+      <div class="seg-group" id="pl-subtabs">
+        <button class="seg-btn active" data-subtab="evol">1. Evolution &amp; User Problems</button>
+        <button class="seg-btn" data-subtab="comp">2. Competitive Landscape</button>
+        <button class="seg-btn" data-subtab="lesson">3. Strategy Lesson &amp; Checklist</button>
+      </div>
+      <div id="pl-zoom-wrap" style="display:none; align-items:center; gap:8px;">
+        <span class="card-note" id="pl-zoom-label">Timeline Scale:</span>
+        <div class="seg-group" id="pl-zoom-toggle">
+          <button class="seg-btn active" data-zoom="full" id="zoom-btn-full">Full Timeline</button>
+          <button class="seg-btn" data-zoom="focus" id="zoom-btn-focus">Zoom Focal Window</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBTAB: EVOLUTION -->
+    <div id="subtab-evol">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" id="pl-tl-title">Launch Timeline</h2>
+            <div class="card-note" id="pl-tl-note">Click any milestone node to inspect user problem, shipped product, and evidence classification</div>
+          </div>
+        </div>
+        <div class="svg-wrap" id="pl-tl-svg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" id="pl-mat-title">Parallel Evolution Trajectories (2023–2026)</h2>
+            <div class="card-note">Read across rows to see how capabilities, monetization/reach, and user value propositions developed together</div>
+          </div>
+        </div>
+        <table class="matrix-table" id="pl-matrix"></table>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" id="pl-spot-title">Strategic Turning Point</h2>
+            <div class="card-note" id="pl-spot-note">The single shift that redefined the customer job in this product line</div>
+          </div>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-box">
+            <div class="ba-label" id="pl-before-lbl">Before</div>
+            <ul class="ba-list" id="pl-before-list"></ul>
+          </div>
+          <div class="ba-box after">
+            <div class="ba-label" id="pl-after-lbl">After</div>
+            <ul class="ba-list" id="pl-after-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Launch-by-Launch Problem Solving Evidence</h2>
+            <div class="card-note">Measured facts are strictly separated from strategic implications</div>
+          </div>
+          <div class="seg-group" id="pl-table-filters"></div>
+        </div>
+        <table class="launch-table">
+          <thead>
+            <tr>
+              <th style="width:170px">Product Launch</th>
+              <th style="width:230px">What Problem Did Users Face?</th>
+              <th style="width:240px">What Did Anthropic Build?</th>
+              <th>Why Did It Matter? (Evidence Separated)</th>
+            </tr>
+          </thead>
+          <tbody id="pl-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SUBTAB: COMPETITIVE -->
+    <div id="subtab-comp" style="display:none;">
+      <div class="card" style="background:var(--warm); border-color:var(--warm-border);">
+        <h2 class="card-title" id="comp-headline" style="font-size:19px;"></h2>
+        <p id="comp-sub" style="margin:6px 0 0; font-size:13.5px; color:var(--body);"></p>
+      </div>
+
+      <div class="comp-stages" id="comp-stages"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" id="comp-chart-title">Competitive Sequence Timeline</h2>
+            <div class="card-note">Click ANY Anthropic or competitor pill to inspect launch evidence, sequence gap, and caveats</div>
+          </div>
+        </div>
+        <div class="svg-wrap" id="comp-svg-container"></div>
+        <div class="legend-bar">
+          <span class="leg-item"><span class="swatch" style="background:#D97757"></span> Anthropic Strategic Move</span>
+          <span class="leg-item"><span class="swatch" style="background:#2563EB"></span> Direct Rival Response / Comparable Launch</span>
+          <span class="leg-item"><span class="swatch" style="background:#94A3B8"></span> Prior Market / Ecosystem Context</span>
+        </div>
+      </div>
+
+      <div class="card" id="comp-caveats-card">
+        <h2 class="card-title" id="comp-caveats-title">Measured Competitive Standing &amp; Honest Caveats</h2>
+        <div id="comp-caveats-body" style="font-size:13.5px; color:var(--body); margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <!-- SUBTAB: STRATEGY LESSON & CHECKLIST -->
+    <div id="subtab-lesson" style="display:none;">
+      <div class="takeaway" style="margin-top:0;">
+        <div class="takeaway-kicker" id="lesson-kicker">What Product Leaders Can Learn</div>
+        <p id="lesson-body"></p>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h2 class="card-title" id="lesson-q-title">Apply This Lesson to Your Own Product</h2>
+        <div class="card-note">Check off the strategic audits you want to bring into your next roadmap review (saved during this session per product line).</div>
+        <div class="check-list" id="lesson-checklist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 3: LOCATE YOUR PRODUCT ===================== -->
+  <section class="view" id="view-assess">
+    <div class="eyebrow">Interactive Framework &middot; Self-Assessment</div>
+    <h1 class="hero-title">Where Is Your Product on the AI Evolution Trajectory?</h1>
+    <p class="hero-sub">Score your product across the 9 study dimensions (1 = early / experimental, 5 = mature / autonomous). Compare your profile against Anthropic&rsquo;s 2023 baseline and 2026 integrated ecosystem, and jump directly to the Anthropic product lines addressing your bottlenecks.</p>
+
+    <div class="assess-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Score Your Product (1–5)</h2>
+          <button class="seg-btn" id="reset-rubric" style="background:var(--surface); border:1px solid var(--border);">Reset Baseline</button>
+        </div>
+        <div id="sliders-container"></div>
+
+        <div class="gap-card" id="gap-diagnosis">
+          <div class="gap-title">Largest Strategic Gaps</div>
+          <div id="gap-text" style="font-size:13.5px; color:var(--body);"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">9-Dimension Capability Radar</h2>
+          <div class="card-note">Compare Your Product against 2023 &amp; 2026 benchmarks</div>
+        </div>
+        <div id="radar-svg-wrap" style="display:flex; justify-content:center;"></div>
+        <div class="legend-bar" style="justify-content:center;">
+          <span class="leg-item"><span class="swatch" style="background:#D97757"></span> Your Product</span>
+          <span class="leg-item"><span class="swatch" style="background:#2563EB"></span> Anthropic 2026 Ecosystem</span>
+          <span class="leg-item"><span class="swatch" style="background:#94A3B8"></span> Anthropic 2023 Foundation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <span>Sources: Anthropic Newsroom, Claude Platform Release Notes, Anthropic Product &amp; Launch Tracker (Mar 2023 – Dec 15, 2026), Stack Overflow 2025/2026, Menlo Ventures, Ramp, Similarweb.</span>
+    <span>Self-contained local interactive artifact &middot; Works completely offline</span>
+  </footer>
+</main>
+
+<!-- ===================== INSPECTOR DRAWER ===================== -->
+<div class="drawer-backdrop" id="drawer-backdrop">
+  <aside class="drawer" aria-label="Milestone Inspector">
+    <div class="drawer-top">
+      <div>
+        <div class="eyebrow" id="dr-eyebrow" style="margin-bottom:6px;">Milestone</div>
+        <h2 id="dr-title" style="margin:0; font-size:18px; line-height:1.25;"></h2>
+        <div id="dr-date" style="font-size:12.5px; color:var(--muted); margin-top:3px;"></div>
+      </div>
+      <button class="drawer-close" id="dr-close">Close &times;</button>
+    </div>
+    <div id="dr-badges"></div>
+    <div class="drawer-section">
+      <div class="drawer-k" id="dr-k1">What Problem Did Users Face?</div>
+      <div class="drawer-v" id="dr-prob"></div>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-k" id="dr-k2">What Shipped / Context</div>
+      <div class="drawer-v" id="dr-built"></div>
+    </div>
+    <div class="drawer-section" style="background:#FFFBF8; border-color:var(--warm-border);">
+      <div class="drawer-k" id="dr-ev-type" style="color:var(--orange-dark);">Why It Mattered</div>
+      <div class="drawer-v" id="dr-why"></div>
+    </div>
+    <button class="drawer-cta" id="dr-cta" style="display:none;"></button>
+  </aside>
+</div>
+
+<script>
+// ==================== COLORS ====================
+const C = {
+  navy: "#1E293B",
+  blue: "#2563EB",
+  orange: "#D97757",
+  purple: "#7C3AED",
+  muted: "#64748B",
+  border: "#CBD5E1"
+};
+
+// ==================== DATA: 8-LANE OVERVIEW ====================
+const OVERVIEW_LANES = [
+  { id: "models", label: "Foundation Models", sub: "Underlying technology layer", col: C.navy, navView: null,
+    items: [
+      { y: 2023, m: 3,  t: "Claude 1 + Instant", tier: "major", d: "Mar 14, 2023", prob: "Enterprises needed safer instruction-following language models via API.", built: "Initial Claude 1 flagship + fast Claude Instant release.", ev: "MEASURED", why: "Established Anthropic's commercial model baseline across 5 model launches in 2023." },
+      { y: 2023, m: 5,  t: "100K Context", tier: "turning", d: "May 11, 2023", prob: "Standard 4K–8K windows forced developers to aggressively chunk documents and lose cross-document reasoning.", built: "Expanded context window to 100K tokens (~75K words).", ev: "MEASURED", why: "Differentiated Anthropic on long-document synthesis 9 months before Gemini 1.5." },
+      { y: 2024, m: 3,  t: "Claude 3 Family", tier: "turning", d: "Mar 4–13, 2024", prob: "Teams needed clear cost/latency/intelligence tiers plus multimodal vision input.", built: "Three-tier Opus, Sonnet, and Haiku family with image understanding.", ev: "MEASURED", why: "Established Anthropic's multi-tier model portfolio standard." },
+      { y: 2024, m: 6,  t: "3.5 Sonnet", tier: "turning", d: "Jun 20, 2024", prob: "Developers wanted flagship coding accuracy at mid-tier latency and cost.", built: "Mid-tier Sonnet 3.5 hitting 64% on agentic coding evaluation (upgraded Oct 22).", ev: "MEASURED", why: "Became the default engine inside Cursor and early coding workflows (historical tracker)." },
+      { y: 2025, m: 2,  t: "3.7 Thinking", tier: "turning", d: "Feb 24, 2025", prob: "Hard reasoning and multi-file coding failed with single-pass token prediction.", built: "Hybrid reasoning model toggleable between instant answers and extended thinking.", ev: "MEASURED", why: "Shipped the exact same day as Claude Code Preview to power multi-step loops." },
+      { y: 2025, m: 5,  t: "Opus & Sonnet 4", tier: "major", d: "May 22, 2025", prob: "Long-horizon agentic sessions drifted off-task after dozens of tool calls.", built: "Claude 4 generation with Sonnet 4 reaching 72.7% SWE-bench Verified.", ev: "MEASURED", why: "Anchored Claude Code GA and long-running SDK execution." },
+      { y: 2025, m: 11, t: "Opus 4.5 ($5 cut)", tier: "major", d: "Nov 24, 2025", prob: "Frontier Opus intelligence was priced too high for routine agent loops.", built: "Opus 4.5 slashing API pricing to $5/$25 per million tokens.", ev: "MEASURED", why: "Made frontier-grade orchestration economically viable for multi-agent workflows." },
+      { y: 2026, m: 2,  t: "Opus 4.6 (1M)", tier: "major", d: "Feb 2026", prob: "Entire monorepos and multi-month audit trails exceeded 200K tokens.", built: "Opus 4.6 with 1M context window + Sonnet 4.6.", ev: "MEASURED", why: "Enabled repository-wide reasoning inside Cowork, Code, and Managed Agents." },
+      { y: 2026, m: 6,  t: "Fable/Mythos 5", tier: "major", d: "Jun 9, 2026", prob: "Zero-day defense and frontier reasoning outpaced public-access risk limits.", built: "Fable 5 & gated Mythos 5 architecture (followed by Fable 5.2 in Nov).", ev: "IMPLICATION", why: "Separated broad commercial compute from defense-gated frontier distribution." }
+    ]
+  },
+  { id: "pl01", label: "01. Claude Apps & Plans", sub: "Core product line", col: C.blue, navView: "pl01",
+    items: [
+      { y: 2023, m: 7,  t: "claude.ai Beta", tier: "major", d: "Jul 11, 2023", prob: "Non-developers could not use Claude without API keys.", built: "Direct browser chat in US/UK (expanded to 95 countries Oct '23).", ev: "IMPLICATION", why: "Created Anthropic's direct first-party consumer surface." },
+      { y: 2023, m: 9,  t: "Claude Pro ($20)", tier: "major", d: "Sep 7, 2023", prob: "Active users hit rate caps and needed reliable capacity.", built: "$20/month individual subscription tier.", ev: "IMPLICATION", why: "Established predictable recurring consumer monetization." },
+      { y: 2024, m: 5,  t: "Team + iOS App", tier: "major", d: "May 1, 2024", prob: "Teams needed shared workspaces and mobile access.", built: "Team plan ($30/seat) and native iOS app.", ev: "IMPLICATION", why: "Opened multi-seat SMB and mobile adoption." },
+      { y: 2024, m: 6,  t: "Artifacts + Projects", tier: "turning", d: "Jun 20–25, 2024", prob: "Code/docs were buried in chat and users had to re-explain background.", built: "Side-by-side editable Artifacts + persistent Projects.", ev: "IMPLICATION", why: "Shifted Claude from Q&A chat into a persistent workspace." },
+      { y: 2025, m: 4,  t: "Claude Max", tier: "major", d: "Apr 9, 2025", prob: "Power users hit Pro caps during intensive coding & analysis.", built: "$100 / $200 high-throughput tiers.", ev: "MEASURED", why: "Captured top-decile ARPU alongside Web Search (Mar) and Voice (May)." },
+      { y: 2026, m: 9,  t: "Unified Chat + Docs", tier: "turning", d: "Sep 16, 2026", prob: "Cowork, Chat, and file creation lived in fragmented experiences.", built: "Cowork folded into Chat + live Docs & Slides.", ev: "MEASURED", why: "Reached ~9.6% US web share (Similarweb Sep '26); Dispatch retired Dec '26." }
+    ]
+  },
+  { id: "pl02", label: "02. Developer & Agent Platform", sub: "Core product line", col: C.blue, navView: "pl02",
+    items: [
+      { y: 2023, m: 3,  t: "Claude API + Bedrock", tier: "major", d: "Mar–Apr 2023", prob: "Enterprises needed cloud-compliant access and programmatic endpoints.", built: "Claude API, Slack beta, and Amazon Bedrock distribution.", ev: "MEASURED", why: "Put Claude on major cloud procurement rails from month two." },
+      { y: 2024, m: 8,  t: "Prompt Caching", tier: "major", d: "Aug 14, 2024", prob: "Sending large codebases/docs repeatedly drove prohibitive token bills.", built: "90% input cost reduction and up to 85% latency drop for cached prefixes.", ev: "MEASURED", why: "Made stateful long-context agent loops economically viable." },
+      { y: 2024, m: 10, t: "Computer Use", tier: "major", d: "Oct 22, 2024", prob: "Legacy enterprise apps lacked APIs for automation.", built: "Public beta screenshot + mouse/keyboard control (14.9% OSWorld vs 7.8% rival).", ev: "MEASURED", why: "Preceded OpenAI Operator by 3 months." },
+      { y: 2024, m: 11, t: "MCP Open-Sourced", tier: "turning", d: "Nov 25, 2024", prob: "Every AI tool required bespoke N×M connector integrations.", built: "Open Model Context Protocol specification and SDKs.", ev: "MEASURED", why: "10,000+ community servers built; adopted by OpenAI (Mar '25) & Google; donated to AAIF Dec '25." },
+      { y: 2025, m: 9,  t: "Agent SDK + Skills", tier: "major", d: "Sep–Oct 2025", prob: "Developers rebuilt retry loops and prompt playbooks from scratch.", built: "Claude Agent SDK and portable Agent Skills.", ev: "MEASURED", why: "Agent Skills supported across 70+ external platforms by Oct '26." },
+      { y: 2026, m: 4,  t: "Managed Agents", tier: "turning", d: "Apr 8, 2026", prob: "Self-hosting sandboxes, queues, and routers slowed production deployment.", built: "Managed agent hosting, memory & sandbox control plane (+ Self-Hosted Nov '26).", ev: "MEASURED", why: "Supported Anthropic reaching 55% enterprise API share (Menlo) & 58.1% token spend (Ramp)." }
+    ]
+  },
+  { id: "pl03", label: "03. Claude Code & Ship", sub: "2025 expansion · Coding agents", col: C.orange, navView: "pl03",
+    items: [
+      { y: 2025, m: 2,  t: "Claude Code Preview", tier: "turning", d: "Feb 24, 2025", prob: "IDE copilots handled snippets, forcing manual terminal runs & verification.", built: "Agentic CLI executing edits, bash tests & git commits autonomously.", ev: "MEASURED", why: "Opened autonomous terminal coding ahead of Codex CLI (Apr '25) and Gemini CLI (Jun '25)." },
+      { y: 2025, m: 5,  t: "Claude Code GA", tier: "major", d: "May 22, 2025", prob: "Preview needed Claude 4 endurance for real repositories.", built: "General Availability paired with Sonnet 4 / Opus 4.", ev: "IMPLICATION", why: "Enabled daily team production adoption." },
+      { y: 2025, m: 9,  t: "Checkpoints + VS Code", tier: "minor", d: "Sep 2025", prob: "Heavy agents risk irreversible mistakes and alienate IDE workflows.", built: "Rewind checkpoints, subagents & native VS Code extension.", ev: "IMPLICATION", why: "Expanded beyond terminal purists safely." },
+      { y: 2025, m: 12, t: "Web + Sandboxed Bash", tier: "major", d: "Oct–Dec 2025", prob: "Constant approval prompts slowed developers.", built: "OS sandboxing cutting prompts by 84% (93% auto-approved) + Bun acquisition.", ev: "MEASURED", why: "Reached $1B ARR (Dec '25) and >$2.5B ARR (Feb '26); SO '26 usage hit 65.5%." },
+      { y: 2026, m: 11, t: "Claude Ship", tier: "major", d: "Nov 23, 2026", prob: "Bottleneck moved from writing code to PR review & merge triage.", built: "Autonomous PR steward handling review & CI fixes.", ev: "IMPLICATION", why: "Extended coding automation into full SDLC governance." }
+    ]
+  },
+  { id: "pl04", label: "04. Workplace & Browser Agents", sub: "2025 expansion · Knowledge work", col: C.orange, navView: "pl04",
+    items: [
+      { y: 2025, m: 8,  t: "Chrome Pilot", tier: "turning", d: "Aug 2025", prob: "Non-coders needed agents inside real web tools without APIs.", built: "In-browser pilot for 1,000 Max users (GA Aug '26).", ev: "MEASURED", why: "Hardened prompt-injection defense from 23.6% down to 11.2%." },
+      { y: 2026, m: 1,  t: "Claude Cowork", tier: "turning", d: "Jan 12, 2026", prob: "CLI agents locked non-engineers out of file & folder automation.", built: "Desktop file-system agent for knowledge workers.", ev: "MEASURED", why: "Microsoft licensed the technology for Copilot Cowork on Mar 9, 2026." },
+      { y: 2026, m: 6,  t: "Claude Tag (Slack)", tier: "minor", d: "Jun 2026", prob: "Teams wanted background coding dispatched straight from Slack.", built: "@Claude Slack bot automating repo edits & PRs.", ev: "MEASURED", why: "Wrote 65% of Anthropic's internal product-team code per case study; external telemetry undisclosed." },
+      { y: 2026, m: 10, t: "Claude Duet", tier: "major", d: "Oct–Dec 2026", prob: "Reactive chat waited for users to initiate every task.", built: "Proactive continuous background agent (6,000+ connectors; excl. EEA/UK/CH).", ev: "IMPLICATION", why: "Extended Anthropic into ambient enterprise orchestration." }
+    ]
+  },
+  { id: "pl05", label: "05. Security & Gated Frontier", sub: "Horizontal trust & defense layer", col: C.purple, navView: "pl05",
+    items: [
+      { y: 2023, m: 9,  t: "RSP v1.0", tier: "turning", d: "Sep 19, 2023", prob: "Frontier labs lacked binding pre-deployment risk gates.", built: "Responsible Scaling Policy tying ASL levels to concrete safeguards.", ev: "IMPLICATION", why: "Preceded OpenAI Preparedness (Dec '23) and Google FSF (May '24)." },
+      { y: 2025, m: 5,  t: "ASL-3 Activated", tier: "minor", d: "May 22, 2025", prob: "Stronger Claude 4 models raised CBRN misuse risk.", built: "Real-time classifier filters & strict weight security.", ev: "IMPLICATION", why: "Cleared safe commercial shipping of Claude 4." },
+      { y: 2026, m: 2,  t: "Claude Code Security", tier: "major", d: "Feb 20, 2026", prob: "Faster AI coding produced vulnerabilities faster than humans reviewed.", built: "Automated vulnerability scanning + patch proposals inside repos.", ev: "IMPLICATION", why: "Positioned Anthropic as defensive AppSec infrastructure." },
+      { y: 2026, m: 4,  t: "Project Glasswing", tier: "turning", d: "Apr 7, 2026", prob: "Unrestricted release of Mythos* risked critical infrastructure exploits.", built: "Gated Mythos* access + $100M credits for 40+ defense orgs.", ev: "MEASURED", why: "Gated frontier release model (Jun 12 Fable 5 export halt -> Jul 1 redeploy)." },
+      { y: 2026, m: 10, t: "OSS Scanner + Fable 5.2", tier: "minor", d: "Oct–Nov 2026", prob: "OSS maintainers lacked free frontier auditing; cyber competition intensified.", built: "Open-Source Scanner (Oct) + Fable 5.2 (51.4% AutomationBench vs Carbon 53.9%).", ev: "MEASURED", why: "Quantified frontier security race alongside Gemini 4 Carbon." }
+    ]
+  },
+  { id: "pl06", label: "06. Vertical & Sector Suites", sub: "2025 expansion · Regulated industries", col: C.orange, navView: "pl06",
+    items: [
+      { y: 2025, m: 4,  t: "Education", tier: "turning", d: "Apr 2025", prob: "Universities feared shortcut cheating over Socratic mastery.", built: "Learning Mode + campus licensing.", ev: "IMPLICATION", why: "Marked Anthropic's entry into vertical-specific solutions." },
+      { y: 2025, m: 6,  t: "Claude Gov + FedRAMP", tier: "major", d: "Jun–Aug 2025", prob: "Agencies couldn't adopt consumer AI without compliance clearances.", built: "FedRAMP High, DoD IL4/5 + GSA OneGov schedule.", ev: "MEASURED", why: "Qualified Claude across classified and civilian federal buyers." },
+      { y: 2025, m: 7,  t: "FinServ & Life Sci", tier: "major", d: "Jul–Oct 2025", prob: "Analysts & researchers needed verified connectors and Excel workflows.", built: "FactSet/S&P integrations, Excel plugin & Life Sciences.", ev: "IMPLICATION", why: "Preceded ChatGPT for Financial Services by 14 months." },
+      { y: 2026, m: 1,  t: "Healthcare (HIPAA)", tier: "minor", d: "Jan 11, 2026", prob: "Clinical teams required HIPAA BAA & EHR hooks.", built: "HIPAA-ready Claude for Healthcare.", ev: "IMPLICATION", why: "Shipped 4 days after ChatGPT Health." },
+      { y: 2026, m: 3,  t: "Marketplace + 10 FinPlugins", tier: "turning", d: "Mar–Jun 2026", prob: "Enterprises stalled in months-long third-party AI procurement.", built: "Claude Marketplace (reuses existing commit) + Claude Science + Intuit/QB (Dec).", ev: "IMPLICATION", why: "Made Anthropic a zero-friction SaaS distribution rail." }
+    ]
+  },
+  { id: "pl07", label: "07. Design & Visual Artifacts", sub: "2024 prototype · Creative workspaces", col: C.orange, navView: "pl07",
+    items: [
+      { y: 2024, m: 6,  t: "Dual-Pane Artifacts", tier: "turning", d: "Jun 20, 2024", prob: "Code & SVG outputs scrolled away in plain text threads.", built: "Dedicated side-pane rendering React, Mermaid & SVG live.", ev: "IMPLICATION", why: "Established dual-pane AI workspaces 3.5 months before OpenAI Canvas." },
+      { y: 2025, m: 9,  t: "Office File Creation", tier: "major", d: "Sep 9, 2025", prob: "Users wasted hours reformatting Markdown into office deliverables.", built: "Direct sandboxed export to PDF, XLSX, PPTX, DOCX.", ev: "IMPLICATION", why: "Turned text generation into drop-in client deliverables." },
+      { y: 2026, m: 4,  t: "Claude Design (Labs)", tier: "major", d: "Apr 17, 2026", prob: "Teams needed multi-screen clickable UI flows & decks beyond snippets.", built: "Interactive visual prototype canvas.", ev: "IMPLICATION", why: "Entered AI design suites 11 months after Figma Make." },
+      { y: 2026, m: 9,  t: "Docs, Slides & Sheets", tier: "minor", d: "Sep–Nov 2026", prob: "Generated assets became stale static downloads.", built: "Co-editable Docs, Slides, Dashboards, Sheets & Whiteboards.", ev: "IMPLICATION", why: "Moved from one-off export into ongoing creation." },
+      { y: 2026, m: 12, t: "Design Folded to Chat", tier: "major", d: "Dec 2026", prob: "Maintaining separate design apps fractured user habits.", built: "Standalone Claude Design consolidated directly into Chat.", ev: "IMPLICATION", why: "Unified visual editing directly inside core workspace chat." }
+    ]
+  }
+];
+
+// ==================== DATA: ALL 7 PRODUCT LINES ====================
+const PRODUCT_LINES = {
+  pl01: {
+    id: "pl01", num: "01", shortName: "01 Apps & Plans",
+    eyebrow: "Product Line 01 · Consumer & Workspace",
+    title: "How Claude Evolved from a Chatbot into a Workspace",
+    sub: "Anthropic gradually expanded what users could accomplish with Claude, while layering subscription tiers for individuals, teams, enterprises, and heavy users.",
+    col: C.blue, startYM: [2023, 7], defaultSubtab: "evol",
+    tlTitle: "Product Line 01 Launch Timeline (Jul 2023 – Dec 2026)",
+    tracks: [
+      { id: "cap", label: "Capability Only" },
+      { id: "mon", label: "Pricing Plans Only" }
+    ],
+    matrixTitle: "Two Parallel Trajectories (Capabilities + Monetization)",
+    matrix: [
+      { label: "Product Capabilities", cells: ["Chat (claude.ai)", "Artifacts & Projects*", "Search, Voice & Files", "Unified Workspace + Cowork"] },
+      { label: "Monetization", cells: ["Free & Pro ($20/mo)", "Team ($30) & Enterprise", "Max ($100 & $200)", "Consolidated tiers; consumer expansion"] },
+      { label: "User Needs Solved", cells: ["Get answers", "Maintain context", "Complete work end-to-end", "Manage work in one place"] }
+    ],
+    spotTitle: "Strategic Turning Point: June 2024 — Artifacts & Projects",
+    spotNote: "The exact shift from stateless Q&A into a persistent, editable workspace",
+    beforeLbl: "Before June 2024",
+    before: [
+      "Ask a one-off question inside a disposable thread",
+      "Receive a scrolling wall of text and code",
+      "Re-explain company context every new chat",
+      "Work inside disconnected copy-paste chat threads"
+    ],
+    afterLbl: "After June 2024",
+    after: [
+      "Develop an ongoing deliverable side-by-side",
+      "Edit live, versioned React/HTML/document Artifacts",
+      "Store reusable background knowledge inside Projects",
+      "Work inside a persistent workspace (followed by OpenAI Canvas 3.5 mos later)"
+    ],
+    launches: [
+      { y: 2023, m: 7, d: "Jul 11, 2023", name: "claude.ai Beta (US/UK)", track: "cap", tier: "major", prob: "Non-developers could not access Claude without writing API code.", built: "Direct browser chat in US/UK (expanded to 95 countries in Oct '23).", ev: "IMPLICATION", why: "Established Anthropic's direct first-party consumer surface." },
+      { y: 2023, m: 9, d: "Sep 7, 2023", name: "Claude Pro ($20/mo)", track: "mon", tier: "major", prob: "Frequent users hit message caps and lacked reliable priority.", built: "$20/month subscription tier with higher limits.", ev: "IMPLICATION", why: "Matched ChatGPT Plus pricing to convert habitual free users." },
+      { y: 2024, m: 5, d: "May 1, 2024", name: "Team Plan + iOS App", track: "mon", tier: "major", prob: "Small teams lacked billing; mobile users had no native app.", built: "$30/seat/mo Team workspace + native iOS app.", ev: "IMPLICATION", why: "Unlocked multi-seat SMB expansion and mobile retention." },
+      { y: 2024, m: 6, d: "Jun 20–25, 2024", name: "★ Artifacts & Projects", track: "cap", tier: "turning", prob: "Code & docs got buried in threads; users repeated background constantly.", built: "Dual-pane live Artifacts preview + persistent knowledge Projects.", ev: "IMPLICATION", why: "Shifted Claude from chat to workspace; OpenAI Canvas shipped 3.5 months later." },
+      { y: 2024, m: 9, d: "Sep 2024", name: "Claude Enterprise", track: "mon", tier: "major", prob: "IT teams blocked shadow AI over SSO, SCIM, and context size.", built: "500K enterprise context, GitHub sync, SSO, SCIM & audit logs.", ev: "IMPLICATION", why: "Cleared CIO/CISO procurement gates beyond Team self-serve." },
+      { y: 2025, m: 3, d: "Mar–May 2025", name: "Web Search + Voice", track: "cap", tier: "minor", prob: "Knowledge cutoffs & keyboard-only typing limited everyday use.", built: "Cited live Web Search (Mar 20) + Voice Mode Beta (May 27).", ev: "IMPLICATION", why: "Closed baseline parity gaps against ChatGPT and Gemini." },
+      { y: 2025, m: 4, d: "Apr 9, 2025", name: "Claude Max ($100/$200)", track: "mon", tier: "major", prob: "Heavy coding and research users quickly exhausted $20 Pro quotas.", built: "5× ($100) and 20× ($200) high-volume usage tiers.", ev: "MEASURED", why: "Aligned pricing directly to heavy agentic workloads." },
+      { y: 2025, m: 9, d: "Sep 9, 2025", name: "In-Chat Office File Creation", track: "cap", tier: "minor", prob: "Markdown chat replies required tedious manual reformatting.", built: "Sandboxed PDF, XLSX, PPTX & DOCX generation directly in chat.", ev: "IMPLICATION", why: "Turned conversation outputs into client-ready office files." },
+      { y: 2026, m: 9, d: "Sep–Dec 2026", name: "★ Unified Chat + Finance + Design Fold", track: "cap", tier: "turning", prob: "Separate Cowork, Chat, and Design apps fragmented daily workflows.", built: "Cowork & Design folded into Chat; Docs/Slides + Personal Finance.", ev: "MEASURED", why: "9.6% US web traffic share (Similarweb Sep '26); Dispatch retired Dec '26. Paid conversion rate undisclosed." }
+    ],
+    comp: {
+      headline: "Claude Entered Chat Six Months Behind ChatGPT and Built Workspace Sticky Habits Instead of Racing Consumer Scale",
+      sub: "Anthropic turned a late consumer start into differentiation through Artifacts (Jun '24) and Projects, before reaching 9.6% US web traffic by Sep '26.",
+      chartTitle: "Competitive Sequence: Consumer & Workspace Apps (2023–2026)",
+      startYM: [2023, 1], endYM: [2026, 12],
+      stages: [
+        { yr: "2023 · Late Entry", t: "Playing Catch-Up on Chat", d: "ChatGPT (Nov '22) & Plus (Feb '23) set the 200M-user default before claude.ai launched Jul '23." },
+        { yr: "2024 · Workspace Wedge", t: "Artifacts & Projects Shift Habits", d: "Anthropic shipped dual-pane Artifacts (Jun '24); OpenAI followed with Canvas 3.5 months later.", mid: true },
+        { yr: "2025–2026 · Tiering & Consolidation", t: "Max Tiers & One Chat App", d: "ChatGPT $200 Pro (Dec '24) & Claude Max ($100/$200, Apr '25) segmented power users into unified chat." }
+      ],
+      lanes: [
+        { name: "Anthropic Claude", items: [
+          { y: 2023, m: 7, t: "claude.ai Beta", role: "ant", d: "Jul 11, 2023", why: "Entered consumer chat 7.5 months after ChatGPT.", ev: "IMPLICATION" },
+          { y: 2023, m: 9, t: "Claude Pro ($20)", role: "ant", d: "Sep 7, 2023", why: "Consumer parity subscription.", ev: "IMPLICATION" },
+          { y: 2024, m: 6, t: "★ Artifacts + Projects", role: "ant", d: "Jun 20–25, 2024", why: "First persistent editable AI workspace.", ev: "IMPLICATION" },
+          { y: 2025, m: 4, t: "Claude Max ($100/$200)", role: "ant", d: "Apr 9, 2025", why: "Tiered high-usage power plan.", ev: "MEASURED" },
+          { y: 2026, m: 9, t: "Cowork -> Unified Chat", role: "ant", d: "Sep 16, 2026", why: "Consolidated agents, Docs/Slides & chat (9.6% US web share).", ev: "MEASURED" }
+        ]},
+        { name: "OpenAI ChatGPT", items: [
+          { y: 2023, m: 2, t: "ChatGPT Plus ($20)", role: "ctx", d: "Feb 2023", why: "Set consumer $20 anchor 7 months before Claude Pro.", ev: "MEASURED" },
+          { y: 2023, m: 8, t: "ChatGPT Enterprise", role: "ctx", d: "Aug 2023", why: "Shipped enterprise plan 13 months before Claude Enterprise.", ev: "MEASURED" },
+          { y: 2024, m: 10, t: "OpenAI Canvas", role: "rival", d: "Oct 2024", why: "Dual-pane workspace shipped 3.5 months after Artifacts.", ev: "IMPLICATION" },
+          { y: 2024, m: 12, t: "ChatGPT Pro ($200)", role: "rival", d: "Dec 2024", why: "High-tier pricing 4 months before Claude Max.", ev: "MEASURED" },
+          { y: 2026, m: 7, t: "ChatGPT Work", role: "rival", d: "Jul 2026", why: "Workspace consolidation push.", ev: "IMPLICATION" }
+        ]},
+        { name: "Google Gemini App", items: [
+          { y: 2023, m: 3, t: "Bard Launch", role: "ctx", d: "Mar 2023", why: "Google's initial consumer entry.", ev: "MEASURED" },
+          { y: 2024, m: 2, t: "Gemini Advanced ($20)", role: "ctx", d: "Feb 2024", why: "Bundled 2TB Google One distribution.", ev: "MEASURED" },
+          { y: 2025, m: 3, t: "Gemini Canvas", role: "rival", d: "Mar 2025", why: "Dual-pane parity inside Gemini app.", ev: "IMPLICATION" },
+          { y: 2026, m: 10, t: "Google Workspace Flows", role: "ctx", d: "Oct 2026", why: "Native Docs/Sheets/Gmail distribution advantage.", ev: "IMPLICATION" }
+        ]}
+      ],
+      arcs: [
+        { fromL: 0, fromI: 2, toL: 1, toI: 2, label: "3.5 mos later" },
+        { fromL: 1, fromI: 3, toL: 0, toI: 3, label: "4 mos later" }
+      ],
+      caveats: "<ul><li><b>What is measured:</b> Similarweb reported 9.6% US generative-AI web traffic share for Claude in Sep 2026 (largest runner-up to ChatGPT's scale).</li><li><b>Honest gap:</b> Anthropic does not publicly disclose Claude.ai MAU, free-to-paid conversion rate, or Team vs Max subscriber split.</li></ul>"
+    },
+    lesson: "Anthropic expanded consumer & workspace products along two orthogonal axes: giving users stronger reasons to stay inside a stateful workspace (Artifacts -> Projects -> Unified Chat), while segmenting willingness-to-pay from $0 -> $20 -> $30 -> $200.",
+    questions: [
+      "What forces users to leave your product to edit outputs or manage context elsewhere?",
+      "Which power users have already hit your flat-rate usage limits and would pay 5x–10x more?",
+      "Which standalone side-apps have converged on the same daily workflow and belong inside one UI?"
+    ]
+  },
+
+  pl02: {
+    id: "pl02", num: "02", shortName: "02 Dev Platform",
+    eyebrow: "Product Line 02 · Developer & Agent Platform",
+    title: "How Anthropic Turned API Endpoints into an Industry Standard",
+    sub: "Rather than competing purely on raw token price, Anthropic solved caching economics, open connectivity (MCP), and managed agent runtime infrastructure.",
+    col: C.blue, startYM: [2023, 3], defaultSubtab: "evol",
+    tlTitle: "Product Line 02 Launch Timeline (Mar 2023 – Dec 2026)",
+    tracks: [
+      { id: "eco", label: "Distribution & Standards" },
+      { id: "run", label: "Agent Primitives & Runtime" }
+    ],
+    matrixTitle: "Three Developer Platform Shifts (2023–2026)",
+    matrix: [
+      { label: "Platform Capabilities", cells: ["Raw API & Tool Use Beta", "Prompt Caching & Computer Use", "Code Exec, Agent SDK & Skills", "Managed Agents + Auto Router"] },
+      { label: "Distribution & Standard", cells: ["API + Amazon Bedrock + Slack", "MCP Open-Sourced (Nov '24)", "MCP donated to Linux AAIF", "55% Ent. API Spend · Self-Hosted MA"] },
+      { label: "Developer Problem Solved", cells: ["Call a safer model in code", "Stop paying N×M context costs", "Build reusable agent workflows", "Run production agents hands-off"] }
+    ],
+    spotTitle: "Strategic Turning Point: Nov 2024 — MCP Open-Sourced",
+    spotNote: "Converting bespoke N×M tool integrations into a universal open standard",
+    beforeLbl: "Before Nov 2024",
+    before: [
+      "Every AI app wrote custom glue code for every database, SaaS, and repo",
+      "Prompt engineering mixed brittle JSON parsing with ad-hoc schemas",
+      "Switch costs locked teams inside proprietary vendor Assistant APIs"
+    ],
+    afterLbl: "After Nov 2024",
+    after: [
+      "10,000+ community MCP servers interoperable across tools",
+      "OpenAI (Mar '25) and Google adopted MCP, establishing industry standard",
+      "Donated to Linux Foundation AAIF (Dec '25) to maximize ecosystem trust"
+    ],
+    launches: [
+      { y: 2023, m: 3, d: "Mar 14, 2023", name: "Claude API & Slack Beta", track: "eco", tier: "major", prob: "Teams needed reliable API endpoints alongside real-world workspace testing.", built: "Developer API + official Claude Slack integration.", ev: "IMPLICATION", why: "Established commercial developer distribution from day one." },
+      { y: 2023, m: 4, d: "Apr 2023", name: "Amazon Bedrock Partnership", track: "eco", tier: "major", prob: "Enterprises refused to route sensitive data outside AWS VPCs.", built: "Native Claude hosting inside AWS Bedrock (plus Google Cloud).", ev: "MEASURED", why: "Unlocked cloud-committed enterprise budgets and compliance." },
+      { y: 2023, m: 11, d: "Nov 21, 2023", name: "Tool Use Beta + Workbench", track: "run", tier: "minor", prob: "Raw completions couldn't reliably invoke external functions or test prompts.", built: "Structured function calling + developer prompt Workbench.", ev: "IMPLICATION", why: "Turned text models into deterministic API-calling components." },
+      { y: 2024, m: 8, d: "Aug 14, 2024", name: "Prompt Caching", track: "run", tier: "major", prob: "Resending 50K-token codebases/instructions broke agent unit economics.", built: "Cached prefix reads cutting cost 90% and latency up to 85%.", ev: "MEASURED", why: "Made multi-turn coding and doc agents financially scalable." },
+      { y: 2024, m: 10, d: "Oct 22, 2024", name: "Computer Use Beta", track: "run", tier: "major", prob: "Legacy enterprise systems had zero APIs for programmatic agents.", built: "Pixel-level screen reading & cursor/keyboard API (14.9% OSWorld vs 7.8% rival).", ev: "MEASURED", why: "Pioneer GUI agent API 3 months before OpenAI Operator." },
+      { y: 2024, m: 11, d: "Nov 25, 2024", name: "★ MCP Open-Sourced", track: "eco", tier: "turning", prob: "N models × M data sources created unsustainably brittle custom connectors.", built: "Open Model Context Protocol + SDKs (donated to Linux AAIF Dec '25).", ev: "MEASURED", why: "10,000+ community servers; adopted by OpenAI & Google, turning Anthropic into the protocol author." },
+      { y: 2025, m: 5, d: "May 22, 2025", name: "Code Exec + Files API", track: "run", tier: "minor", prob: "Developers had to wire separate sandboxes and file stores for every agent.", built: "Turnkey server-side code execution + persistent Files API.", ev: "IMPLICATION", why: "Lowered boilerplate for production agent pipelines." },
+      { y: 2025, m: 9, d: "Sep–Oct 2025", name: "Agent SDK & Agent Skills", track: "run", tier: "major", prob: "Production agents required reimplementing context compaction and playbooks.", built: "Claude Agent SDK + portable markdown Agent Skills.", ev: "MEASURED", why: "Agent Skills supported across 70+ external platforms by Oct '26." },
+      { y: 2026, m: 4, d: "Apr 8, 2026", name: "★ Managed Agents (+ Self-Hosted Nov)", track: "run", tier: "turning", prob: "Self-managing sandbox fleets, queues & failure recovery delayed launches.", built: "Cloud control plane, memory, containers & Dec Auto Router Beta.", ev: "MEASURED", why: "Drove 55% enterprise API share (Menlo Nov '26) and 58.1% token spend (Ramp Dec '26)." }
+    ],
+    comp: {
+      headline: "Anthropic Open-Sourced Connectivity (MCP) While Competitors Initially Guarded Closed Assistant APIs",
+      sub: "Giving away MCP turned Anthropic into an ecosystem standard adopted by OpenAI and Google within 4–5 months, supporting 55% enterprise API share by late 2026.",
+      chartTitle: "Competitive Sequence: Developer & Agent Platform (2023–2026)",
+      startYM: [2023, 3], endYM: [2026, 12],
+      stages: [
+        { yr: "2023 · Cloud & Functions", t: "Cloud Rails vs Proprietary Stacks", d: "Anthropic prioritized AWS Bedrock & GCP early while OpenAI pushed direct Assistants API (Nov '23)." },
+        { yr: "2024–2025 · Protocol Inflection", t: "Open MCP Triggers Industry Adoption", d: "Anthropic open-sourced MCP (Nov '24). OpenAI adopted MCP (Mar '25); Google shipped A2A (Apr '25).", mid: true },
+        { yr: "2026 · Managed Runtimes", t: "Race to Own Agent Hosting", d: "Managed Agents (Apr '26) vs Bedrock AgentCore, MSFT Agent 365 & LangChain Deep v0.8." }
+      ],
+      lanes: [
+        { name: "Anthropic Platform", items: [
+          { y: 2023, m: 4, t: "AWS Bedrock + API", role: "ant", d: "Mar–Apr 2023", why: "Cloud enterprise rails from month two.", ev: "MEASURED" },
+          { y: 2024, m: 8, t: "Prompt Caching", role: "ant", d: "Aug 14, 2024", why: "90% read cost cut.", ev: "MEASURED" },
+          { y: 2024, m: 10, t: "Computer Use Beta", role: "ant", d: "Oct 22, 2024", why: "14.9% OSWorld GUI benchmark lead.", ev: "MEASURED" },
+          { y: 2024, m: 11, t: "★ MCP Open-Sourced", role: "ant", d: "Nov 25, 2024", why: "10,000+ servers; donated to AAIF Dec '25.", ev: "MEASURED" },
+          { y: 2026, m: 4, t: "Managed Agents", role: "ant", d: "Apr 8, 2026", why: "Turnkey agent cloud + Self-Hosted Nov '26.", ev: "MEASURED" }
+        ]},
+        { name: "OpenAI API & SDK", items: [
+          { y: 2023, m: 3, t: "GPT-4 32K API", role: "ctx", d: "Mar 2023", why: "Developer baseline before Claude 100K.", ev: "MEASURED" },
+          { y: 2023, m: 11, t: "Assistants API", role: "ctx", d: "Nov 2023", why: "Proprietary stateful thread API.", ev: "MEASURED" },
+          { y: 2025, m: 1, t: "Operator Agent", role: "rival", d: "Jan 2025", why: "Browser GUI agent 3 months after Computer Use.", ev: "IMPLICATION" },
+          { y: 2025, m: 3, t: "Adopts MCP + Responses", role: "rival", d: "Mar 2025", why: "OpenAI adopted MCP 4 months after Anthropic open-sourced it; co-founded AAIF Dec '25.", ev: "MEASURED" },
+          { y: 2026, m: 11, t: "WebMCP + Agent Wallet", role: "ctx", d: "Nov 2026", why: "Extended MCP for web commerce.", ev: "IMPLICATION" }
+        ]},
+        { name: "Google Cloud & DeepMind", items: [
+          { y: 2024, m: 2, t: "Gemini 1.5 (1M)", role: "ctx", d: "Feb 2024", why: "Large context advantage until Opus 4.6.", ev: "MEASURED" },
+          { y: 2024, m: 6, t: "Context Caching", role: "ctx", d: "Jun 2024", why: "Preceded Anthropic caching by 2 months.", ev: "MEASURED" },
+          { y: 2025, m: 4, t: "A2A Protocol", role: "rival", d: "Apr 2025", why: "Agent-to-agent complement to MCP.", ev: "MEASURED" },
+          { y: 2026, m: 10, t: "Sandbox + Claude Gateway", role: "ctx", d: "Oct 2026", why: "Supported multi-model enterprise routing incl. Claude.", ev: "MEASURED" }
+        ]},
+        { name: "AWS, MSFT & Frameworks", items: [
+          { y: 2025, m: 11, t: "MSFT Foundry w/ Claude", role: "ctx", d: "Nov 2025", why: "Expanded Azure multi-model availability.", ev: "MEASURED" },
+          { y: 2026, m: 9, t: "LangChain Deep v0.8", role: "ctx", d: "Sep 2026", why: "Framework orchestration competition.", ev: "IMPLICATION" },
+          { y: 2026, m: 11, t: "Bedrock AgentCore & 365", role: "rival", d: "Nov 2026", why: "Hyperscaler runtimes competing with Managed Agents.", ev: "IMPLICATION" }
+        ]}
+      ],
+      arcs: [
+        { fromL: 0, fromI: 2, toL: 1, toI: 2, label: "3 mos later" },
+        { fromL: 0, fromI: 3, toL: 1, toI: 3, label: "4 mos later" }
+      ],
+      caveats: "<ul><li><b>What is measured:</b> Menlo Ventures (Nov '26) estimated 55% enterprise API LLM spend share for Anthropic; Ramp (Dec '26) reported 58.1% business AI token spend. 10,000+ public MCP servers & 70+ Skills platforms recorded.</li><li><b>Honest caveat:</b> Donating MCP to AAIF trades unilateral protocol control for ecosystem neutrality; Anthropic cannot lock out rivals on MCP connectors alone.</li></ul>"
+    },
+    lesson: "When infrastructure integration is an N×M tax blocking your core product's consumption, give away the open interface (MCP), capture the protocol gravity, and monetize the production runtime (Managed Agents).",
+    questions: [
+      "Where are developers writing repetitive custom glue code just to feed context into your product?",
+      "Would open-sourcing an interface standard expand your total addressable ecosystem faster than a closed API?",
+      "What undifferentiated hosting infrastructure (sandboxes, state, auth) still slows customers from deploying to production?"
+    ]
+  },
+
+  pl03: {
+    id: "pl03", num: "03", shortName: "03 Claude Code",
+    eyebrow: "Product Line 03 · Coding Agents",
+    title: "How Anthropic Entered AI Coding Late and Sparked a Terminal Race",
+    sub: "While GitHub Copilot and Cursor focused on code editors, Anthropic launched an autonomous coding agent in the terminal. OpenAI and Google followed within four months.",
+    col: C.orange, startYM: [2025, 2], defaultSubtab: "comp", zoomOpt: { focusLabel: "Zoom Jan–Jul '25 (2.4×)", sY: 2025, sM: 1, eY: 2025, eM: 7 },
+    tlTitle: "Product Line 03 Launch Timeline (Feb 2025 – Nov 2026)",
+    tracks: [
+      { id: "core", label: "Core CLI & Runtime" },
+      { id: "ent", label: "Trust, IDE & Team" }
+    ],
+    matrixTitle: "How Autonomous Terminal Coding Evolved (2025–2026)",
+    matrix: [
+      { label: "Agent Execution", cells: ["2023–24: Zero 1st-party agent", "2024: Devs used Sonnet 3.5 inside Cursor", "2025: CLI Preview -> GA -> Checkpoints -> Subagents", "2026: Claude Code Security -> Claude Ship PR Steward"] },
+      { label: "Trust & Friction", cells: ["Manual copy-paste", "Editor autocomplete only", "Permission fatigue -> 84% prompt cut via sandbox", "Automated PR & AppSec review governance"] },
+      { label: "Commercial Proof", cells: ["API-only exposure", "Editor habit formed", "$1B ARR by Dec '25 · Bun acquired", ">$2.5B ARR Feb '26 · 65.5% SO '26 usage"] }
+    ],
+    spotTitle: "Strategic Turning Point: Feb 24, 2025 — Claude Code Terminal Preview",
+    spotNote: "Leaving the crowded IDE GUI to meet developers inside bash, git, and test loops",
+    beforeLbl: "Before Feb 2025 (IDE Copilots)",
+    before: [
+      "Code suggestions lived inside editor panels & tabs",
+      "Developers manually switched to terminal to run tests and fix errors",
+      "Models generated snippets without verifying compilation or git state"
+    ],
+    afterLbl: "After Feb 2025 (Terminal Agent)",
+    after: [
+      "Claude inspected files, ran bash commands, and self-corrected test failures",
+      "Zero IDE switching tax — ran straight in existing vim/VS Code/tmux shells",
+      "Paired with Claude 3.7 Sonnet Hybrid Reasoning launched the same day"
+    ],
+    launches: [
+      { y: 2025, m: 2, d: "Feb 24, 2025", name: "★ Claude Code Preview", track: "core", tier: "turning", prob: "IDE copilots handled edits but stopped short of autonomous test-run-fix loops.", built: "Terminal CLI agent running bash, file edits, and git autonomously.", ev: "MEASURED", why: "Shipped ahead of OpenAI Codex CLI (1.7 mos later) and Gemini CLI (4 mos later)." },
+      { y: 2025, m: 5, d: "May 22, 2025", name: "Claude Code GA", track: "core", tier: "major", prob: "Early agent sessions stalled on complex multi-directory repositories.", built: "General Availability powered by Sonnet 4 / Opus 4.", ev: "IMPLICATION", why: "Crossed reliability bar for daily team engineering work." },
+      { y: 2025, m: 8, d: "Aug 2025", name: "CC Team & Enterprise Plans", track: "ent", tier: "minor", prob: "Managers needed centralized seat provisioning and compliance controls.", built: "Enterprise/Team bundled admin seats.", ev: "IMPLICATION", why: "Converted shadow CLI usage into sanctioned IT contracts." },
+      { y: 2025, m: 9, d: "Sep 2025", name: "Checkpoints, Subagents & VS Code", track: "ent", tier: "major", prob: "Developers feared unrecoverable edits and resisted leaving VS Code.", built: "Instant /rewind checkpoints, parallel subagents & native VS Code pane.", ev: "IMPLICATION", why: "Lowered abandonment risk and broadened IDE accessibility." },
+      { y: 2025, m: 10, d: "Oct–Dec 2025", name: "★ Sandbox + Web + Bun Acq.", track: "core", tier: "turning", prob: "Constant permission clicks (93% approved) destroyed flow.", built: "OS sandboxing cutting permission prompts by 84% + CC Web + Bun acquisition.", ev: "MEASURED", why: "Hit $1B ARR (Dec '25) -> >$2.5B ARR (Feb '26); SO '26 climbed 40.8% -> 65.5%." },
+      { y: 2026, m: 11, d: "Nov 23, 2026", name: "Claude Ship (PR Steward)", track: "ent", tier: "major", prob: "Teams generated PRs faster than engineers could review, rebase & merge.", built: "Autonomous PR review, CI triage & merge steward.", ev: "IMPLICATION", why: "Shifted value capture from authoring code to landing software." }
+    ],
+    comp: {
+      headline: "How Anthropic Entered AI Coding Late and Changed the Direction of Competition",
+      sub: "While GitHub Copilot and Cursor owned editor tabs, Anthropic anchored a terminal agent workflow in Feb 2025; OpenAI and Google launched terminal CLIs within four months.",
+      chartTitle: "Competitive Sequence: AI Coding Market (2023–2026)",
+      startYM: [2023, 1], endYM: [2026, 12],
+      stages: [
+        { yr: "2023–2024 · Existing Market", t: "IDE Autocomplete Dominance", d: "Copilot and Cursor captured millions of editor seats; Anthropic supplied models via API only." },
+        { yr: "Feb–Jun 2025 · Terminal Wedge", t: "Claude Code Opens CLI Race", d: "Claude Code Preview (Feb) preceded Codex CLI (1.7 mos later) and Gemini CLI (4 mos later).", mid: true },
+        { yr: "Late 2025–2026 · Convergence", t: "Terminal + Cloud + Async PRs", d: "Claude Code reached >$2.5B ARR and 65.5% SO usage as rivals shipped cloud & CLI loops." }
+      ],
+      lanes: [
+        { name: "Anthropic Claude Code", items: [
+          { y: 2025, m: 2, t: "★ Claude Code (Preview)", role: "ant", d: "Feb 24, 2025", why: "Terminal autonomous agent wedge.", ev: "MEASURED" },
+          { y: 2025, m: 5, t: "Claude Code GA", role: "ant", d: "May 22, 2025", why: "Production launch w/ Claude 4.", ev: "IMPLICATION" },
+          { y: 2025, m: 12, t: "$1B ARR + Sandbox + Bun", role: "ant", d: "Oct–Dec 2025", why: "84% permission prompt reduction.", ev: "MEASURED" },
+          { y: 2026, m: 2, t: ">$2.5B ARR · SO 65.5%", role: "ant", d: "Feb–Jun 2026", why: "40.8% -> 65.5% Stack Overflow jump.", ev: "MEASURED" },
+          { y: 2026, m: 11, t: "Claude Ship", role: "ant", d: "Nov 23, 2026", why: "Autonomous PR steward.", ev: "IMPLICATION" }
+        ]},
+        { name: "OpenAI Codex", items: [
+          { y: 2025, m: 4, t: "Codex CLI", role: "rival", d: "Apr 16, 2025", why: "Open-source CLI 1.7 months after Claude Code.", ev: "MEASURED" },
+          { y: 2025, m: 5, t: "Codex Cloud Agent", role: "rival", d: "May 2025", why: "Sandboxed cloud coding tasks.", ev: "MEASURED" },
+          { y: 2026, m: 3, t: "Codex App & Security", role: "rival", d: "Mar 2026", why: "Desktop work & security rollout.", ev: "IMPLICATION" }
+        ]},
+        { name: "Google Gemini CLI", items: [
+          { y: 2025, m: 6, t: "Gemini CLI", role: "rival", d: "Jun 25, 2025", why: "Free/high-quota CLI 4 months after Claude Code.", ev: "MEASURED" },
+          { y: 2026, m: 4, t: "Project Jules Async", role: "rival", d: "2025–2026", why: "Asynchronous repository tasks.", ev: "IMPLICATION" }
+        ]},
+        { name: "GitHub Copilot & Cursor", items: [
+          { y: 2023, m: 3, t: "Copilot X / Chat", role: "ctx", d: "Mar 2023", why: "Incumbent IDE leadership.", ev: "MEASURED" },
+          { y: 2024, m: 8, t: "Cursor Composer", role: "ctx", d: "2024", why: "Multi-file AI editor powered heavily by Claude 3.5.", ev: "IMPLICATION" },
+          { y: 2025, m: 5, t: "Copilot Coding Agent", role: "rival", d: "May 2025", why: "IDE incumbent added async cloud agent.", ev: "MEASURED" },
+          { y: 2026, m: 6, t: "Cursor Background Agents", role: "ctx", d: "2025–2026", why: "Editor moved toward background cloud execution.", ev: "IMPLICATION" }
+        ]},
+        { name: "Devin & Open CLI", items: [
+          { y: 2023, m: 6, t: "Aider Open CLI", role: "ctx", d: "2023", why: "Important caveat: OSS terminal editing existed prior to Claude Code.", ev: "MEASURED" },
+          { y: 2024, m: 3, t: "Devin Autonomous Agent", role: "ctx", d: "Mar 2024", why: "Early browser-cloud autonomous software engineer demo ($500/mo).", ev: "MEASURED" },
+          { y: 2024, m: 11, t: "Windsurf Cascade", role: "ctx", d: "Nov 2024", why: "Agentic IDE wave.", ev: "IMPLICATION" }
+        ]}
+      ],
+      arcs: [
+        { fromL: 0, fromI: 0, toL: 1, toI: 0, label: "1.7 mos later" },
+        { fromL: 0, fromI: 0, toL: 2, toI: 0, label: "4 mos later" }
+      ],
+      caveats: "<ul><li><b>Category nuance:</b> Open-source CLI tools like Aider (2023) and cloud agents like Devin (Mar '24) existed earlier; Anthropic led specifically among the three frontier labs (Anthropic -> OpenAI -> Google) in mass-market autonomous terminal adoption.</li><li><b>Measured traction:</b> Claude Code surpassed $1B ARR (Dec '25) and $2.5B ARR (Feb '26), while Stack Overflow developer usage climbed from 40.8% (2025) to 65.5% (2026).</li></ul>"
+    },
+    lesson: "Entering a mature category does not always require matching the incumbent's UI feature-for-feature. Changing the execution environment—from editor autocomplete to terminal test-and-commit loops—bypassed entrenched IDE habits.",
+    questions: [
+      "Where is your competitor anchored visually (dashboard/IDE), and is there a deeper command layer underneath?",
+      "Where are users still clicking 'Approve' mechanically (93% auto-approval) instead of working safely inside a sandbox?",
+      "Once creation becomes 10x faster, what downstream bottleneck (like code review -> Claude Ship) becomes the new prize?"
+    ]
+  },
+
+  pl04: {
+    id: "pl04", num: "04", shortName: "04 Work Agents",
+    eyebrow: "Product Line 04 · Workplace & Browser Agents",
+    title: "Bringing Coding-Grade Autonomy to Non-Technical Work",
+    sub: "Anthropic translated Claude Code's agent architecture into desktop files (Cowork), browser workflows (Chrome), Slack execution (Tag), and proactive ambient delegation (Duet).",
+    col: C.orange, startYM: [2025, 8], defaultSubtab: "evol", zoomOpt: { focusLabel: "Zoom Sep–Dec '26 (2.0×)", sY: 2026, sM: 9, eY: 2026, eM: 12 },
+    tlTitle: "Product Line 04 Launch Timeline (Aug 2025 – Dec 2026)",
+    tracks: [
+      { id: "surf", label: "Browser & Desktop" },
+      { id: "amb", label: "Team & Proactive Agents" }
+    ],
+    matrixTitle: "From Browser Pilot to Proactive Ambient Delegation (2025–2026)",
+    matrix: [
+      { label: "Work Surface", cells: ["No first-party non-coder agent", "Desktop Files / API only", "Chrome Pilot (Aug '25)", "Cowork (Jan) -> Tag (Jun) -> Duet (Oct)"] },
+      { label: "Security & Control", cells: ["Manual copy-paste", "User runs everything locally", "Prompt-injection 23.6% -> 11.2%", "6,000+ connectors; Dispatch retired"] },
+      { label: "Commercial Proof", cells: ["Pre-launch", "Foundation built in Platform", "Pilot limited to 1,000 Max users", "MSFT licensed Cowork (Mar '26)"] }
+    ],
+    spotTitle: "Strategic Turning Point: Jan 12, 2026 — Claude Cowork",
+    spotNote: "Opening autonomous multi-file workflows to knowledge workers without touching a terminal",
+    beforeLbl: "Before Jan 2026",
+    before: [
+      "Only developers in terminals benefited from Claude Code's file-folder autonomy",
+      "Analysts, ops & PMs still uploaded individual files one at a time in chat",
+      "Cross-file synthesis required manual local scripts"
+    ],
+    afterLbl: "After Jan 2026",
+    after: [
+      "Desktop agent read, reorganized, and drafted across local folders visually",
+      "Microsoft licensed Cowork tech for Copilot Cowork (Mar 9, 2026)",
+      "Consolidated directly into Unified Chat (Sep '26) to avoid multi-app sprawl"
+    ],
+    launches: [
+      { y: 2025, m: 8, d: "Aug 2025", name: "Claude in Chrome Pilot (1K Max)", track: "surf", tier: "major", prob: "Non-developers lived inside browser tabs and web SaaS without APIs.", built: "Chrome extension pilot for 1,000 Max subscribers.", ev: "MEASURED", why: "Iterative hardening cut prompt-injection attack success from 23.6% to 11.2%." },
+      { y: 2026, m: 1, d: "Jan 12, 2026", name: "★ Claude Cowork", track: "surf", tier: "turning", prob: "CLI autonomy excluded finance, ops, and marketing knowledge workers.", built: "Visual desktop workspace agent executing across local folders.", ev: "MEASURED", why: "Microsoft licensed Cowork's underlying tech for M365 Copilot Cowork (Mar 9, 2026)." },
+      { y: 2026, m: 6, d: "Jun 2026", name: "Claude Tag (Slack Coding Bot)", track: "amb", tier: "minor", prob: "Teams wanted background fixes kicked off directly from Slack conversations.", built: "In-channel @Claude teammate picking up repo tasks & PRs.", ev: "MEASURED", why: "Contributed to ~65% of Anthropic's internal product-team code; external telemetry undisclosed." },
+      { y: 2026, m: 8, d: "Aug 2026", name: "Claude in Chrome GA", track: "surf", tier: "minor", prob: "Enterprise rollouts awaited hardened defense and general access.", built: "General Availability browser automation extension.", ev: "IMPLICATION", why: "Expanded web-agent coverage across everyday SaaS tools." },
+      { y: 2026, m: 9, d: "Sep 16, 2026", name: "Cowork Folded into Unified Chat", track: "surf", tier: "major", prob: "Users refused to juggle separate Cowork and Claude Chat apps.", built: "Merged Cowork directly into core Claude Workspace.", ev: "IMPLICATION", why: "Followed UX consolidation to raise daily retention." },
+      { y: 2026, m: 10, d: "Oct–Dec 2026", name: "★ Claude Duet Preview & GA (+ Dispatch Retired)", track: "amb", tier: "turning", prob: "Reactive chat waited silently for every user prompt.", built: "Proactive continuous background agent (6,000+ connectors; excl. EEA/UK/CH).", ev: "IMPLICATION", why: "Shifted interaction to ambient monitoring; zero external usage metrics disclosed yet." }
+    ],
+    comp: {
+      headline: "Microsoft Licensed Claude Cowork Inside M365 as Big Tech Raced Toward Ambient Workspace Agents",
+      sub: "After Computer Use & Chrome Pilot, Cowork validated non-coder folder autonomy—so strongly that Microsoft licensed it in Mar 2026 while Google, OpenAI & Meta shipped cloud-VM rivals.",
+      chartTitle: "Competitive Sequence: Workplace & Browser Agents (2025–2026)",
+      startYM: [2025, 1], endYM: [2026, 12],
+      stages: [
+        { yr: "2025 · Browser Pilots", t: "Guarding Against Prompt Injection", d: "OpenAI Operator (Jan '25) & Claude Chrome Pilot (Aug '25) exposed security fragility." },
+        { yr: "Jan–Aug 2026 · Desktop Agents", t: "Cowork -> Microsoft Licensing", d: "Claude Cowork (Jan '26) pushed visual local execution; MSFT licensed it Mar 9.", mid: true },
+        { yr: "Sep–Dec 2026 · Ambient Consolidation", t: "Proactive Fleet Explosion", d: "Claude Duet (6K+ connectors) competed against OpenAI Dots, Meta Muse & Gemini Tasks." }
+      ],
+      lanes: [
+        { name: "Anthropic Work Agents", items: [
+          { y: 2025, m: 8, t: "Chrome Pilot (1K)", role: "ant", d: "Aug 2025", why: "23.6% -> 11.2% injection cut.", ev: "MEASURED" },
+          { y: 2026, m: 1, t: "★ Claude Cowork", role: "ant", d: "Jan 12, 2026", why: "Non-coder desktop agent.", ev: "MEASURED" },
+          { y: 2026, m: 6, t: "Claude Tag (Slack)", role: "ant", d: "Jun 2026", why: "65% internal product-team code.", ev: "MEASURED" },
+          { y: 2026, m: 9, t: "Cowork -> Unified Chat", role: "ant", d: "Sep 16, 2026", why: "Single daily app.", ev: "IMPLICATION" },
+          { y: 2026, m: 12, t: "Duet GA (6K Conn.)", role: "ant", d: "Oct–Dec 2026", why: "Proactive work; Dispatch retired.", ev: "IMPLICATION" }
+        ]},
+        { name: "OpenAI Work & Dots", items: [
+          { y: 2025, m: 1, t: "Operator Agent", role: "ctx", d: "Jan 2025", why: "Hosted browser agent before Chrome Pilot.", ev: "MEASURED" },
+          { y: 2026, m: 7, t: "ChatGPT Work", role: "rival", d: "Jul 2026", why: "Workspace mode 2 mos before Cowork->Chat.", ev: "IMPLICATION" },
+          { y: 2026, m: 8, t: "Atlas Shut Down*", role: "ctx", d: "Aug 2026", why: "Low-confidence report noted in tracker.", ev: "IMPLICATION" },
+          { y: 2026, m: 9, t: "Dots Cloud VM", role: "rival", d: "Sep 2026", why: "Cloud VM worker vs local Cowork.", ev: "IMPLICATION" },
+          { y: 2026, m: 11, t: "Chrome Ext + Wallet", role: "ctx", d: "Oct–Nov 2026", why: "Consumer browser & commerce agent.", ev: "IMPLICATION" }
+        ]},
+        { name: "Microsoft & Google", items: [
+          { y: 2026, m: 3, t: "MSFT Copilot Cowork", role: "rival", d: "Mar 9, 2026", why: "Explicitly licensed Claude Cowork tech.", ev: "MEASURED" },
+          { y: 2026, m: 10, t: "Gemini Enterprise (w/ Claude)", role: "ctx", d: "Oct 2026", why: "Multi-model agent portal.", ev: "MEASURED" },
+          { y: 2026, m: 11, t: "MSFT Copilot Workspaces", role: "ctx", d: "Nov 2026", why: "Native M365 workspace suite.", ev: "IMPLICATION" },
+          { y: 2026, m: 12, t: "Gemini Agent Minis", role: "rival", d: "Nov–Dec 2026", why: "Scheduled tasks & Mac Use.", ev: "IMPLICATION" }
+        ]},
+        { name: "Meta, Notion & SaaS", items: [
+          { y: 2026, m: 9, t: "Meta Muse VM · Qwen/Doubao", role: "ctx", d: "Sep 2026", why: "Global wave of desktop/VM work agents.", ev: "IMPLICATION" },
+          { y: 2026, m: 10, t: "Notion 2.0 & Claudeforce", role: "ctx", d: "Oct 2026", why: "SaaS incumbents embedding Claude & native agents.", ev: "MEASURED" },
+          { y: 2026, m: 11, t: "Perplexity Teammates", role: "ctx", d: "Nov 2026", why: "Collaborative search teammates.", ev: "IMPLICATION" }
+        ]}
+      ],
+      arcs: [
+        { fromL: 0, fromI: 1, toL: 2, toI: 0, label: "MSFT licenses" },
+        { fromL: 1, fromI: 1, toL: 0, toI: 3, label: "2 mos later" }
+      ],
+      caveats: "<ul><li><b>What is confirmed:</b> Microsoft publicly licensed Anthropic technology for Copilot Cowork (Mar '26); Chrome hardening reduced injection success 23.6% -> 11.2%.</li><li><b>Honest caveats:</b> Zero external customer retention/MAU exists for Duet or Tag, Duet excludes EEA/UK/CH at launch, and OpenAI Atlas shutdown derives from a low-confidence secondary tracker source.</li></ul>"
+    },
+    lesson: "Standalone agent side-apps frequently struggle to build separate daily habits. Prototypes like Cowork prove a workflow before consolidating straight into the flagship workspace—and licensing your tech into incumbent suites (MSFT) monetizes seats you can't capture alone.",
+    questions: [
+      "Which developer-only power workflow in your product could be wrapped into a non-technical visual file/folder agent?",
+      "Are we shipping separate side-apps that force users to leave their primary chat/SaaS surface?",
+      "Could licensing an underlying agent engine to an incumbent (like Microsoft) expand reach faster than direct sales?"
+    ]
+  },
+
+  pl05: {
+    id: "pl05", num: "05", shortName: "05 Security",
+    eyebrow: "Product Line 05 · Security & Gated Frontier",
+    title: "Turning AI Safety Rules into Commercial Security & Defensive Access",
+    sub: "Anthropic turned internal Responsible Scaling Policies (2023) into enterprise AppSec tooling and restricted defensive frontier partnerships like Project Glasswing.",
+    col: C.purple, startYM: [2023, 9], defaultSubtab: "evol",
+    tlTitle: "Product Line 05 Launch Timeline (Sep 2023 – Nov 2026)",
+    tracks: [
+      { id: "gov", label: "Safety & Export Governance" },
+      { id: "sec", label: "Defensive AppSec Products" }
+    ],
+    matrixTitle: "From Governance Policy to Revenue & Defense Tiers (2023–2026)",
+    matrix: [
+      { label: "Safety Architecture", cells: ["RSP v1.0 Binding Gates", "Pre-ASL-3 Prep", "ASL-3 Activated (May '25)", "Glasswing Gate · Jun 12 Export Halt"] },
+      { label: "Defensive Product", cells: ["Internal evals only", "Enterprise trust sales pitch", "Claude Code early audit hooks", "CC Security · OSS Scanner · Fable 5.2"] },
+      { label: "Trust & Business Impact", cells: ["Credible policy leadership", "CIO procurement confidence", "Unblocked Claude 4 GA", "$100M defensive credits · 51.4% benchmark"] }
+    ],
+    spotTitle: "Strategic Turning Point: Apr 2026 — Project Glasswing & Gated Mythos*",
+    spotNote: "Bifurcating distribution: commercial compute vs. vetted zero-day defense",
+    beforeLbl: "Before Apr 2026 (Uniform Release)",
+    before: [
+      "Every flagship model shipped identically to all paid API & chat tiers",
+      "Cyber-offense risks forced labs to delay or water down frontier weights",
+      "Security safety operated mainly as an internal compliance blocker"
+    ],
+    afterLbl: "After Apr 2026 (Tiered Gated Access)",
+    after: [
+      "Mythos* restricted exclusively to 40+ vetted critical-infrastructure defenders",
+      "$100M in defensive API credits seeded enterprise security adoption",
+      "Clear defensive benchmark race vs Google Gemini 4 Carbon (53.9% vs 51.4%)"
+    ],
+    launches: [
+      { y: 2023, m: 9, d: "Sep 19, 2023", name: "★ Responsible Scaling Policy v1.0", track: "gov", tier: "turning", prob: "Enterprise buyers and regulators doubted voluntary, non-binding AI pledges.", built: "Binding ASL capability thresholds tied to mandatory safeguard audits.", ev: "IMPLICATION", why: "Set governance template 3 months before OpenAI Preparedness & 8 months before Google FSF." },
+      { y: 2025, m: 5, d: "May 22, 2025", name: "ASL-3 Protections Activated", track: "gov", tier: "minor", prob: "Claude 4's stronger capabilities triggered higher CBRN misuse thresholds.", built: "Real-time classifier filters, hardened weight custody & egress controls.", ev: "IMPLICATION", why: "Allowed Claude 4 commercial shipping without compliance stalls." },
+      { y: 2026, m: 2, d: "Feb 20, 2026", name: "Claude Code Security", track: "sec", tier: "major", prob: "Autonomous coding velocity shipped vulnerabilities faster than AppSec teams reviewed.", built: "Native repository vulnerability scanning & verified patch proposals.", ev: "IMPLICATION", why: "Converted defensive safety capabilities into commercial AppSec utility." },
+      { y: 2026, m: 4, d: "Apr 7, 2026", name: "★ Project Glasswing & Mythos*", track: "sec", tier: "turning", prob: "Unrestricted Mythos* release risked critical infrastructure cyber exploits.", built: "Vetted coalition (40+ defense orgs) + $100M defensive compute credits.", ev: "MEASURED", why: "Established commercial gated-frontier distribution model." },
+      { y: 2026, m: 6, d: "Jun 12–Jul 1, 2026", name: "Fable 5 Export-Control Pause", track: "gov", tier: "minor", prob: "Geopolitical export restrictions halted general rollout of Fable 5.", built: "19-day suspension followed by compliant July 1 redeployment.", ev: "MEASURED", why: "Demonstrated direct regulatory friction at frontier cyber tiers." },
+      { y: 2026, m: 10, d: "Oct 2026", name: "OSS Vulnerability Scanner", track: "sec", tier: "minor", prob: "Open-source supply chains lacked funded frontier security audits.", built: "Free frontier vulnerability scanner for critical OSS maintainers.", ev: "IMPLICATION", why: "Built ecosystem goodwill and upstream dependency security." },
+      { y: 2026, m: 11, d: "Nov 2026", name: "Fable / Mythos 5.2", track: "sec", tier: "major", prob: "Enterprise defenders demanded transparent quantitative benchmarks.", built: "Updated Fable 5.2 defensive release.", ev: "MEASURED", why: "Scored 51.4% on AutomationBench cybersecurity eval vs Gemini 4 Carbon's 53.9%." }
+    ],
+    comp: {
+      headline: "Security Evolved From Policy Frameworks (2023) to Vetted Frontier Cyber Platforms (2026)",
+      sub: "Anthropic led binding RSP commitments early, while OpenAI (Aardvark, GPT-6 Astra), Google (Big Sleep, Gemini 4 Carbon), and GitHub raced into autonomous vulnerability defense.",
+      chartTitle: "Competitive Sequence: AI Security & Gated Frontier (2023–2026)",
+      startYM: [2023, 9], endYM: [2026, 12],
+      stages: [
+        { yr: "2023–2024 · Policy & Copilot Scanners", t: "Binding Safety Rules First", d: "Anthropic RSP (Sep '23) preceded OpenAI Preparedness (Dec '23) and Google FSF (May '24)." },
+        { yr: "2025 · Autonomous Vuln Hunting", t: "Big Sleep & Aardvark Lead", d: "Google Big Sleep found real SQLite/OSS flaws; OpenAI previewed Aardvark 4 mos before CC Security.", mid: true },
+        { yr: "2026 · Cyber Benchmark Race", t: "Glasswing vs Gemini 4 Carbon", d: "Gated frontier models competed on AutomationBench (Carbon 53.9% vs Fable 5.2 51.4%)." }
+      ],
+      lanes: [
+        { name: "Anthropic Sec & Mythos", items: [
+          { y: 2023, m: 9, t: "★ RSP v1.0", role: "ant", d: "Sep 19, 2023", why: "Binding ASL governance anchor.", ev: "IMPLICATION" },
+          { y: 2025, m: 5, t: "ASL-3 Protections", role: "ant", d: "May 22, 2025", why: "Safeguards for Claude 4 GA.", ev: "IMPLICATION" },
+          { y: 2026, m: 2, t: "Claude Code Security", role: "ant", d: "Feb 20, 2026", why: "Commercial repo AppSec scanner.", ev: "IMPLICATION" },
+          { y: 2026, m: 4, t: "★ Project Glasswing ($100M)", role: "ant", d: "Apr 7, 2026", why: "Gated Mythos* across 40+ orgs.", ev: "MEASURED" },
+          { y: 2026, m: 11, t: "Fable 5.2 (51.4%)", role: "ant", d: "Nov 2026", why: "2.5 pts behind Carbon on AutomationBench.", ev: "MEASURED" }
+        ]},
+        { name: "OpenAI Safety & Sec", items: [
+          { y: 2023, m: 12, t: "Preparedness Fwk", role: "rival", d: "Dec 2023", why: "Shipped 3 months after Anthropic RSP.", ev: "MEASURED" },
+          { y: 2025, m: 10, t: "Aardvark Agent Beta", role: "rival", d: "Oct 2025", why: "Autonomous security agent 4 mos BEFORE CC Security.", ev: "MEASURED" },
+          { y: 2026, m: 3, t: "Codex Security Rollout", role: "ctx", d: "Mar 2026", why: "Paired security directly with Codex.", ev: "IMPLICATION" },
+          { y: 2026, m: 9, t: "GPT-6 Astra", role: "ctx", d: "Sep 2026", why: "Frontier security & reasoning release.", ev: "IMPLICATION" },
+          { y: 2026, m: 11, t: "GPT-6.2 + BotAuth", role: "ctx", d: "Nov 2026", why: "Agent auth & high-tier API pricing.", ev: "IMPLICATION" }
+        ]},
+        { name: "Google Project Zero", items: [
+          { y: 2024, m: 5, t: "Frontier Safety Fwk", role: "rival", d: "May 2024", why: "Shipped 8 months after RSP v1.0.", ev: "MEASURED" },
+          { y: 2024, m: 11, t: "Big Sleep SQLite 0-Day", role: "ctx", d: "Nov 2024", why: "First widely publicized AI-discovered real OSS vulnerability.", ev: "MEASURED" },
+          { y: 2025, m: 7, t: "Big Sleep OSS Vulns", role: "ctx", d: "Jul 2025", why: "Scaled open-source vulnerability discovery.", ev: "MEASURED" },
+          { y: 2026, m: 11, t: "Gemini 4 Carbon (53.9%)", role: "rival", d: "Nov 2026", why: "Led Fable 5.2 (51.4%) on AutomationBench.", ev: "MEASURED" }
+        ]},
+        { name: "GitHub, MSFT & Cursor", items: [
+          { y: 2024, m: 4, t: "MSFT Sec Copilot GA", role: "ctx", d: "Apr 2024", why: "Early SOC/SIEM commercial assistant.", ev: "MEASURED" },
+          { y: 2024, m: 8, t: "GitHub Copilot Autofix", role: "ctx", d: "Aug 2024", why: "Distribution advantage inside GitHub PRs.", ev: "MEASURED" },
+          { y: 2026, m: 9, t: "Meta Sentinel & Cursor Sec", role: "ctx", d: "Sep 2026", why: "VM & IDE-native automated security reviews.", ev: "IMPLICATION" },
+          { y: 2026, m: 11, t: "MSFT Entra Agent ID", role: "ctx", d: "Nov 2026", why: "Enterprise identity governance for agents.", ev: "IMPLICATION" }
+        ]}
+      ],
+      arcs: [
+        { fromL: 0, fromI: 0, toL: 1, toI: 0, label: "3 mos later" },
+        { fromL: 1, fromI: 1, toL: 0, toI: 2, label: "4 mos later" }
+      ],
+      caveats: "<ul><li><b>What is measured:</b> Glasswing ($100M credits, 40+ vetted orgs), June 12–July 1 export halt, and Nov '26 AutomationBench scores (Gemini 4 Carbon 53.9% vs Fable 5.2 51.4%).</li><li><b>Honest caveat:</b> Anthropic was NOT first to ship autonomous vuln hunting (Google Big Sleep 2024 & OpenAI Aardvark Oct '25 preceded CC Security).</li></ul>"
+    },
+    lesson: "Trust frameworks don't have to stay a pure cost center. Clear safety policies reduce enterprise procurement friction—and when capability outpaces public distribution safety, gated vertical coalitions turn risk into premium defense partnerships.",
+    questions: [
+      "What enterprise compliance blocker in your category could be turned into an explicit product gate or paid trust tier?",
+      "Are your safety/governance investments measurable enough to accelerate enterprise security reviews?",
+      "If your top capability carries misuse risk, could a vetted defense partnership monetize it responsibly?"
+    ]
+  },
+
+  pl06: {
+    id: "pl06", num: "06", shortName: "06 Verticals",
+    eyebrow: "Product Line 06 · Vertical & Sector Suites",
+    title: "How Horizontal Claude Became Industry Infrastructure Across Five Sectors",
+    sub: "Starting in April 2025, Anthropic packaged domain connectors, compliance certifications (FedRAMP/HIPAA), and Claude Marketplace to remove enterprise procurement friction.",
+    col: C.orange, startYM: [2025, 4], defaultSubtab: "evol",
+    tlTitle: "Product Line 06 Launch Timeline (Apr 2025 – Dec 2026)",
+    tracks: [
+      { id: "reg", label: "Public Sector & Regulated" },
+      { id: "com", label: "Commercial Suites & Rail" }
+    ],
+    matrixTitle: "Vertical Expansion Engine (2025–2026)",
+    matrix: [
+      { label: "Sectors Entered", cells: ["Pre-launch (API only)", "Enterprise horizontal SSO", "Edu, Gov, FinServ, Life Sci", "Healthcare, Science, SMB, Intuit"] },
+      { label: "Packaging & Procurement", cells: ["Self-serve / API", "Standard MSA", "FedRAMP High · OneGov · Excel", "Claude Marketplace (reuses commit)"] },
+      { label: "Buyer Bottleneck Removed", cells: ["No industry context", "Generic model output", "Compliance & live market data", "Months-long 3rd-party procurement"] }
+    ],
+    spotTitle: "Strategic Turning Point: Mar 2026 — Claude Marketplace + Plug-in Ecosystem",
+    spotNote: "Converting committed Anthropic spend into a zero-procurement partner app store",
+    beforeLbl: "Before Mar 2026",
+    before: [
+      "Every specialized vertical add-on required separate security & legal MSA reviews",
+      "Anthropic teams built custom connectors one industry at a time",
+      "Enterprise AI budgets sat locked in raw token commitments"
+    ],
+    afterLbl: "After Mar 2026",
+    after: [
+      "Enterprises buy third-party partner tools directly using existing Anthropic commit",
+      "10 Financial Plugins (May '26) + Intuit/QuickBooks (Dec '26) scaled SMB & finance",
+      "Shifted Anthropic from point vendor toward enterprise AI distribution rail"
+    ],
+    launches: [
+      { y: 2025, m: 4, d: "Apr 2025", name: "★ Claude for Education", track: "com", tier: "turning", prob: "Universities wanted guided pedagogy rather than one-click homework answers.", built: "Campus-wide tier + Socratic Learning Mode.", ev: "IMPLICATION", why: "Marked Anthropic's strategic expansion into dedicated sector suites (11 mos after ChatGPT Edu)." },
+      { y: 2025, m: 6, d: "Jun–Aug 2025", name: "Claude Gov + FedRAMP + OneGov", track: "reg", tier: "major", prob: "US federal agencies lacked IL4/5 & FedRAMP High clearances for Claude.", built: "Classified-ready Claude Gov + FedRAMP High + GSA OneGov schedule.", ev: "MEASURED", why: "Cleared legal procurement gates across DoD & civilian agencies." },
+      { y: 2025, m: 7, d: "Jul 2025", name: "Claude for Financial Services", track: "com", tier: "major", prob: "Analysts couldn't reconcile unverified general chat against live financial feeds.", built: "Verified FactSet/S&P Global/PitchBook connectors + compliance workflows.", ev: "IMPLICATION", why: "Shipped 14 months ahead of ChatGPT for Financial Services." },
+      { y: 2025, m: 10, d: "Oct 2025", name: "Life Sciences + Excel Plugin", track: "com", tier: "major", prob: "Biopharma R&D & Excel models broke outside native spreadsheets.", built: "Benchling/BioRender connectors + live Excel formula sidebar.", ev: "IMPLICATION", why: "Embedded Claude directly inside financial & R&D daily canvases." },
+      { y: 2026, m: 1, d: "Jan 11, 2026", name: "Claude for Healthcare (HIPAA)", track: "reg", tier: "minor", prob: "Hospitals & insurers blocked patient workflows without HIPAA BAA.", built: "HIPAA-ready workspace + clinical CMS/EHR context hooks.", ev: "IMPLICATION", why: "Launched 4 days after ChatGPT Health." },
+      { y: 2026, m: 3, d: "Mar 2026", name: "★ Claude Marketplace", track: "com", tier: "turning", prob: "Months of new-vendor procurement stalled enterprise AI plugin purchases.", built: "Partner ecosystem transacted against customers' existing Anthropic commit.", ev: "IMPLICATION", why: "Turned existing enterprise contracts into partner distribution leverage." },
+      { y: 2026, m: 5, d: "May–Dec 2026", name: "10 FinPlugins, Science & Intuit/QB", track: "com", tier: "major", prob: "SMBs & scientists needed turnkey domain plugins without custom coding.", built: "10 financial plugins, SMB toolkit, Claude Science & Intuit QuickBooks.", ev: "IMPLICATION", why: "Scaled repeatable sector coverage via partner plugins." }
+    ],
+    comp: {
+      headline: "Anthropic Led Dedicated Financial Services by 14 Months While Matching OpenAI Across Gov & Health",
+      sub: "Rather than building heavy custom apps alone, Anthropic stacked regulatory clearances (FedRAMP/HIPAA) with live data partners and commit-based Marketplace procurement.",
+      chartTitle: "Competitive Sequence: Vertical & Sector Suites (2024–2026)",
+      startYM: [2024, 2], endYM: [2026, 12],
+      stages: [
+        { yr: "2024 · Early Movers", t: "SaaS & Edu First Movers", d: "Salesforce Agentforce & OpenAI ChatGPT Edu (May '24) moved 11 months before Claude Edu." },
+        { yr: "2025 · Five-Sector Sprint", t: "FinServ Lead + FedRAMP Parity", d: "Anthropic built a 14-month head start in Financial Services while matching ChatGPT Gov.", mid: true },
+        { yr: "2026 · Healthcare & Marketplace", t: "4-Day Parity + Zero-Friction Rail", d: "Healthcare followed ChatGPT Health by 4 days; Marketplace turned existing commit into channel." }
+      ],
+      lanes: [
+        { name: "Anthropic Verticals", items: [
+          { y: 2025, m: 4, t: "★ Claude for Education", role: "ant", d: "Apr 2025", why: "First dedicated sector suite.", ev: "IMPLICATION" },
+          { y: 2025, m: 6, t: "Claude Gov + FedRAMP", role: "ant", d: "Jun–Aug 2025", why: "FedRAMP High / IL4-5 clearance.", ev: "MEASURED" },
+          { y: 2025, m: 7, t: "★ Financial Services", role: "ant", d: "Jul 2025", why: "14 months ahead of ChatGPT FinServ.", ev: "IMPLICATION" },
+          { y: 2026, m: 1, t: "Healthcare (HIPAA)", role: "ant", d: "Jan 11, 2026", why: "4 days after ChatGPT Health.", ev: "IMPLICATION" },
+          { y: 2026, m: 3, t: "★ Marketplace + FinPlugins", role: "ant", d: "Mar–Dec 2026", why: "Zero-procurement commit rail + Intuit/QB.", ev: "IMPLICATION" }
+        ]},
+        { name: "OpenAI Sector Suites", items: [
+          { y: 2024, m: 5, t: "ChatGPT Edu", role: "ctx", d: "May 2024", why: "11 months ahead of Claude Edu.", ev: "MEASURED" },
+          { y: 2025, m: 1, t: "ChatGPT Gov", role: "ctx", d: "Jan 2025", why: "5 months ahead of Claude Gov.", ev: "MEASURED" },
+          { y: 2025, m: 6, t: "OpenAI Gov ($200M)", role: "ctx", d: "Jun 2025", why: "Major DoD contract announcement.", ev: "MEASURED" },
+          { y: 2026, m: 1, t: "ChatGPT Health", role: "rival", d: "Jan 7, 2026", why: "4 days ahead of Claude Healthcare.", ev: "MEASURED" },
+          { y: 2026, m: 9, t: "ChatGPT Fin. Services", role: "rival", d: "Sep 2026", why: "14 months after Claude Financial Services.", ev: "MEASURED" },
+          { y: 2026, m: 11, t: "ChatGPT for Sales", role: "ctx", d: "Nov 2026", why: "Commercial CRM competition.", ev: "IMPLICATION" }
+        ]},
+        { name: "Google Cloud Industry", items: [
+          { y: 2025, m: 7, t: "Gemini Gov (OneGov)", role: "ctx", d: "Mid 2025", why: "Parallel federal pricing race.", ev: "MEASURED" },
+          { y: 2026, m: 10, t: "Gemini FinServ & Legal", role: "ctx", d: "Oct 2026", why: "Cloud enterprise industry solutions.", ev: "IMPLICATION" }
+        ]},
+        { name: "SaaS Incumbents", items: [
+          { y: 2024, m: 2, t: "Salesforce Einstein", role: "ctx", d: "Feb 2024", why: "CRM system-of-record advantage.", ev: "MEASURED" },
+          { y: 2024, m: 9, t: "Agentforce 1.0", role: "ctx", d: "Sep 2024", why: "Workflow incumbent packaging.", ev: "MEASURED" },
+          { y: 2026, m: 10, t: "Workday / Claudeforce / Shopify", role: "ctx", d: "Oct 2026", why: "Salesforce Slack/Claudeforce partnered directly w/ Claude.", ev: "MEASURED" }
+        ]}
+      ],
+      arcs: [
+        { fromL: 0, fromI: 2, toL: 1, toI: 4, label: "14 mos later" },
+        { fromL: 1, fromI: 3, toL: 0, toI: 3, label: "4 days later" }
+      ],
+      caveats: "<ul><li><b>What is confirmed:</b> Launch sequence is strictly documented (Edu trailed OpenAI by 11 mos; FinServ led OpenAI by 14 mos; Healthcare followed by 4 days; FedRAMP/IL4-5 & Intuit partnerships verified).</li><li><b>Honest caveat:</b> Vertical-level ARR splits (Gov vs FinServ vs Healthcare) are not disaggregated in public disclosures.</li></ul>"
+    },
+    lesson: "Vertical AI is less about training separate models per industry and more about stacking four enablers: domain data connectors, mandatory compliance gates (FedRAMP/HIPAA), native workflow plugins (Excel/QuickBooks), and friction-free commit billing (Marketplace).",
+    questions: [
+      "In which customer vertical do generic AI answers fail simply because live domain data connectors or spreadsheet hooks are missing?",
+      "Which single compliance certification unlocks budget across an entire regulated vertical?",
+      "Can partner plugins billed against your existing contract expand vertical depth faster than building in-house?"
+    ]
+  },
+
+  pl07: {
+    id: "pl07", num: "07", shortName: "07 Design & Artifacts",
+    eyebrow: "Product Line 07 · Design & Visual Artifacts",
+    title: "How Text Chat Grew a Live Visual & Office Deliverable Surface",
+    sub: "Starting with Dual-Pane Artifacts (Jun 2024), Anthropic expanded from preview panes into real Office exports, interactive prototyping, and finally consolidated design straight inside Chat.",
+    col: C.orange, startYM: [2024, 6], defaultSubtab: "evol",
+    tlTitle: "Product Line 07 Launch Timeline (Jun 2024 – Dec 2026)",
+    tracks: [
+      { id: "art", label: "Artifacts & Prototyping" },
+      { id: "off", label: "Office Docs & Co-Editing" }
+    ],
+    matrixTitle: "Visual Creation Evolution (2024–2026)",
+    matrix: [
+      { label: "Visual Surface", cells: ["2023: Plain Markdown only", "Dual-pane React/SVG Artifacts", "Static Office Export (PDF/XLS)", "Claude Design -> Consolidated Chat"] },
+      { label: "Artifact Fidelity", cells: ["Scrolling text walls", "Live rendered interactive pane", "Downloadable client documents", "Editable Docs, Slides & Whiteboards"] },
+      { label: "Competitive Role", cells: ["Text-only", "Invented dual-pane standard", "Matched everyday office formats", "Faced Figma Agent, Canva & v0"] }
+    ],
+    spotTitle: "Strategic Turning Point: June 2024 — Dual-Pane Artifacts",
+    spotNote: "Separating conversational instruction (left) from the live deliverable (right)",
+    beforeLbl: "Before June 2024",
+    before: [
+      "UI mockups, charts, and diagrams rendered as raw code blocks inline",
+      "Every revision pushed prior work out of view up the scrollback",
+      "Users copied snippets into CodePen or slides just to preview results"
+    ],
+    afterLbl: "After June 2024",
+    after: [
+      "Conversation stayed left while the live rendered app/diagram lived right",
+      "Established the industry UI template copied by OpenAI & Gemini Canvas",
+      "Seeded Office file exports (Sep '25) and Claude Design (Apr '26)"
+    ],
+    launches: [
+      { y: 2024, m: 6, d: "Jun 20, 2024", name: "★ Dual-Pane Artifacts", track: "art", tier: "turning", prob: "Generated charts, diagrams & UI snippets got buried in scrolling text threads.", built: "Live side-by-side preview pane for React, HTML, Mermaid & SVG.", ev: "IMPLICATION", why: "Defined dual-pane AI UI; OpenAI Canvas (Oct '24) & Gemini Canvas (Mar '25) followed." },
+      { y: 2025, m: 9, d: "Sep 9, 2025", name: "Office File Creation (PDF/XLSX/PPTX/DOCX)", track: "off", tier: "major", prob: "Workers spent hours converting Markdown replies into client-ready decks & sheets.", built: "Direct sandboxed export of formatted Office & PDF deliverables.", ev: "IMPLICATION", why: "Turned chat drafts into ready-to-send business artifacts." },
+      { y: 2026, m: 4, d: "Apr 17, 2026", name: "Claude Design (Labs)", track: "art", tier: "major", prob: "Designers needed multi-screen clickable flows beyond single Artifacts.", built: "Standalone interactive visual prototyping workspace in Labs.", ev: "IMPLICATION", why: "Entered visual design suites 11 months after Figma Make." },
+      { y: 2026, m: 9, d: "Sep–Oct 2026", name: "Co-Editable Docs, Slides & Dashboards", track: "off", tier: "minor", prob: "Static file downloads became stale immediately after export.", built: "Collaborative Docs, Slides & live interactive Dashboards.", ev: "IMPLICATION", why: "Shifted from one-time export toward ongoing iterative editing." },
+      { y: 2026, m: 11, d: "Nov 2026", name: "Sheets & Whiteboards", track: "off", tier: "minor", prob: "Visual brainstorming and financial tabs still forced app switching.", built: "Native spreadsheets and interactive Whiteboards.", ev: "IMPLICATION", why: "Broadened multimodal workspace breadth inside Claude." },
+      { y: 2026, m: 12, d: "Dec 2026", name: "★ Design Folded into Chat", track: "art", tier: "turning", prob: "Maintaining a standalone Claude Design URL split user creation habits.", built: "Consolidated Claude Design directly inside core Chat UI.", ev: "IMPLICATION", why: "Closed the separate-app experiment to keep visual iteration where users start." }
+    ],
+    comp: {
+      headline: "Artifacts Pioneered Dual-Pane Chat (2024), While Figma, Canva & v0 Held Deep Creative Workflow Dominance",
+      sub: "Anthropic led chat-native dual-pane rendering ahead of OpenAI and Google, then expanded into Office exports and Design prototyping before folding Design back into Chat.",
+      chartTitle: "Competitive Sequence: Design & Visual Artifacts (2023–2026)",
+      startYM: [2023, 3], endYM: [2026, 12],
+      stages: [
+        { yr: "2023–Jun 2024 · Canvas Pioneer", t: "Inventing Dual-Pane AI Chat", d: "While Firefly, Canva & v0 focused on media/UI, Artifacts turned LLM chat into a live visual canvas." },
+        { yr: "Oct 2024–2025 · Parity & Builders", t: "Canvas Copies & App-Builder Boom", d: "OpenAI & Gemini copied Canvas as Bolt.new, Lovable & Figma Make scaled full-stack prototyping.", mid: true },
+        { yr: "2026 · Design Suites & Consolidation", t: "Figma Agent vs In-Chat Design", d: "Figma Agent + Stitch expanded standalone canvases while Anthropic folded Claude Design into Chat." }
+      ],
+      lanes: [
+        { name: "Anthropic Artifacts", items: [
+          { y: 2024, m: 6, t: "★ Dual-Pane Artifacts", role: "ant", d: "Jun 20, 2024", why: "First mainstream dual-pane AI workspace.", ev: "IMPLICATION" },
+          { y: 2025, m: 9, t: "Office Exports (PDF/XLSX)", role: "ant", d: "Sep 9, 2025", why: "Direct client-ready office files.", ev: "IMPLICATION" },
+          { y: 2026, m: 4, t: "Claude Design (Labs)", role: "ant", d: "Apr 17, 2026", why: "Multi-screen visual design prototype.", ev: "IMPLICATION" },
+          { y: 2026, m: 10, t: "Docs, Slides & Sheets", role: "ant", d: "Sep–Nov 2026", why: "Live co-editing inside workspace.", ev: "IMPLICATION" },
+          { y: 2026, m: 12, t: "Design -> Chat", role: "ant", d: "Dec 2026", why: "Consolidated back into flagship Chat.", ev: "IMPLICATION" }
+        ]},
+        { name: "OpenAI & Google", items: [
+          { y: 2024, m: 10, t: "OpenAI Canvas", role: "rival", d: "Oct 2024", why: "Shipped 3.5 months after Artifacts.", ev: "IMPLICATION" },
+          { y: 2025, m: 3, t: "Gemini Canvas", role: "rival", d: "Mar 2025", why: "Shipped 9 months after Artifacts.", ev: "IMPLICATION" },
+          { y: 2025, m: 5, t: "Google Stitch", role: "ctx", d: "May 2025", why: "UI generation tool.", ev: "MEASURED" },
+          { y: 2026, m: 3, t: "Stitch Infinite Canvas", role: "ctx", d: "Mar 2026", why: "Multi-frame visual canvas ahead of Claude Design.", ev: "IMPLICATION" }
+        ]},
+        { name: "Figma, Adobe & Canva", items: [
+          { y: 2023, m: 3, t: "Adobe Firefly Beta", role: "ctx", d: "Mar 2023", why: "Creative suite image moat.", ev: "MEASURED" },
+          { y: 2023, m: 10, t: "Canva Magic Studio", role: "ctx", d: "Oct 2023", why: "SMB deck & design distribution.", ev: "MEASURED" },
+          { y: 2025, m: 5, t: "Figma Make", role: "rival", d: "May 2025", why: "11 months BEFORE Claude Design.", ev: "MEASURED" },
+          { y: 2026, m: 10, t: "Figma Agent GA + MCP", role: "ctx", d: "Oct 2026", why: "Incumbent adopted MCP to bridge code & design.", ev: "MEASURED" }
+        ]},
+        { name: "AI UI Builders", items: [
+          { y: 2023, m: 10, t: "Vercel v0 Beta", role: "ctx", d: "Oct 2023", why: "Early React/Tailwind UI generator.", ev: "MEASURED" },
+          { y: 2024, m: 10, t: "Bolt.new", role: "ctx", d: "Oct 2024", why: "Full-stack WebContainer builder (powered heavily by Claude 3.5).", ev: "IMPLICATION" },
+          { y: 2024, m: 12, t: "Lovable", role: "ctx", d: "Dec 2024", why: "Rapid consumer-to-production app builder.", ev: "MEASURED" },
+          { y: 2026, m: 2, t: "v0 Production Rebuild", role: "ctx", d: "Feb 2026", why: "End-to-end Vercel deployment loop.", ev: "IMPLICATION" }
+        ]}
+      ],
+      arcs: [
+        { fromL: 0, fromI: 0, toL: 1, toI: 0, label: "3.5 mos later" },
+        { fromL: 2, fromI: 2, toL: 0, toI: 2, label: "11 mos later" }
+      ],
+      caveats: "<ul><li><b>Sequence clarity:</b> Artifacts created the dual-pane chat standard in Jun 2024, yet standalone design incumbents (Figma Make, Canva, v0) remained deeply entrenched—explaining Anthropic's Dec 2026 decision to fold Claude Design back into Chat.</li><li><b>Honest caveat:</b> No standalone adoption share or retention figures exist for Claude Design vs Figma Make or Canva.</li></ul>"
+    },
+    lesson: "Inventing a better interaction container inside an existing surface (Artifacts inside Chat) beats spinning up a separate standalone creative tool when incumbents like Figma and Canva already own external design workflows.",
+    questions: [
+      "Where are users still squinting at raw text when a live rendered preview pane would cut revision cycles in half?",
+      "Are users wasting time reformatting your product's outputs into PDF/XLSX/PPTX outside your app?",
+      "If we launched a separate creation tool, does it have enough standalone gravity or should it fold directly into our core surface?"
+    ]
+  }
+};
+
+const PL_ORDER = ["pl01", "pl02", "pl03", "pl04", "pl05", "pl06", "pl07"];
+
+// ==================== RUBRIC DIMENSIONS ====================
+const DIMS = [
+  { key: "intel",   label: "Intelligence",         def: 3, a23: 2.5, a26: 4.8, plMap: "pl02", hint: "Multi-step model reasoning, caching & routing." },
+  { key: "context", label: "Context Persistence",  def: 2, a23: 3.0, a26: 4.9, plMap: "pl01", hint: "Persistent Projects, memory & 1M repository awareness." },
+  { key: "connect", label: "Connectivity (MCP)",   def: 2, a23: 1.5, a26: 4.9, plMap: "pl02", hint: "Open connector standards (MCP) instead of custom N×M glue." },
+  { key: "exec",    label: "Task Execution",       def: 1, a23: 1.5, a26: 4.8, plMap: "pl03", hint: "End-to-end sandboxed file, terminal & test execution." },
+  { key: "reuse",   label: "Visual Artifacts",     def: 2, a23: 1.0, a26: 4.5, plMap: "pl07", hint: "Editable dual-pane deliverables, Docs, Slides & Skills." },
+  { key: "proact",  label: "Proactivity",          def: 1, a23: 1.0, a26: 4.1, plMap: "pl04", hint: "Background ambient agents (Tag, Duet, Ship) beyond prompt/reply." },
+  { key: "ent",     label: "Enterprise & Security",def: 2, a23: 2.0, a26: 4.7, plMap: "pl05", hint: "SSO, SCIM, FedRAMP/HIPAA & gated frontier security." },
+  { key: "dist",    label: "Vertical Distribution",def: 2, a23: 2.0, a26: 4.7, plMap: "pl06", hint: "Cloud channels (Bedrock, M365) & Marketplace commit billing." },
+  { key: "monet",   label: "Tiered Monetization",  def: 3, a23: 2.0, a26: 4.6, plMap: "pl01", hint: "Segment-aligned tiers ($20 Pro -> $200 Max -> usage/commit)." }
+];
+
+// ==================== STATE ====================
+let currentView = "overview";
+let currentPlId = "pl01";
+const subtabState = { pl01: "evol", pl02: "evol", pl03: "comp", pl04: "evol", pl05: "evol", pl06: "evol", pl07: "evol" };
+const zoomState = { pl03: "full", pl04: "full" };
+const tableFilterState = { pl01: "all", pl02: "all", pl03: "all", pl04: "all", pl05: "all", pl06: "all", pl07: "all" };
+const checklistState = {};
+PL_ORDER.forEach(k => { checklistState[k] = [false, false, false]; });
+let ovFilter = "all";
+const userScores = {};
+DIMS.forEach(d => userScores[d.key] = d.def);
+
+// ==================== SVG HELPER ====================
+function el(tag, attrs = {}, parent = null) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function ymToX(y, m, sY, sM, eY, eM, x0, x1) {
+  const start = sY * 12 + (sM - 1);
+  const end = eY * 12 + (eM - 1);
+  const cur = y * 12 + (m - 1);
+  return x0 + ((cur - start) / Math.max(1, end - start)) * (x1 - x0);
+}
+function fmtDateNum(y, m) {
+  const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${names[m - 1]} '${String(y).slice(2)}`;
+}
+
+// ==================== TOP NAVIGATION & HASH ROUTING ====================
+function switchView(v) {
+  currentView = v;
+  document.querySelectorAll(".view").forEach(s => s.classList.remove("active"));
+  document.getElementById("view-" + v).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if (v === "pl") renderProductLine(currentPlId);
+  if (v === "assess") renderAssess();
+  syncHash();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function openProductLine(plId, forceSubtab = null) {
+  if (!PRODUCT_LINES[plId]) plId = "pl01";
+  currentPlId = plId;
+  if (forceSubtab) subtabState[plId] = forceSubtab;
+  switchView("pl");
+}
+function syncHash() {
+  let target = "#" + currentView;
+  if (currentView === "pl") {
+    target = "#" + currentPlId + ":" + subtabState[currentPlId];
+  }
+  try {
+    if (window.location.hash !== target) history.replaceState(null, "", target);
+  } catch (e) {}
+}
+function applyHash() {
+  const h = (window.location.hash || "").replace("#", "").trim().toLowerCase();
+  if (!h || h === "overview") { switchView("overview"); return; }
+  if (h === "assess") { switchView("assess"); return; }
+  const parts = h.split(":");
+  if (PRODUCT_LINES[parts[0]]) {
+    const tab = (parts[1] === "evol" || parts[1] === "comp" || parts[1] === "lesson") ? parts[1] : null;
+    openProductLine(parts[0], tab);
+  }
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+window.addEventListener("hashchange", applyHash);
+
+// ==================== DRAWER ====================
+const backdrop = document.getElementById("drawer-backdrop");
+document.getElementById("dr-close").addEventListener("click", () => backdrop.classList.remove("open"));
+backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+
+function openDrawer(info) {
+  document.getElementById("dr-eyebrow").textContent = info.eyebrow;
+  document.getElementById("dr-title").textContent = info.title;
+  document.getElementById("dr-date").textContent = info.dt;
+
+  const badgeHtml = [];
+  if (info.tag) badgeHtml.push(`<span class="badge" style="background:${info.tagBg};color:${info.tagCol};border:1px solid ${info.tagBd}">${info.tag}</span>`);
+  if (info.extraTag) badgeHtml.push(`<span class="badge ${info.extraClass || 'b-turn'}">${info.extraTag}</span>`);
+  document.getElementById("dr-badges").innerHTML = badgeHtml.join(" ");
+
+  document.getElementById("dr-k1").textContent = info.k1 || "What Problem Did Users Face?";
+  document.getElementById("dr-k2").textContent = info.k2 || "What Anthropic Built / Context";
+  document.getElementById("dr-prob").textContent = info.prob;
+  document.getElementById("dr-built").textContent = info.built;
+  document.getElementById("dr-ev-type").textContent = "Why It Mattered · " + info.evType;
+  document.getElementById("dr-why").textContent = info.why;
+
+  const cta = document.getElementById("dr-cta");
+  if (info.navView && PRODUCT_LINES[info.navView]) {
+    cta.style.display = "block";
+    cta.textContent = info.navLabel;
+    cta.onclick = () => {
+      backdrop.classList.remove("open");
+      openProductLine(info.navView, info.navSubtab || null);
+    };
+  } else {
+    cta.style.display = "none";
+  }
+  backdrop.classList.add("open");
+}
+
+function allocTier(lanesOcc, xMin, xMax, tiers) {
+  for (const t of tiers) {
+    const arr = lanesOcc[t.key] || (lanesOcc[t.key] = []);
+    const clash = arr.some(([a, b]) => !(xMax < a || xMin > b));
+    if (!clash) {
+      arr.push([xMin, xMax]);
+      return t;
+    }
+  }
+  const fb = tiers[tiers.length - 1];
+  (lanesOcc[fb.key] || (lanesOcc[fb.key] = [])).push([xMin, xMax]);
+  return fb;
+}
+function textBounds(px, label, anchor, charW = 5.9, pad = 6) {
+  const w = label.length * charW + pad;
+  if (anchor === "start") return [px - 2, px + w];
+  if (anchor === "end") return [px - w, px + 2];
+  return [px - w / 2, px + w / 2];
+}
+
+// ==================== VIEW 1: OVERVIEW SVG ====================
+function renderOverview() {
+  const wrap = document.getElementById("ov-svg-container");
+  wrap.innerHTML = "";
+  const W = 1220, laneH = 98, topY = 48, botPad = 26;
+  const H = topY + OVERVIEW_LANES.length * laneH + botPad;
+  const xL = 268, xR = 1192;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart" }, wrap);
+
+  const x24 = ymToX(2024, 1, 2023, 3, 2026, 12, xL, xR);
+  const x25 = ymToX(2025, 1, 2023, 3, 2026, 12, xL, xR);
+  const x26 = ymToX(2026, 1, 2023, 3, 2026, 12, xL, xR);
+
+  // Subtle vertical year bands
+  el("rect", { x: x25, y: topY - 12, width: x26 - x25, height: H - topY - botPad + 12, fill: "#FDF6F2", opacity: ".72" }, svg);
+  [
+    { x: xL, w: x24 - xL, t: "2023 (Mar–Dec)", c: C.navy },
+    { x: x24, w: x25 - x24, t: "2024", c: C.blue },
+    { x: x25, w: x26 - x25, t: "2025 · Turning Point (3 New Lines)", c: "#C2410C" },
+    { x: x26, w: xR - x26, t: "2026 (to Dec 15)", c: C.purple }
+  ].forEach(h => {
+    el("rect", { x: h.x, y: 8, width: h.w - 3, height: 26, rx: 5, fill: h.c }, svg);
+    const tx = el("text", { x: h.x + h.w / 2, y: 25, "text-anchor": "middle", fill: "#fff", "font-size": 11.5, "font-weight": 700 }, svg);
+    tx.textContent = h.t;
+  });
+
+  // Quarter ticks inside axis
+  for (let y = 2023; y <= 2026; y++) {
+    for (let m of [3, 6, 9, 12]) {
+      if (y === 2023 && m < 3) continue;
+      const gx = ymToX(y, m, 2023, 3, 2026, 12, xL, xR);
+      el("line", { x1: gx, y1: topY - 4, x2: gx, y2: H - botPad, stroke: "#F1F5F9", "stroke-width": 1 }, svg);
+    }
+  }
+  [x24, x25, x26].forEach((gx, idx) => {
+    el("line", { x1: gx, y1: 36, x2: gx, y2: H - botPad, stroke: idx === 1 ? "#F59E0B" : "#CBD5E1", "stroke-width": idx === 1 ? 1.8 : 1.1, "stroke-dasharray": idx === 1 ? "4 3" : "none" }, svg);
+  });
+
+  // Lanes
+  OVERVIEW_LANES.forEach((lane, idx) => {
+    const cy = topY + idx * laneH + laneH / 2;
+    const rowY = topY + idx * laneH;
+    if (idx % 2 === 1) el("rect", { x: 8, y: rowY, width: W - 16, height: laneH, fill: "#FAF9F7", opacity: ".55", rx: 6 }, svg);
+    el("line", { x1: 8, y1: rowY + laneH, x2: W - 8, y2: rowY + laneH, stroke: "#E2E8F0", "stroke-width": 1 }, svg);
+
+    // Left rail
+    el("rect", { x: 12, y: rowY + 12, width: 4, height: laneH - 24, rx: 2, fill: lane.col }, svg);
+    const lt = el("text", { x: 24, y: cy - 8, fill: "#0F172A", "font-size": 12.5, "font-weight": 700 }, svg);
+    lt.textContent = lane.label;
+    const ls = el("text", { x: 24, y: cy + 8, fill: "#64748B", "font-size": 10.5 }, svg);
+    ls.textContent = lane.sub;
+
+    if (lane.navView) {
+      const btnG = el("g", { class: "lane-explore" }, svg);
+      el("rect", { x: 24, y: cy + 16, width: 72, height: 18, rx: 9, fill: "#FFFFFF", stroke: "#CBD5E1" }, btnG);
+      const bt = el("text", { x: 60, y: cy + 28.5, "text-anchor": "middle", fill: lane.col, "font-size": 10, "font-weight": 700 }, btnG);
+      bt.textContent = "Explore \u2192";
+      btnG.addEventListener("click", () => openProductLine(lane.navView));
+    }
+
+    // Track line spanning from first milestone to Dec 2026
+    const first = lane.items[0];
+    const startX = ymToX(first.y, first.m, 2023, 3, 2026, 12, xL, xR);
+    if (startX > xL + 165) {
+      const pre = el("text", { x: xL + 8, y: cy + 3, fill: "#94A3B8", "font-size": 10.5, "font-style": "italic" }, svg);
+      pre.textContent = `Pre-launch (begins ${fmtDateNum(first.y, first.m)})`;
+    }
+    el("line", { x1: startX, y1: cy, x2: xR, y2: cy, stroke: lane.col, "stroke-width": 2.2, opacity: ".35" }, svg);
+
+    const visibleItems = lane.items.filter(it => {
+      if (ovFilter === "turning") return it.tier === "turning";
+      if (ovFilter === "major") return it.tier !== "minor";
+      return true;
+    });
+
+    const lanesOcc = {};
+    const ovTiers = [
+      { key: "u1", dy: -18, above: true },
+      { key: "d1", dy: 24,  above: false },
+      { key: "u2", dy: -33, above: true },
+      { key: "d2", dy: 38,  above: false }
+    ];
+
+    visibleItems.forEach((it) => {
+      const px = ymToX(it.y, it.m, 2023, 3, 2026, 12, xL, xR);
+      const r = it.tier === "turning" ? 8 : (it.tier === "major" ? 5.6 : 4);
+      const anchor = px > xR - 80 ? "end" : (px < xL + 48 ? "start" : "middle");
+      const [bx0, bx1] = textBounds(px, it.t, anchor, 5.7, 10);
+      const tier = allocTier(lanesOcc, bx0, bx1, ovTiers);
+      const ly = cy + tier.dy;
+      const above = tier.above;
+
+      const g = el("g", { class: "ov-node" }, svg);
+      if (it.tier === "turning") el("circle", { cx: px, cy, r: r + 4.5, fill: lane.col, opacity: ".16" }, g);
+      el("line", { x1: px, y1: cy + (above ? -r : r), x2: px, y2: above ? ly + 4 : ly - 10, stroke: lane.col, "stroke-width": 1, opacity: ".45" }, g);
+      el("circle", { cx: px, cy, r, fill: it.tier === "minor" ? "#fff" : lane.col, stroke: lane.col, "stroke-width": 2 }, g);
+
+      const t = el("text", { x: px, y: ly, "text-anchor": anchor, fill: it.tier === "minor" ? "#64748B" : "#0F172A", "font-size": it.tier === "turning" ? 10.8 : 9.8, "font-weight": it.tier === "turning" ? 700 : 600 }, g);
+      t.textContent = it.t;
+
+      g.addEventListener("click", () => openDrawer({
+        eyebrow: lane.label,
+        title: it.t,
+        dt: it.d,
+        tag: it.tier === "turning" ? "Turning Point" : (it.tier === "major" ? "Major Launch" : "Incremental Update"),
+        tagBg: "#F8FAFC", tagCol: lane.col, tagBd: "#CBD5E1",
+        extraTag: it.ev, extraClass: it.ev === "MEASURED" ? "b-measured" : "b-implication",
+        prob: it.prob, built: it.built, evType: it.ev, why: it.why,
+        navView: lane.navView,
+        navLabel: lane.navView ? `Open ${lane.label} Full Analysis \u2192` : null
+      }));
+    });
+  });
+
+  // Footer month ticks
+  for (let y = 2023; y <= 2026; y++) {
+    for (let m of [3, 7, 11]) {
+      const gx = ymToX(y, m, 2023, 3, 2026, 12, xL, xR);
+      const t = el("text", { x: gx, y: H - 6, "text-anchor": "middle", fill: "#64748B", "font-size": 10 }, svg);
+      t.textContent = fmtDateNum(y, m);
+    }
+  }
+}
+
+document.querySelectorAll("#ov-filter-group .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    ovFilter = btn.dataset.filter;
+    document.querySelectorAll("#ov-filter-group .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderOverview();
+  });
+});
+
+// ==================== VIEW 2: UNIFIED PRODUCT LINE RENDERER ====================
+function renderSwitcher() {
+  const sw = document.getElementById("pl-switcher");
+  sw.innerHTML = "";
+  PL_ORDER.forEach(id => {
+    const p = PRODUCT_LINES[id];
+    const b = document.createElement("button");
+    b.className = "pl-pill" + (id === currentPlId ? " active" : "");
+    if (id === currentPlId) b.style.background = p.col;
+    b.innerHTML = `<span class="pl-dot" style="background:${p.col}"></span>${p.shortName}`;
+    b.addEventListener("click", () => openProductLine(id));
+    sw.appendChild(b);
+  });
+}
+
+function renderProductLine(plId) {
+  const pl = PRODUCT_LINES[plId];
+  renderSwitcher();
+
+  document.getElementById("pl-eyebrow").textContent = pl.eyebrow;
+  document.getElementById("pl-hero-title").textContent = pl.title;
+  document.getElementById("pl-hero-sub").textContent = pl.sub;
+
+  // Subtabs
+  const activeTab = subtabState[plId] || "evol";
+  document.querySelectorAll("#pl-subtabs .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.subtab === activeTab));
+  document.getElementById("subtab-evol").style.display = activeTab === "evol" ? "block" : "none";
+  document.getElementById("subtab-comp").style.display = activeTab === "comp" ? "block" : "none";
+  document.getElementById("subtab-lesson").style.display = activeTab === "lesson" ? "block" : "none";
+
+  // Zoom button visibility (only on competitive tab when zoomOpt exists)
+  const zoomWrap = document.getElementById("pl-zoom-wrap");
+  if (activeTab === "comp" && pl.zoomOpt) {
+    zoomWrap.style.display = "inline-flex";
+    document.getElementById("zoom-btn-full").textContent = `Full (${pl.comp.startYM[0]}–${pl.comp.endYM[0]})`;
+    document.getElementById("zoom-btn-focus").textContent = pl.zoomOpt.focusLabel;
+    const zVal = zoomState[plId] || "full";
+    document.getElementById("zoom-btn-full").classList.toggle("active", zVal === "full");
+    document.getElementById("zoom-btn-focus").classList.toggle("active", zVal === "focus");
+  } else {
+    zoomWrap.style.display = "none";
+  }
+
+  // Render active subtab
+  if (activeTab === "evol") renderEvolutionSubtab(pl);
+  if (activeTab === "comp") renderCompetitiveSubtab(pl);
+  if (activeTab === "lesson") renderLessonSubtab(pl);
+  syncHash();
+}
+
+document.querySelectorAll("#pl-subtabs .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    subtabState[currentPlId] = btn.dataset.subtab;
+    renderProductLine(currentPlId);
+  });
+});
+
+document.querySelectorAll("#pl-zoom-toggle .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    zoomState[currentPlId] = btn.dataset.zoom;
+    renderProductLine(currentPlId);
+  });
+});
+
+function renderEvolutionSubtab(pl) {
+  document.getElementById("pl-tl-title").textContent = pl.tlTitle;
+  const wrap = document.getElementById("pl-tl-svg");
+  wrap.innerHTML = "";
+  const W = 1140, H = 236, xL = 56, xR = 1106, cy = 118;
+  const [sY, sM] = pl.startYM;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart" }, wrap);
+
+  for (let y = sY; y <= 2026; y++) {
+    const startM = (y === sY) ? sM : 1;
+    const gx = ymToX(y, startM, sY, sM, 2026, 12, xL, xR);
+    el("line", { x1: gx, y1: 18, x2: gx, y2: 214, stroke: "#E2E8F0", "stroke-width": 1 }, svg);
+    const tx = el("text", { x: gx + 4, y: 24, fill: "#64748B", "font-size": 10.5, "font-weight": 700 }, svg);
+    tx.textContent = String(y);
+  }
+  el("line", { x1: xL, y1: cy, x2: xR, y2: cy, stroke: pl.col, "stroke-width": 3, opacity: ".42" }, svg);
+
+  const tlOcc = {};
+  const tlTiers = [
+    { key: "u1", dy: -32, above: true },
+    { key: "d1", dy: 38,  above: false },
+    { key: "u2", dy: -66, above: true },
+    { key: "d2", dy: 72,  above: false }
+  ];
+
+  pl.launches.forEach((it) => {
+    const px = ymToX(it.y, it.m, sY, sM, 2026, 12, xL, xR);
+    const isTurn = it.tier === "turning";
+    const r = isTurn ? 8.5 : (it.tier === "major" ? 6 : 4.5);
+    const anchor = px > xR - 95 ? "end" : (px < xL + 70 ? "start" : "middle");
+    const cleanName = it.name.replace("★ ", "");
+    const [bx0, bx1] = textBounds(px, cleanName, anchor, 6.2, 14);
+    const tier = allocTier(tlOcc, bx0, bx1, tlTiers);
+    const ly = cy + tier.dy;
+    const above = tier.above;
+
+    const g = el("g", { class: "tl-node" }, svg);
+    if (isTurn) el("circle", { cx: px, cy, r: 14, fill: C.orange, opacity: ".16" }, g);
+    el("line", { x1: px, y1: cy + (above ? -r : r), x2: px, y2: above ? ly + 6 : ly - 14, stroke: isTurn ? C.orange : pl.col, "stroke-width": 1.3 }, g);
+    el("circle", { cx: px, cy, r, fill: isTurn ? C.orange : pl.col, stroke: "#fff", "stroke-width": 2 }, g);
+
+    const lbl = el("text", { x: px, y: ly, "text-anchor": anchor, fill: isTurn ? "#C2410C" : "#0F172A", "font-size": isTurn ? 11.2 : 10.4, "font-weight": isTurn ? 700 : 600 }, g);
+    lbl.textContent = cleanName;
+    const dt = el("text", { x: px, y: above ? ly - 13 : ly + 13, "text-anchor": anchor, fill: "#64748B", "font-size": 9.5 }, g);
+    dt.textContent = fmtDateNum(it.y, it.m);
+
+    g.addEventListener("click", () => openDrawer({
+      eyebrow: pl.eyebrow,
+      title: it.name,
+      dt: it.d,
+      tag: isTurn ? "Strategic Turning Point" : (it.tier === "major" ? "Major Release" : "Incremental Update"),
+      tagBg: "#EFF6FF", tagCol: pl.col, tagBd: "#BFDBFE",
+      extraTag: it.ev, extraClass: it.ev === "MEASURED" ? "b-measured" : "b-implication",
+      prob: it.prob, built: it.built, evType: it.ev, why: it.why
+    }));
+  });
+
+  // Matrix
+  document.getElementById("pl-mat-title").textContent = pl.matrixTitle;
+  const mat = document.getElementById("pl-matrix");
+  mat.innerHTML = `
+    <thead>
+      <tr>
+        <th>Strategic Layer</th>
+        <th>2023</th>
+        <th>2024</th>
+        <th class="matrix-hl">2025</th>
+        <th>2026</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${pl.matrix.map(r => `
+        <tr>
+          <td class="row-label">${r.label}</td>
+          <td>${r.cells[0]}</td>
+          <td>${r.cells[1]}</td>
+          <td class="matrix-hl">${r.cells[2]}</td>
+          <td>${r.cells[3]}</td>
+        </tr>`).join("")}
+    </tbody>`;
+
+  // Turning Point Spotlight
+  document.getElementById("pl-spot-title").textContent = pl.spotTitle;
+  document.getElementById("pl-spot-note").textContent = pl.spotNote;
+  document.getElementById("pl-before-lbl").textContent = pl.beforeLbl;
+  document.getElementById("pl-after-lbl").textContent = pl.afterLbl;
+  document.getElementById("pl-before-list").innerHTML = pl.before.map(li => `<li>${li}</li>`).join("");
+  document.getElementById("pl-after-list").innerHTML = pl.after.map(li => `<li>${li}</li>`).join("");
+
+  // Table Filters
+  const tfGroup = document.getElementById("pl-table-filters");
+  const activeF = tableFilterState[pl.id] || "all";
+  const btns = [
+    { id: "all", label: `All (${pl.launches.length})` },
+    ...pl.tracks,
+    { id: "measured", label: "Measured Evidence Only" }
+  ];
+  tfGroup.innerHTML = btns.map(b => `<button class="seg-btn ${activeF === b.id ? "active" : ""}" data-tf="${b.id}">${b.label}</button>`).join("");
+  tfGroup.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      tableFilterState[pl.id] = btn.dataset.tf;
+      renderLaunchTable(pl);
+      tfGroup.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === btn));
+    });
+  });
+  renderLaunchTable(pl);
+}
+
+function renderLaunchTable(pl) {
+  const f = tableFilterState[pl.id] || "all";
+  const rows = pl.launches.filter(r => {
+    if (f === "measured") return r.ev === "MEASURED";
+    if (f !== "all") return r.track === f;
+    return true;
+  });
+  document.getElementById("pl-table-body").innerHTML = rows.map(r => `
+    <tr class="${r.tier === "turning" ? "is-turning" : ""}">
+      <td>
+        <strong>${r.name}</strong><br>
+        <span style="font-size:11.5px; color:var(--muted)">${r.d}</span>
+        ${r.tier === "turning" ? '<span class="badge b-turn">Turning</span>' : ""}
+      </td>
+      <td>${r.prob}</td>
+      <td>${r.built}</td>
+      <td>
+        <span class="badge ${r.ev === "MEASURED" ? "b-measured" : "b-implication"}">${r.ev}</span>
+        <div style="margin-top:5px;">${r.why}</div>
+      </td>
+    </tr>`).join("");
+}
+
+function renderCompetitiveSubtab(pl) {
+  const comp = pl.comp;
+  document.getElementById("comp-headline").textContent = comp.headline;
+  document.getElementById("comp-sub").textContent = comp.sub;
+  document.getElementById("comp-chart-title").textContent = comp.chartTitle;
+  document.getElementById("comp-caveats-body").innerHTML = comp.caveats;
+
+  document.getElementById("comp-stages").innerHTML = comp.stages.map(s => `
+    <div class="cs-box ${s.mid ? "mid" : ""}">
+      <div class="cs-yr">${s.yr}</div>
+      <div class="cs-t">${s.t}</div>
+      <div class="cs-d">${s.d}</div>
+    </div>`).join("");
+
+  const wrap = document.getElementById("comp-svg-container");
+  wrap.innerHTML = "";
+
+  let [sY, sM] = comp.startYM;
+  let [eY, eM] = comp.endYM;
+  if (pl.zoomOpt && zoomState[pl.id] === "focus") {
+    sY = pl.zoomOpt.sY; sM = pl.zoomOpt.sM; eY = pl.zoomOpt.eY; eM = pl.zoomOpt.eM;
+  }
+
+  const lanes = comp.lanes;
+  const W = 1180, xL = 198, xR = 1152, rowH = 112, topY = 44;
+  const H = topY + lanes.length * rowH + 28;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart" }, wrap);
+
+  // Focal highlight if zoomed or on Anthropic inflection year
+  if (!(pl.zoomOpt && zoomState[pl.id] === "focus") && sY <= 2025 && eY >= 2025) {
+    const f1 = ymToX(2025, 1, sY, sM, eY, eM, xL, xR);
+    const f2 = ymToX(2025, 12, sY, sM, eY, eM, xL, xR);
+    el("rect", { x: f1, y: topY - 10, width: Math.max(20, f2 - f1), height: H - topY - 22, fill: "#FDF6F2", rx: 6, opacity: ".65" }, svg);
+  }
+
+  // Monthly / Yearly ticks
+  for (let y = sY; y <= eY; y++) {
+    for (let m = 1; m <= 12; m++) {
+      if ((y === sY && m < sM) || (y === eY && m > eM)) continue;
+      const show = (eY - sY === 0) || (m === 1 || m === 7);
+      if (!show) continue;
+      const gx = ymToX(y, m, sY, sM, eY, eM, xL, xR);
+      el("line", { x1: gx, y1: topY - 6, x2: gx, y2: H - 22, stroke: m === 1 ? "#CBD5E1" : "#F1F5F9", "stroke-width": m === 1 ? 1.3 : 1 }, svg);
+      const t = el("text", { x: gx, y: H - 6, "text-anchor": "middle", fill: "#64748B", "font-size": 10, "font-weight": m === 1 ? 700 : 400 }, svg);
+      t.textContent = fmtDateNum(y, m);
+    }
+  }
+
+  // Compute coordinates first so arrows connect exact visible nodes
+  const coords = {};
+  lanes.forEach((lane, idx) => {
+    const cy = topY + idx * rowH + rowH / 2;
+    el("line", { x1: 12, y1: topY + idx * rowH + rowH, x2: W - 12, y2: topY + idx * rowH + rowH, stroke: "#E2E8F0", "stroke-width": 1 }, svg);
+    const lbl = el("text", { x: 16, y: cy + 4, fill: idx === 0 ? "#C2410C" : "#0F172A", "font-size": 12.5, "font-weight": 700 }, svg);
+    lbl.textContent = lane.name;
+    el("line", { x1: xL, y1: cy, x2: xR, y2: cy, stroke: idx === 0 ? "#D97757" : "#CBD5E1", "stroke-width": idx === 0 ? 2.5 : 1.6, opacity: ".5" }, svg);
+
+    const laneOcc = {};
+    const compTiers = [
+      { key: "u1", dy: -16 },
+      { key: "d1", dy: 18 },
+      { key: "u2", dy: -41 },
+      { key: "d2", dy: 43 }
+    ];
+
+    lane.items.forEach((it, j) => {
+      const val = it.y * 12 + (it.m - 1);
+      if (val < sY * 12 + (sM - 1) || val > eY * 12 + (eM - 1)) return;
+      const px = ymToX(it.y, it.m, sY, sM, eY, eM, xL, xR);
+      const pw = Math.min(182, Math.max(90, it.t.length * 6.0 + 20));
+      const pxClamped = Math.min(Math.max(px, xL + pw / 2 + 2), xR - pw / 2 - 2);
+      const tier = allocTier(laneOcc, pxClamped - pw / 2 - 4, pxClamped + pw / 2 + 4, compTiers);
+      coords[`${idx}_${j}`] = { x: px, y: cy, py: cy + tier.dy, pxClamped, pw, lane, item: it };
+    });
+  });
+
+  // Sequence Arcs
+  const defs = el("defs", {}, svg);
+  const mk = el("marker", { id: "comp-arr", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
+  el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: C.orange }, mk);
+
+  (comp.arcs || []).forEach((a, ai) => {
+    const p1 = coords[`${a.fromL}_${a.fromI}`];
+    const p2 = coords[`${a.toL}_${a.toI}`];
+    if (!p1 || !p2) return;
+    const bend = ai % 2 === 0 ? -18 : 18;
+    const midX = (p1.x + p2.x) / 2;
+    const midY = (p1.y + p2.y) / 2 + bend;
+    el("path", { d: `M ${p1.x} ${p1.y} Q ${midX} ${midY} ${p2.x} ${p2.y}`, fill: "none", stroke: C.orange, "stroke-width": 1.6, "stroke-dasharray": "4 3", "marker-end": "url(#comp-arr)" }, svg);
+    const tx = el("text", { x: midX, y: midY + (bend < 0 ? -3 : 11), "text-anchor": "middle", fill: "#C2410C", stroke: "#fff", "stroke-width": 3.5, "paint-order": "stroke", "font-size": 10, "font-weight": 700 }, svg);
+    tx.textContent = a.label;
+  });
+
+  // Interactive Pills on TOP of lines & arcs
+  Object.values(coords).forEach(pt => {
+    const it = pt.item;
+    const fill = it.role === "ant" ? C.orange : (it.role === "rival" ? C.blue : "#94A3B8");
+    const pw = pt.pw;
+    const pxClamped = pt.pxClamped;
+
+    const g = el("g", { class: "comp-node" }, svg);
+    el("line", { x1: pt.x, y1: pt.y, x2: pxClamped, y2: pt.py, stroke: fill, "stroke-width": 1.2 }, g);
+    el("circle", { cx: pt.x, cy: pt.y, r: 4, fill, stroke: "#fff", "stroke-width": 1.5 }, g);
+    el("rect", { x: pxClamped - pw / 2, y: pt.py - 11, width: pw, height: 22, rx: 11, fill, stroke: "#fff", "stroke-width": 1.5 }, g);
+    const tx = el("text", { x: pxClamped, y: pt.py + 3, "text-anchor": "middle", fill: "#fff", "font-size": 10, "font-weight": 700 }, g);
+    tx.textContent = it.t;
+
+    g.addEventListener("click", () => openDrawer({
+      eyebrow: `${pl.shortName} · ${pt.lane.name}`,
+      title: it.t,
+      dt: it.d,
+      tag: it.role === "ant" ? "Anthropic Launch" : (it.role === "rival" ? "Direct Rival Sequence" : "Market Context"),
+      tagBg: "#F8FAFC", tagCol: fill, tagBd: "#CBD5E1",
+      extraTag: it.ev, extraClass: it.ev === "MEASURED" ? "b-measured" : "b-implication",
+      k1: "Competitor / Player",
+      prob: pt.lane.name,
+      k2: "Launch Window",
+      built: it.d,
+      evType: it.ev,
+      why: it.why
+    }));
+  });
+}
+
+function renderLessonSubtab(pl) {
+  document.getElementById("lesson-kicker").textContent = `What Product Leaders Can Learn · ${pl.shortName}`;
+  document.getElementById("lesson-body").textContent = pl.lesson;
+
+  const list = document.getElementById("lesson-checklist");
+  const checks = checklistState[pl.id] || [false, false, false];
+  list.innerHTML = pl.questions.map((q, i) => `
+    <label class="check-item">
+      <input type="checkbox" data-qi="${i}" ${checks[i] ? "checked" : ""}>
+      <span>${q}</span>
+    </label>`).join("");
+
+  list.querySelectorAll("input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const qi = Number(cb.dataset.qi);
+      checklistState[pl.id][qi] = cb.checked;
+    });
+  });
+}
+
+// ==================== VIEW 3: LOCATE YOUR PRODUCT ====================
+function buildSliders() {
+  const box = document.getElementById("sliders-container");
+  box.innerHTML = "";
+  DIMS.forEach(d => {
+    const row = document.createElement("div");
+    row.className = "slider-row";
+    row.title = d.hint;
+    row.innerHTML = `
+      <label for="sl-${d.key}">${d.label}</label>
+      <input id="sl-${d.key}" type="range" min="1" max="5" step="0.5" value="${userScores[d.key]}">
+      <span class="slider-val" id="val-${d.key}">${userScores[d.key].toFixed(1)}</span>`;
+    box.appendChild(row);
+    row.querySelector("input").addEventListener("input", e => {
+      userScores[d.key] = parseFloat(e.target.value);
+      document.getElementById("val-" + d.key).textContent = userScores[d.key].toFixed(1);
+      renderAssess();
+    });
+  });
+}
+
+document.getElementById("reset-rubric").addEventListener("click", () => {
+  DIMS.forEach(d => {
+    userScores[d.key] = d.def;
+    const inp = document.getElementById("sl-" + d.key);
+    if (inp) inp.value = d.def;
+    const lbl = document.getElementById("val-" + d.key);
+    if (lbl) lbl.textContent = d.def.toFixed(1);
+  });
+  renderAssess();
+});
+
+function renderAssess() {
+  const wrap = document.getElementById("radar-svg-wrap");
+  wrap.innerHTML = "";
+  const S = 440, cx = 220, cy = 220, R = 148, n = DIMS.length;
+  const svg = el("svg", { viewBox: `0 0 ${S} ${S}`, style: "width:100%;max-width:440px;height:auto;" }, wrap);
+
+  for (let lv = 1; lv <= 5; lv++) {
+    const pts = DIMS.map((_, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      const r = (lv / 5) * R;
+      return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+    }).join(" ");
+    el("polygon", { points: pts, fill: "none", stroke: "#E2E8F0", "stroke-width": lv === 5 ? 1.5 : 1 }, svg);
+  }
+  DIMS.forEach((d, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    const x2 = cx + R * Math.cos(a), y2 = cy + R * Math.sin(a);
+    el("line", { x1: cx, y1: cy, x2, y2, stroke: "#E2E8F0", "stroke-width": 1 }, svg);
+    const lx = cx + (R + 24) * Math.cos(a), ly = cy + (R + 20) * Math.sin(a);
+    const anc = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+    const t = el("text", { x: lx, y: ly + 3, "text-anchor": anc, fill: "#334155", "font-size": 10.5, "font-weight": 600 }, svg);
+    t.textContent = d.label;
+  });
+
+  function polyPts(fn) {
+    return DIMS.map((d, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      const r = (fn(d) / 5) * R;
+      return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+    }).join(" ");
+  }
+  el("polygon", { points: polyPts(d => d.a23), fill: "#94A3B8", "fill-opacity": ".12", stroke: "#94A3B8", "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+  el("polygon", { points: polyPts(d => d.a26), fill: C.blue, "fill-opacity": ".12", stroke: C.blue, "stroke-width": 2 }, svg);
+  el("polygon", { points: polyPts(d => userScores[d.key]), fill: C.orange, "fill-opacity": ".25", stroke: C.orange, "stroke-width": 2.6 }, svg);
+
+  // Compute top 2 gaps against 2026 trajectory
+  const ranked = [...DIMS].map(d => ({ ...d, gap: d.a26 - userScores[d.key] })).sort((a, b) => b.gap - a.gap);
+  const top2 = ranked.slice(0, 2);
+  const avg = DIMS.reduce((s, d) => s + userScores[d.key], 0) / n;
+  const stage = avg < 2.2 ? "Stage 1 (2023 Q&A Model Wrapper)" : (avg < 3.2 ? "Stage 2 (2024 Context & Workspace)" : (avg < 4.2 ? "Stage 3 (2025 Task Execution)" : "Stage 4 (2026 Integrated Ecosystem)"));
+
+  // Deduplicate if top 2 point to same product line
+  const uniquePls = [];
+  top2.forEach(item => {
+    if (!uniquePls.find(x => x.plId === item.plMap)) uniquePls.push({ plId: item.plMap, dim: item });
+  });
+  if (uniquePls.length === 1 && ranked[2]) {
+    uniquePls.push({ plId: ranked[2].plMap, dim: ranked[2] });
+  }
+
+  document.getElementById("gap-text").innerHTML = `
+    <strong>Estimated Stage:</strong> ${stage} (avg ${avg.toFixed(1)}/5.0).<br>
+    Your widest gaps vs. Anthropic&rsquo;s 2026 stack are <strong>${top2[0].label}</strong> (-${top2[0].gap.toFixed(1)}) and <strong>${top2[1].label}</strong> (-${top2[1].gap.toFixed(1)}).<br>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+      ${uniquePls.map(u => {
+        const plObj = PRODUCT_LINES[u.plId];
+        return `<button class="seg-btn" style="background:#fff;border:1px solid var(--warm-border);color:var(--orange-dark)" onclick="openProductLine('${u.plId}','evol')">Study ${plObj.shortName} (Fixes ${u.dim.label}) &rarr;</button>`;
+      }).join("")}
+    </div>`;
+}
+
+// ==================== BOOTSTRAP ====================
+renderOverview();
+renderSwitcher();
+buildSliders();
+renderAssess();
+applyHash();
+</script>
+</body>
+</html>
