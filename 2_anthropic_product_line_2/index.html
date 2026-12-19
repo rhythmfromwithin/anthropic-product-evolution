@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02A · Evolution Trajectory · Developer &amp; Agent Platform + Foundation Models</title>
+<meta name="description" content="45-month interactive visual chronology of Anthropic's Foundation Models (31 releases) and Developer &amp; Agent Platform (Mar 2023 – Dec 2026): three platform turning points, four model waves, and log-scale pricing economics.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif' font-size='27' font-weight='800' fill='%23FFFFFF'%3E02%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-2: #f8f9fa;
+    --ink: #202124;
+    --muted: #5f6368;
+    --faint: #80868b;
+    --line: #dadce0;
+    --accent: #1a73e8;
+    --accent-hover: #174ea6;
+    --g-blue: #4285f4;
+    --g-red: #ea4335;
+    --g-yellow: #fbbc05;
+    --g-green: #34a853;
+    --coral: #D96B43;
+    --coral-dark: #B54720;
+    --coral-bg: #FFF7F3;
+    --coral-border: #F3C4B0;
+    --teal: #0F766E;
+    --teal-bg: #F0FDF9;
+    --teal-border: #99F6E4;
+    --purple: #7C3AED;
+    --crimson: #B91C1C;
+    --blue: #2563EB;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+
+  .wrap-full { max-width: 1480px; margin: 0 auto; padding: 24px 22px 72px; }
+
+  /* Editorial Header */
+  header.site {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    position: relative;
+  }
+  header.site::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 4px;
+    background: linear-gradient(to right, var(--g-blue) 0 25%, var(--g-red) 25% 50%, var(--g-yellow) 50% 75%, var(--g-green) 75% 100%);
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .g-mark { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .g-mark i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+  .g-mark i:nth-child(1) { background: var(--g-blue); }
+  .g-mark i:nth-child(2) { background: var(--g-red); }
+  .g-mark i:nth-child(3) { background: var(--g-yellow); }
+  .g-mark i:nth-child(4) { background: var(--g-green); }
+  .site-meta-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .site-meta-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .site-meta-links a:hover { color: var(--ink); }
+
+  /* Case Study Nav Chrome */
+  .cs-anthropic { color: #0f172a; min-width: 0; max-width: 100%; }
+  .cs-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .cs-crumb-row { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; }
+  .cs-back { font-size: 13px; font-weight: 600; color: #64748b; text-decoration: none; }
+  .cs-back:hover { color: #0f172a; }
+  .cs-crumb-sep { color: #cbd5e1; font-size: 12px; }
+  .cs-crumb-label { font-size: 13px; font-weight: 700; color: #0f172a; }
+  .cs-status-pill {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #1e293b;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+  .cs-study-nav {
+    position: sticky;
+    top: 8px;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 6px 8px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    margin-bottom: 18px;
+  }
+  .cs-study-nav-track {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cs-study-nav-track::-webkit-scrollbar { display: none; }
+  .cs-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease;
+  }
+  .cs-nav-pill.is-live { color: #1e293b; background: #f8fafc; border-color: #e2e8f0; }
+  .cs-nav-pill.is-live:hover { color: #0f172a; background: #f1f5f9; border-color: #cbd5e1; }
+  .cs-nav-pill.is-active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16); }
+  .cs-nav-pill.is-active:hover { background: #1e293b; color: #fff; }
+  .cs-nav-pill.is-soon { color: #94a3b8; background: transparent; border-color: #f1f5f9; cursor: not-allowed; user-select: none; }
+  .cs-nav-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(15, 23, 42, 0.06);
+    color: inherit;
+    line-height: 1.3;
+  }
+  .cs-nav-pill.is-active .cs-nav-code { background: rgba(255, 255, 255, 0.18); color: #fff; }
+  .cs-nav-pill.is-soon .cs-nav-code { background: #f8fafc; color: #94a3b8; }
+  .cs-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; flex-shrink: 0; }
+  .cs-nav-pill.is-active .cs-nav-dot { background: #fdba74; }
+
+  /* Sub-View Switcher (02A vs 02B) */
+  .subview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subview-pills { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 10px; background: #F1F5F9; border: 1px solid #E2E8F0; }
+  .subview-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 7px; font-size: 12.4px; font-weight: 700; color: #475569; text-decoration: none; transition: all .14s ease; }
+  .subview-link:hover { color: #0f172a; }
+  .subview-link.active { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+  .subview-badge { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; }
+  .subview-link.active .subview-badge { background: var(--coral-bg); color: var(--coral-dark); }
+
+  /* Visual Card System (matched to claude-apps) */
+  .ca-visual {
+    background: #fff;
+    border: 1px solid #E5E2DC;
+    border-radius: 14px;
+    padding: 20px 24px 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .ca-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1.5px solid #E5E2DC;
+    padding-bottom: 12px;
+  }
+  .ca-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 4px;
+  }
+  h1.ca-title, h2.ca-title {
+    margin: 0 0 4px;
+    font-size: clamp(20px, 2.4vw, 27px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #1c1917;
+    line-height: 1.18;
+  }
+  .ca-subtitle { margin: 0; font-size: 13.5px; color: #57534e; max-width: 920px; }
+  .ca-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 2px; }
+  .ca-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #E5E2DC;
+    background: #faf9f6;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .ca-pill.coral { background: var(--coral-bg); border-color: var(--coral-border); color: var(--coral-dark); }
+  .ca-pill.teal { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal); }
+  .ca-pill.crimson { background: #FEF2F2; border-color: #FECACA; color: var(--crimson); }
+
+  /* Filter pill bar for Visual 02 */
+  .tier-filter-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: #F1F5F9;
+    padding: 4px;
+    border-radius: 999px;
+  }
+  .tier-btn {
+    border: none;
+    background: transparent;
+    color: #334155;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all .14s ease;
+  }
+  .tier-btn:hover { color: #0f172a; }
+  .tier-btn.active { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+  .tier-swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .ca-interact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #57534e;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: #FAF9F7;
+    border: 1px solid #E5E2DC;
+  }
+  .spotlight-pills { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sp-label { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 10.4px; color: #64748B; margin-right: 2px; }
+  .sp-btn {
+    border: 1px solid #CBD5E1; background: #FFFFFF; color: #1E293B;
+    font-family: inherit; font-size: 11.2px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    transition: all .14s ease; white-space: nowrap;
+  }
+  .sp-btn:hover { border-color: #475569; background: #F8FAFC; }
+  .sp-btn.is-active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+  .sp-btn.is-coupled.is-active { background: #0F766E; border-color: #0F766E; color: #FFFFFF; }
+  .ca-interact-hint strong { color: var(--teal); }
+  .ca-reset-btn {
+    border: 1px solid var(--teal-border);
+    background: var(--teal-bg);
+    color: var(--teal);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .14s ease;
+  }
+  .ca-reset-btn[hidden] { display: none; }
+  .ca-reset-btn:hover { background: #ccfbf1; }
+
+  .ca-scroll-hint {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #faf9f6;
+    border: 1px solid #E5E2DC;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #57534e;
+  }
+  .ca-svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E5E2DC;
+    border-radius: 10px;
+    background: #fff;
+    padding: 6px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ca-svg { display: block; width: 100%; min-width: 1120px; height: auto; }
+  .ca-svg .ca-node { cursor: pointer; transition: opacity .16s ease; }
+  .ca-svg .ca-node:focus-visible { outline: none; }
+  .ca-svg .ca-node:hover .ca-card-rect, .ca-svg .ca-node:focus-visible .ca-card-rect {
+    filter: drop-shadow(0 3px 8px rgba(15, 23, 42, .14));
+  }
+  .ca-svg .ca-pin:hover .ca-pin-title, .ca-svg .ca-pin:focus-visible .ca-pin-title {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ca-svg .ca-node:hover .ca-dot, .ca-svg .ca-node:focus-visible .ca-dot {
+    filter: drop-shadow(0 0 5px rgba(15, 23, 42, .35));
+  }
+  .ca-svg .ca-node.is-dimmed { opacity: .15; }
+  .ca-svg .ca-node.is-lit .ca-card-rect {
+    stroke-width: 2.3;
+    filter: drop-shadow(0 3px 9px rgba(15, 118, 110, .2));
+  }
+  .ca-svg .co-bridge { transition: opacity .18s ease, stroke-width .18s ease; }
+  .ca-svg .co-bridge.is-dimmed { opacity: .07; }
+  .ca-svg .co-bridge.is-lit path, .ca-svg .co-bridge.is-lit line { stroke-width: 2.5 !important; opacity: 1 !important; }
+  .ca-svg .fm-node { cursor: pointer; transition: opacity .16s ease; }
+  .ca-svg .fm-node:hover text { text-decoration: underline; text-underline-offset: 2px; }
+  .ca-svg .fm-node:hover circle.fm-dot { filter: drop-shadow(0 0 6px rgba(15, 23, 42, .35)); }
+  .ca-svg .fm-node.is-dimmed { opacity: .13; }
+  .ca-svg .fm-node.is-lit rect.fm-pill { stroke-width: 2.1; filter: drop-shadow(0 2px 7px rgba(15, 118, 110, .22)); }
+  .coev-card { cursor: pointer; transition: transform .14s ease; }
+  .coev-card:hover rect.coev-bg, .coev-card:focus-visible rect.coev-bg { stroke-width: 2.2; filter: drop-shadow(0 4px 12px rgba(15,23,42,.12)); }
+  .coev-card:focus-visible { outline: none; }
+  .ca-pill.navy { background: #F1F5F9; border-color: #94A3B8; color: #0F172A; }
+  .ca-pill.purple { background: #F5F3FF; border-color: #DDD6FE; color: #6D28D9; }
+  .b-series { transition: opacity .18s ease; }
+  .b-series.is-dimmed { opacity: .10; }
+  .b-dot { cursor: pointer; }
+  .b-dot:hover circle.b-ring, .b-dot:focus-visible circle.b-ring { opacity: .34; }
+  .b-dot:focus-visible { outline: none; }
+  .mi-card { background: #fff; border: 1px solid #E5E2DC; border-radius: 14px; padding: 20px 24px 18px; box-shadow: 0 1px 3px rgba(15,23,42,.05); margin-bottom: 20px; }
+  .mi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .mi-item { background: #FAF9F7; border: 1px solid #E5E2DC; border-radius: 10px; padding: 14px 14px 13px; border-top: 3.5px solid var(--coral); display: flex; flex-direction: column; gap: 6px; }
+  .mi-item.teal { border-top-color: var(--teal); background: #F8FEFC; }
+  .mi-item.blue { border-top-color: var(--blue); background: #F8FBFF; }
+  .mi-item.purple { border-top-color: var(--purple); background: #FBFAFF; }
+  .mi-item.navy { border-top-color: #0F172A; background: #F8FAFC; }
+  .mi-stat { font-size: 15.5px; font-weight: 850; color: #0F172A; letter-spacing: -.015em; line-height: 1.15; }
+  .mi-kicker { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748B; }
+  .mi-item h3 { margin: 0; font-size: 13.4px; font-weight: 800; color: #1C1917; line-height: 1.28; }
+  .mi-item p { margin: 0; font-size: 12.1px; color: #334155; line-height: 1.48; }
+  .mi-item code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: #fff; border: 1px solid #E2E8F0; border-radius: 4px; padding: 0 3px; color: #0F172A; }
+  .mi-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid #E5E2DC; font-size: 11.6px; color: #64748B; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+  @media (max-width: 1180px) { .mi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 780px) { .mi-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Visual 02 series dimming */
+  .v2-svg .v2-series { transition: opacity .18s ease; }
+  .v2-svg .v2-series.is-dimmed { opacity: .14; }
+  .v2-svg .v2-dot { cursor: pointer; transition: transform .12s ease; }
+  .v2-svg .v2-dot:hover circle.v2-dot-main, .v2-svg .v2-dot:focus-visible circle.v2-dot-main {
+    filter: drop-shadow(0 0 5px rgba(15, 23, 42, .4));
+    stroke-width: 2.4;
+  }
+  .v2-svg .v2-dot:focus-visible { outline: none; }
+
+  /* KPI Stack */
+  .ca-kpi-stack { display: flex; flex-direction: column; gap: 6px; }
+  .ca-kpi-row {
+    border-radius: 8px;
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ca-kpi-coral { background: var(--coral-bg); border: 1px solid var(--coral-border); }
+  .ca-kpi-coral .ca-kpi-metric { color: var(--coral-dark); }
+  .ca-kpi-teal { background: var(--teal-bg); border: 1px solid var(--teal-border); }
+  .ca-kpi-teal .ca-kpi-metric { color: var(--teal); }
+  .ca-kpi-neutral { background: #faf9f6; border: 1px solid #E5E2DC; }
+  .ca-kpi-neutral .ca-kpi-metric { color: #1c1917; }
+  .ca-kpi-metric {
+    width: 175px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 19.5px;
+    font-weight: 850;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ca-kpi-desc { font-size: 12.6px; color: #1c1917; line-height: 1.38; }
+  .ca-tag-inline { color: #57534e; font-size: 11.8px; font-weight: 600; }
+
+  /* Tradeoffs Box */
+  .ca-tradeoffs {
+    background: #eff6ff;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: 11px 16px;
+  }
+  .ca-tradeoffs-kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 6px;
+  }
+  .ca-tradeoffs-list { display: flex; flex-direction: column; gap: 5px; font-size: 12.4px; color: #1e293b; line-height: 1.42; }
+
+  .ca-vis-footer {
+    padding-top: 8px;
+    border-top: 1px solid #E5E2DC;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 11.5px;
+    color: #78716c;
+  }
+
+  /* Context Card */
+  .ca-context-card {
+    margin-top: 6px;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .ca-context-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .ca-ctx-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); margin-bottom: 3px; }
+  h2.ca-ctx-title { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; line-height: 1.25; }
+  .ca-ctx-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #E2E8F0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .ca-ctx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ca-ctx-item {
+    background: #f8fafc;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 14px 15px;
+  }
+  .ca-ctx-item h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+  .ca-ctx-item p { margin: 0; font-size: 12.8px; color: #334155; line-height: 1.5; }
+  .ca-ctx-item code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.6px;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 0 4px;
+    color: #0f172a;
+  }
+  .ca-ctx-upcoming {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #F1F5F9;
+    font-size: 12px;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Chapter Pager */
+  .cs-chapter-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .cs-pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    background: #fff;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color .14s ease, transform .14s ease, box-shadow .14s ease;
+  }
+  a.cs-pager-card:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+  .cs-pager-card.is-next { text-align: right; align-items: flex-end; }
+  .cs-pager-card.is-soon { background: #f8fafc; border-style: dashed; opacity: .82; cursor: default; }
+  .cs-pager-kicker { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); }
+  .cs-pager-card.is-soon .cs-pager-kicker { color: #64748b; }
+  .cs-pager-title { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+  .cs-pager-sub { font-size: 12px; color: #64748b; line-height: 1.4; }
+
+  .cs-footer-meta {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 12px;
+    color: #64748b;
+  }
+  footer.site {
+    margin-top: 40px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--faint);
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  footer.site a { color: var(--muted); }
+
+  /* Floating Hover Tooltip */
+  .ca-tooltip {
+    position: fixed;
+    z-index: 220;
+    pointer-events: none;
+    max-width: 315px;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(8px);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, .28);
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .12s ease, transform .12s ease;
+  }
+  .ca-tooltip.visible { opacity: 1; transform: translateY(0); }
+  .ca-tt-meta { font-size: 10.5px; font-weight: 700; color: #fdba74; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .ca-tt-title { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 4px; }
+  .ca-tt-summary { font-size: 11.5px; color: #cbd5e1; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ca-tt-prompt { font-size: 10.5px; font-weight: 600; color: #93c5fd; margin-top: 6px; }
+
+  /* Slide-Over Inspector Drawer */
+  .ca-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.34);
+    z-index: 250;
+    display: none;
+    justify-content: flex-end;
+  }
+  .ca-drawer-backdrop.open { display: flex; }
+  .ca-drawer {
+    width: 460px;
+    max-width: 94vw;
+    background: #fff;
+    height: 100%;
+    overflow-y: auto;
+    padding: 22px 24px 18px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: #0f172a;
+  }
+  .ca-drawer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid #E2E8F0;
+    border-left: 4px solid var(--coral);
+    padding-left: 12px;
+    padding-bottom: 12px;
+  }
+  .ca-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--coral-dark);
+    background: var(--coral-bg);
+    border: 1px solid var(--coral-border);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .ca-dr-heading { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700; color: #0f172a; }
+  .ca-dr-date { font-size: 12.5px; color: #64748b; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .ca-dr-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ca-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .ca-b-measured { background: #ecfdf5; color: #047857; border: 1px solid #A7F3D0; }
+  .ca-b-observed { background: #f1f5f9; color: #334155; border: 1px solid #CBD5E1; }
+  .ca-b-coral { background: var(--coral-bg); color: var(--coral-dark); border: 1px solid var(--coral-border); }
+  .ca-b-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+  .ca-b-purple { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+  .ca-b-crimson { background: #FEF2F2; color: var(--crimson); border: 1px solid #FECACA; }
+  .ca-b-blue { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .ca-drawer-close {
+    border: 1px solid #E2E8F0;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+  }
+  .ca-drawer-close:hover { background: #e2e8f0; }
+  .ca-drawer-section { border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+  .ca-drawer-evidence { background: #fffbf8; border-color: #f1ddd3; }
+  .ca-drawer-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-bottom: 4px; }
+  .ca-ev-k { color: var(--coral-dark); }
+  .ca-drawer-v { font-size: 13.5px; color: #334155; line-height: 1.5; }
+  .ca-drawer-nav {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ca-drawer-step-btn {
+    border: 1px solid #E2E8F0;
+    background: #fff;
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .14s;
+  }
+  .ca-drawer-step-btn:hover:not(:disabled) { border-color: #1e293b; background: #f8fafc; }
+  .ca-drawer-step-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .ca-drawer-pos { font-size: 11.5px; color: #64748b; text-align: center; flex: 1; font-variant-numeric: tabular-nums; }
+  .ca-drawer-kbd { font-size: 11px; color: #64748b; text-align: center; }
+
+  @media (max-width: 1080px) {
+    .ca-scroll-hint { display: flex; }
+    .ca-ctx-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .ca-kpi-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .ca-kpi-metric { width: auto; }
+  }
+  @media (max-width: 720px) {
+    .cs-chapter-pager { grid-template-columns: minmax(0, 1fr); }
+    .cs-pager-card.is-next { text-align: left; align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .wrap-full { padding: 14px 12px 48px; }
+    .ca-visual { padding: 14px; }
+    h1.ca-title, h2.ca-title { font-size: 19px; }
+    .ca-ctx-card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap-full">
+  <header class="site">
+    <a class="wordmark" href="../index.html">
+      <span class="g-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Anthropic Product Strategy Case Study
+    </a>
+    <div class="site-meta-links">
+      <a href="./competitor-landscape.html">02B · Competitor Landscape</a>
+    </div>
+  </header>
+
+  <div class="cs-anthropic">
+    <div class="cs-nav-header">
+      <div class="cs-crumb-row">
+        <a class="cs-back" href="../index.html">&larr; Portfolio Overview</a>
+        <span class="cs-crumb-sep" aria-hidden="true">/</span>
+        <span class="cs-crumb-label">Foundation Models + Product Line 02</span>
+      </div>
+      <span class="cs-status-pill">Anthropic-Only Workspace Data &middot; Chapter 02 Live</span>
+    </div>
+
+    <nav class="cs-study-nav" aria-label="Anthropic Case Study Chapters">
+      <div class="cs-study-nav-track" id="cs-study-nav-track">
+        <a href="../index.html" class="cs-nav-pill is-live" title="8-Lane Portfolio Overview">
+          <span class="cs-nav-lbl">Overview</span>
+          <span class="cs-nav-dot" aria-hidden="true"></span>
+        </a>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">01</span><span class="cs-nav-lbl">Apps &amp; Plans</span></span>
+        <a href="#visual-01" class="cs-nav-pill is-live is-active" aria-current="page" title="02 · Developer &amp; Agent Platform + Foundation Models">
+          <span class="cs-nav-code">02</span>
+          <span class="cs-nav-lbl">Dev Platform &amp; Models</span>
+          <span class="cs-nav-dot" aria-hidden="true"></span>
+        </a>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">03</span><span class="cs-nav-lbl">Claude Code</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">04</span><span class="cs-nav-lbl">Workplace</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">05</span><span class="cs-nav-lbl">Security</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">06</span><span class="cs-nav-lbl">Verticals</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">07</span><span class="cs-nav-lbl">Design</span></span>
+      </div>
+    </nav>
+
+    <!-- Sub-view Switcher -->
+    <div class="subview-bar">
+      <div class="subview-pills" role="tablist" aria-label="Chapter 02 Views">
+        <a href="./index.html" class="subview-link active" role="tab" aria-selected="true">
+          <span class="subview-badge">02A</span>
+          <span>Evolution Trajectory</span>
+        </a>
+        <a href="./competitor-landscape.html" class="subview-link" role="tab" aria-selected="false">
+          <span class="subview-badge">02B</span>
+          <span>Competitor Landscape</span>
+        </a>
+      </div>
+      <span style="font-size:12px; color:#64748b;">2 views in this release &middot; Evolution Trajectory &amp; Competitor Landscape</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VISUAL 01: INTERACTIVE CAUSAL CHRONOLOGY TIMELINE            -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-01" aria-label="Foundation Models and Product Line 02 Evolution Visual">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">AGENT PM PLAYBOOK &middot; PRODUCT LINE 02: DEVELOPER &amp; AGENT PLATFORM + FOUNDATION MODELS &middot; VISUAL 01</div>
+          <h1 class="ca-title">How Did Anthropic&rsquo;s Models &amp; Dev Platform Co-Evolve from a Raw API to a Full-Stack Agent Runtime?</h1>
+          <p class="ca-subtitle">45-month synchronized dual timeline (Mar 2023 &ndash; Dec 2026): <strong>Developer &amp; Agent Platform launches above the spine</strong> aligned directly to <strong>all 25 chronological Foundation Model launches (31 distinct releases) below</strong></p>
+        </div>
+        <div class="ca-legend" aria-label="Chart Legend">
+          <span class="ca-pill coral">&starf; Platform Turning Point</span>
+          <span class="ca-pill">&bull; Platform Launch</span>
+          <span class="ca-pill navy">&bull; Major Model Drop</span>
+          <span class="ca-pill purple">&bull; Fable/Mythos Frontier</span>
+          <span class="ca-pill teal">&#9478; Coupled Bridge</span>
+          <span class="ca-pill crimson">&times; Regulatory Halt</span>
+        </div>
+      </div>
+
+      <div class="ca-interact-bar" role="group" aria-label="Spotlight co-evolution pairs and model eras">
+        <div class="spotlight-pills" id="spotlight-pills">
+          <span class="sp-label">Spotlight:</span>
+          <button type="button" class="sp-btn is-active" data-sp="all">All Launches</button>
+          <button type="button" class="sp-btn is-coupled" data-sp="coupled">&#9889; Coupled Co-Launches (10 Pairs)</button>
+          <button type="button" class="sp-btn" data-sp="1">&#9312; Context Era (&rsquo;23 &middot; 5)</button>
+          <button type="button" class="sp-btn" data-sp="2">&#9313; Tools &amp; Vision (&rsquo;24 &middot; 6)</button>
+          <button type="button" class="sp-btn" data-sp="3">&#9314; Reasoning &amp; SDK (&rsquo;25 &middot; 7)</button>
+          <button type="button" class="sp-btn" data-sp="4">&#9315; Cadence &amp; VPC (&rsquo;26 &middot; 13)</button>
+        </div>
+        <button type="button" class="ca-reset-btn" id="ca-reset-unlock" hidden>
+          Spotlight: <span id="ca-active-unlock-num"></span> &middot; Reset &times;
+        </button>
+      </div>
+
+      <div class="ca-scroll-hint">
+        <span>Scroll dual timeline horizontally &rarr;</span>
+        <span>Mar 2023 – Dec 2026</span>
+      </div>
+
+      <div class="ca-svg-wrap" id="ca-svg-wrap">
+        <svg viewBox="0 0 1520 714" class="ca-svg" id="v1-svg" role="img" aria-label="45-month synchronized dual timeline: Product Line 02 Developer and Agent Platform above spine aligned with 25 chronological Foundation Model launches representing 31 releases below spine">
+          <!-- Section Eyebrow Labels -->
+          <text x="40" y="71" font-size="9.5" font-weight="800" fill="#B54720" letter-spacing="0.08em">
+            ABOVE SPINE &middot; PRODUCT LINE 02: DEVELOPER &amp; AGENT PLATFORM (19 MILESTONES) [OBSERVED]
+          </text>
+          <text x="40" y="422" font-size="9.5" font-weight="800" fill="#0F766E" letter-spacing="0.08em">
+            BELOW SPINE &middot; UNDERLYING FOUNDATION MODELS LAUNCH TIMELINE (25 DATES &middot; 31 DISTINCT RELEASES) [OBSERVED / MEASURED]
+          </text>
+
+          <!-- 5 Top Capability Stage Headers -->
+          <g>
+            <rect x="40" y="6" width="246" height="46" rx="4" fill="#FAF9F6" stroke="#E7E5E4" stroke-width="1"></rect>
+            <rect x="40" y="6" width="246" height="3" rx="1.5" fill="#CBD5E1"></rect>
+            <text x="50" y="22" font-size="9" font-weight="800" fill="#64748B" letter-spacing="0.06em">STAGE 1 &middot; 2023</text>
+            <text x="50" y="37" font-size="12.2" font-weight="800" fill="#1C1917">Long-Context Model API</text>
+            <text x="50" y="48.5" font-size="9.4" fill="#57534E">Raw completions + cloud procurement rails</text>
+          </g>
+          <g>
+            <rect x="290" y="6" width="296" height="46" rx="4" fill="#FAF9F6" stroke="#E7E5E4" stroke-width="1"></rect>
+            <rect x="290" y="6" width="296" height="3" rx="1.5" fill="#D96B43"></rect>
+            <text x="300" y="22" font-size="9" font-weight="800" fill="#B54720" letter-spacing="0.06em">STAGE 2 &middot; 2024</text>
+            <text x="300" y="37" font-size="12.2" font-weight="800" fill="#1C1917">Stateful &amp; Connected Tools</text>
+            <text x="300" y="48.5" font-size="9.4" fill="#57534E">Caching economics + GUI + open MCP</text>
+          </g>
+          <g>
+            <rect x="590" y="6" width="296" height="46" rx="4" fill="#FAF9F6" stroke="#E7E5E4" stroke-width="1"></rect>
+            <rect x="590" y="6" width="296" height="3" rx="1.5" fill="#CBD5E1"></rect>
+            <text x="600" y="22" font-size="9" font-weight="800" fill="#64748B" letter-spacing="0.06em">STAGE 3 &middot; 2025</text>
+            <text x="600" y="37" font-size="12.2" font-weight="800" fill="#1C1917">Reusable Agent Harness</text>
+            <text x="600" y="48.5" font-size="9.4" fill="#57534E">Thinking budgets + server runtime + SDK</text>
+          </g>
+          <g>
+            <rect x="890" y="6" width="272" height="46" rx="4" fill="#FAF9F6" stroke="#E7E5E4" stroke-width="1"></rect>
+            <rect x="890" y="6" width="272" height="3" rx="1.5" fill="#D96B43"></rect>
+            <text x="900" y="22" font-size="9" font-weight="800" fill="#B54720" letter-spacing="0.06em">STAGE 4 &middot; 2026 H1</text>
+            <text x="900" y="37" font-size="12.2" font-weight="800" fill="#1C1917">Hosted Agent Control Plane</text>
+            <text x="900" y="48.5" font-size="9.4" fill="#57534E">Managed sandboxes, memory &amp; effort knobs</text>
+          </g>
+          <g>
+            <rect x="1166" y="6" width="334" height="46" rx="4" fill="#FAF9F6" stroke="#E7E5E4" stroke-width="1"></rect>
+            <rect x="1166" y="6" width="334" height="3" rx="1.5" fill="#D96B43"></rect>
+            <text x="1176" y="22" font-size="9" font-weight="800" fill="#B54720" letter-spacing="0.06em">STAGE 5 &middot; 2026 H2</text>
+            <text x="1176" y="37" font-size="12.2" font-weight="800" fill="#1C1917">Perimeter &amp; Auto-Routed Stack</text>
+            <text x="1176" y="48.5" font-size="9.4" fill="#57534E">Self-hosted VPC runtime + 80&times; auto-routing</text>
+          </g>
+
+          <!-- Timeline Spine Bar -->
+          <g>
+            <rect x="30" y="368" width="1470" height="34" rx="5" fill="#F5F3EF" stroke="#D6D3D1" stroke-width="1.2"></rect>
+            <line x1="30" y1="386" x2="1500" y2="386" stroke="#E5E2DC" stroke-width="1"></line>
+            <!-- Year dividers & labels -->
+            <text x="46" y="381" font-size="10.5" font-weight="800" fill="#1C1917">2023</text>
+            <line x1="290" y1="56" x2="290" y2="408" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="290" y1="368" x2="290" y2="402" stroke="#A8A29E" stroke-width="1.3"></line>
+            <text x="298" y="381" font-size="10.5" font-weight="800" fill="#1C1917">2024</text>
+            <line x1="590" y1="56" x2="590" y2="408" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="590" y1="368" x2="590" y2="402" stroke="#A8A29E" stroke-width="1.3"></line>
+            <text x="598" y="381" font-size="10.5" font-weight="800" fill="#1C1917">2025</text>
+            <line x1="890" y1="56" x2="890" y2="408" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="890" y1="368" x2="890" y2="402" stroke="#A8A29E" stroke-width="1.3"></line>
+            <text x="904" y="381" font-size="10.5" font-weight="800" fill="#1C1917">2026 (to Dec 15 &middot; 1.68&times; scale)</text>
+            <!-- Scale break // -->
+            <rect x="883" y="365" width="14" height="40" fill="#FFFFFF"></rect>
+            <line x1="885" y1="404" x2="891" y2="366" stroke="#78716C" stroke-width="1.6"></line>
+            <line x1="890" y1="404" x2="896" y2="366" stroke="#78716C" stroke-width="1.6"></line>
+
+            <!-- Month ticks -->
+            <line x1="40" y1="386" x2="40" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="42" y="397.5" font-size="8.2" font-weight="700" fill="#57534E">Mar</text>
+            <line x1="65" y1="386" x2="65" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line>
+            <line x1="90" y1="386" x2="90" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="90" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">May</text>
+            <line x1="140" y1="386" x2="140" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="140" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Jul</text>
+            <line x1="190" y1="386" x2="190" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="190" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Sep</text>
+            <line x1="240" y1="386" x2="240" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="240" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Nov</text>
+
+            <line x1="340" y1="386" x2="340" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="340" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Mar</text>
+            <line x1="415" y1="386" x2="415" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="415" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Jun</text>
+            <line x1="465" y1="386" x2="465" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="465" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Aug</text>
+            <line x1="515" y1="386" x2="515" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="515" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Oct</text>
+            <line x1="540" y1="386" x2="540" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="540" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Nov</text>
+
+            <line x1="615" y1="386" x2="615" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="615" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Feb</text>
+            <line x1="690" y1="386" x2="690" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="690" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">May</text>
+            <line x1="790" y1="386" x2="790" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="790" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Sep</text>
+            <line x1="815" y1="386" x2="815" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="815" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Oct</text>
+            <line x1="840" y1="386" x2="840" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="840" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Nov</text>
+            <line x1="865" y1="386" x2="865" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="865" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Dec</text>
+
+            <line x1="932" y1="386" x2="932" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="932" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Feb</text>
+            <line x1="1016" y1="386" x2="1016" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="1016" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Apr</text>
+            <line x1="1100" y1="386" x2="1100" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="1100" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Jun</text>
+            <line x1="1226" y1="386" x2="1226" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="1226" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Sep</text>
+            <line x1="1268" y1="386" x2="1268" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="1268" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Oct</text>
+            <line x1="1310" y1="386" x2="1310" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="1310" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Nov</text>
+            <line x1="1352" y1="386" x2="1352" y2="402" stroke="#D6D3D1" stroke-width="0.9"></line><text x="1352" y="397.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#57534E">Dec</text>
+          </g>
+
+          <!-- 3 HERO TURNING POINTS -->
+          <g class="ca-node ca-hero" tabindex="0" role="button" data-item-id="mcp-open-source" data-unlock-link="2" aria-label="Nov '24: ★ MCP Open-Sourced — Universal tool protocol · 10K+ servers">
+            <line x1="540" y1="368" x2="540" y2="144" stroke="#D96B43" stroke-width="2"></line>
+            <rect class="ca-card-rect" x="438" y="82" width="204" height="62" rx="7" fill="#FFF7F3" stroke="#D96B43" stroke-width="1.8"></rect>
+            <rect x="447" y="90" width="46" height="15" rx="3" fill="#D96B43"></rect>
+            <text x="470" y="100.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">Nov '24</text>
+            <circle cx="626" cy="97.5" r="8.5" fill="#0F766E"></circle>
+            <text x="626" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">2</text>
+            <text x="447" y="119" font-size="12" font-weight="800" fill="#1C1917">&#9733; MCP Open-Sourced</text>
+            <text x="447" y="134" font-size="9.4" fill="#57534E">Universal tool protocol &middot; 10K+ servers</text>
+            <circle class="ca-dot" cx="540" cy="368" r="5.5" fill="#D96B43" stroke="#FFFFFF" stroke-width="1.8"></circle>
+          </g>
+
+          <g class="ca-node ca-hero" tabindex="0" role="button" data-item-id="agent-sdk" data-unlock-link="3" aria-label="Sep '25: ★ Claude Agent SDK — Shared harness · Code, Cowork &amp; API">
+            <line x1="790" y1="368" x2="790" y2="144" stroke="#D96B43" stroke-width="2"></line>
+            <rect class="ca-card-rect" x="688" y="82" width="204" height="62" rx="7" fill="#FFF7F3" stroke="#D96B43" stroke-width="1.8"></rect>
+            <rect x="697" y="90" width="46" height="15" rx="3" fill="#D96B43"></rect>
+            <text x="720" y="100.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">Sep '25</text>
+            <circle cx="876" cy="97.5" r="8.5" fill="#0F766E"></circle>
+            <text x="876" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">3</text>
+            <text x="697" y="119" font-size="12" font-weight="800" fill="#1C1917">&#9733; Claude Agent SDK</text>
+            <text x="697" y="134" font-size="9.4" fill="#57534E">Shared harness &middot; Code, Cowork &amp; API</text>
+            <circle class="ca-dot" cx="790" cy="368" r="5.5" fill="#D96B43" stroke="#FFFFFF" stroke-width="1.8"></circle>
+          </g>
+
+          <g class="ca-node ca-hero" tabindex="0" role="button" data-item-id="managed-agents" data-unlock-link="4" aria-label="Apr '26: ★ Managed Agents — Hosted runtime, sandboxes &amp; memory">
+            <line x1="1016" y1="368" x2="1016" y2="144" stroke="#D96B43" stroke-width="2"></line>
+            <rect class="ca-card-rect" x="914" y="82" width="208" height="62" rx="7" fill="#FFF7F3" stroke="#D96B43" stroke-width="1.8"></rect>
+            <rect x="923" y="90" width="46" height="15" rx="3" fill="#D96B43"></rect>
+            <text x="946" y="100.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">Apr '26</text>
+            <circle cx="1106" cy="97.5" r="8.5" fill="#0F766E"></circle>
+            <text x="1106" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">4</text>
+            <text x="923" y="119" font-size="12" font-weight="800" fill="#1C1917">&#9733; Managed Agents</text>
+            <text x="923" y="134" font-size="9.4" fill="#57534E">Hosted runtime, sandboxes &amp; memory</text>
+            <circle class="ca-dot" cx="1016" cy="368" r="5.5" fill="#D96B43" stroke="#FFFFFF" stroke-width="1.8"></circle>
+          </g>
+
+          <!-- 16 PIN LAUNCHES ABOVE SPINE (Zero-crossing staircases) -->
+          <!-- 2023 cluster -->
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="claude-api" data-unlock-link="1" aria-label="Mar '23: Claude API — First product · B2B before chat">
+            <rect x="40" y="164" width="150" height="44" rx="5" fill="transparent"></rect>
+            <line x1="40" y1="368" x2="40" y2="186" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="40" y1="186" x2="44" y2="186" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="48" y="177" font-size="9.4" font-weight="800" fill="#475569">Mar '23</text>
+            <text class="ca-pin-title" x="48" y="190" font-size="11.1" font-weight="750" fill="#1E293B">Claude API</text>
+            <text x="48" y="202" font-size="9.2" fill="#64748B">First product &middot; B2B before chat</text>
+            <circle class="ca-dot" cx="40" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="amazon-bedrock" data-unlock-link="1" aria-label="Apr '23: Amazon Bedrock — Day-one AWS procurement rail">
+            <rect x="65" y="230" width="150" height="44" rx="5" fill="transparent"></rect>
+            <line x1="65" y1="368" x2="65" y2="252" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="65" y1="252" x2="69" y2="252" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="73" y="243" font-size="9.4" font-weight="800" fill="#475569">Apr '23</text>
+            <text class="ca-pin-title" x="73" y="256" font-size="11.1" font-weight="750" fill="#1E293B">Amazon Bedrock</text>
+            <text x="73" y="268" font-size="9.2" fill="#64748B">Day-one AWS procurement rail</text>
+            <circle class="ca-dot" cx="65" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="100k-context" data-unlock-link="1" aria-label="May '23: 100K Context API — 9K to 100K tokens · 3x GPT-4">
+            <rect x="90" y="296" width="142" height="44" rx="5" fill="transparent"></rect>
+            <line x1="90" y1="368" x2="90" y2="318" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="90" y1="318" x2="94" y2="318" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="98" y="309" font-size="9.4" font-weight="800" fill="#475569">May '23</text>
+            <circle cx="148" cy="306" r="6.8" fill="#0F766E"></circle>
+            <text x="148" y="309.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="#FFFFFF">1</text>
+            <text class="ca-pin-title" x="98" y="322" font-size="11.1" font-weight="750" fill="#1E293B">100K Context API</text>
+            <text x="98" y="334" font-size="9.2" fill="#64748B">9K &rarr; 100K tokens &middot; 3&times; GPT-4</text>
+            <circle class="ca-dot" cx="90" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="200k-tool-use" data-unlock-link="1" aria-label="Nov '23: 200K + Beta Tool Use — System prompts + Workbench">
+            <rect x="240" y="172" width="148" height="44" rx="5" fill="transparent"></rect>
+            <line x1="240" y1="368" x2="240" y2="194" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="240" y1="194" x2="244" y2="194" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="248" y="185" font-size="9.4" font-weight="800" fill="#475569">Nov '23</text>
+            <text class="ca-pin-title" x="248" y="198" font-size="11.1" font-weight="750" fill="#1E293B">200K + Beta Tool Use</text>
+            <text x="248" y="210" font-size="9.2" fill="#64748B">System prompts + Workbench</text>
+            <circle class="ca-dot" cx="240" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <!-- 2024 cluster -->
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="prompt-caching" data-unlock-link="2" aria-label="Aug '24: Prompt Caching — -90% read cost · -85% latency">
+            <rect x="316" y="294" width="149" height="44" rx="5" fill="transparent"></rect>
+            <line x1="465" y1="368" x2="465" y2="316" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="465" y1="316" x2="461" y2="316" stroke="#94A3B8" stroke-width="1.2"></line>
+            <circle cx="408" cy="304" r="6.8" fill="#0F766E"></circle>
+            <text x="408" y="307.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="#FFFFFF">2</text>
+            <text x="457" y="307" text-anchor="end" font-size="9.4" font-weight="800" fill="#475569">Aug '24</text>
+            <text class="ca-pin-title" x="457" y="320" text-anchor="end" font-size="11.1" font-weight="750" fill="#1E293B">Prompt Caching</text>
+            <text x="457" y="332" text-anchor="end" font-size="9.2" fill="#64748B">-90% read cost &middot; -85% latency</text>
+            <circle class="ca-dot" cx="465" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="computer-use" data-unlock-link="2" aria-label="Oct '24: Computer Use Beta — 14.9% OSWorld · pixel GUI">
+            <rect x="372" y="226" width="143" height="44" rx="5" fill="transparent"></rect>
+            <line x1="515" y1="368" x2="515" y2="248" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="515" y1="248" x2="511" y2="248" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="507" y="239" text-anchor="end" font-size="9.4" font-weight="800" fill="#475569">Oct '24</text>
+            <text class="ca-pin-title" x="507" y="252" text-anchor="end" font-size="11.1" font-weight="750" fill="#1E293B">Computer Use Beta</text>
+            <text x="507" y="264" text-anchor="end" font-size="9.2" fill="#64748B">14.9% OSWorld &middot; pixel GUI</text>
+            <circle class="ca-dot" cx="515" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <!-- 2025 cluster -->
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="thinking-budgets" data-unlock-link="3" aria-label="Feb '25: Thinking Budgets — Developer-set reasoning tokens">
+            <rect x="549" y="294" width="132" height="44" rx="5" fill="transparent"></rect>
+            <line x1="615" y1="368" x2="615" y2="334" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="615" y="307" text-anchor="middle" font-size="9.4" font-weight="800" fill="#475569">Feb '25</text>
+            <text class="ca-pin-title" x="615" y="320" text-anchor="middle" font-size="11" font-weight="750" fill="#1E293B">Thinking Budgets</text>
+            <text x="615" y="331" text-anchor="middle" font-size="9" fill="#64748B">Dev-set reasoning tokens</text>
+            <circle class="ca-dot" cx="615" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="code-exec-files" data-unlock-link="3" aria-label="May '25: Code Exec + Files API — Server tools + MCP connector">
+            <rect x="618" y="206" width="144" height="44" rx="5" fill="transparent"></rect>
+            <line x1="690" y1="368" x2="690" y2="246" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="690" y="218" text-anchor="middle" font-size="9.4" font-weight="800" fill="#475569">May '25</text>
+            <text class="ca-pin-title" x="690" y="231" text-anchor="middle" font-size="11" font-weight="750" fill="#1E293B">Code Exec + Files API</text>
+            <text x="690" y="242" text-anchor="middle" font-size="9" fill="#64748B">Server tools + MCP conn.</text>
+            <circle class="ca-dot" cx="690" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="agent-skills" data-unlock-link="3" aria-label="Oct '25: Agent Skills — Portable playbooks · 70+ platforms">
+            <rect x="815" y="164" width="160" height="44" rx="5" fill="transparent"></rect>
+            <line x1="815" y1="368" x2="815" y2="186" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="815" y1="186" x2="819" y2="186" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="823" y="177" font-size="9.4" font-weight="800" fill="#475569">Oct '25</text>
+            <circle cx="872" cy="174" r="6.8" fill="#0F766E"></circle>
+            <text x="872" y="177.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="#FFFFFF">3</text>
+            <text class="ca-pin-title" x="823" y="190" font-size="11.1" font-weight="750" fill="#1E293B">Agent Skills</text>
+            <text x="823" y="202" font-size="9.2" fill="#64748B">Portable playbooks &middot; 70+ platf.</text>
+            <circle class="ca-dot" cx="815" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="msft-foundry" aria-label="Nov '25: Microsoft Foundry — Tri-cloud + Azure commit rail">
+            <rect x="840" y="230" width="150" height="44" rx="5" fill="transparent"></rect>
+            <line x1="840" y1="368" x2="840" y2="252" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="840" y1="252" x2="844" y2="252" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="848" y="243" font-size="9.4" font-weight="800" fill="#475569">Nov '25</text>
+            <text class="ca-pin-title" x="848" y="256" font-size="11.1" font-weight="750" fill="#1E293B">Microsoft Foundry</text>
+            <text x="848" y="268" font-size="9.2" fill="#64748B">Tri-cloud + Azure commit rail</text>
+            <circle class="ca-dot" cx="840" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="mcp-aaif" data-unlock-link="2" aria-label="Dec '25: MCP to Linux AAIF — Donated neutral w/ OpenAI">
+            <rect x="865" y="294" width="142" height="44" rx="5" fill="transparent"></rect>
+            <line x1="865" y1="368" x2="865" y2="316" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="865" y1="316" x2="869" y2="316" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="873" y="307" font-size="9.4" font-weight="800" fill="#475569">Dec '25</text>
+            <text class="ca-pin-title" x="873" y="320" font-size="11.1" font-weight="750" fill="#1E293B">MCP &rarr; Linux AAIF</text>
+            <text x="873" y="332" font-size="9.2" fill="#64748B">Donated neutral w/ OpenAI</text>
+            <circle class="ca-dot" cx="865" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <!-- 2026 cluster -->
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="adaptive-thinking" data-unlock-link="4" aria-label="Apr '26: Adaptive Thinking + xhigh — 1M ctx (Feb) + effort knobs">
+            <rect x="1042" y="226" width="154" height="44" rx="5" fill="transparent"></rect>
+            <line x1="1042" y1="368" x2="1042" y2="248" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="1042" y1="248" x2="1046" y2="248" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="1050" y="239" font-size="9.4" font-weight="800" fill="#475569">Feb–Apr '26</text>
+            <text class="ca-pin-title" x="1050" y="252" font-size="11.1" font-weight="750" fill="#1E293B">Adaptive Thinking + xhigh</text>
+            <text x="1050" y="264" font-size="9.2" fill="#64748B">1M ctx beta + effort knobs</text>
+            <circle class="ca-dot" cx="1042" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="export-halt" data-unlock-link="4" aria-label="Jun '26: 19-Day Export Halt — Fable/Mythos 5 paused; classifier Jul 1">
+            <rect x="1100" y="294" width="156" height="44" rx="5" fill="transparent"></rect>
+            <line x1="1100" y1="368" x2="1100" y2="316" stroke="#B91C1C" stroke-width="1.2"></line>
+            <line x1="1100" y1="316" x2="1104" y2="316" stroke="#B91C1C" stroke-width="1.2"></line>
+            <text x="1108" y="307" font-size="9.4" font-weight="800" fill="#B91C1C">Jun '26</text>
+            <text class="ca-pin-title" x="1108" y="320" font-size="11.1" font-weight="750" fill="#991B1B">19-Day Export Halt</text>
+            <text x="1108" y="332" font-size="9.2" fill="#64748B">Fable/Mythos 5 &middot; classif. Jul 1</text>
+            <circle class="ca-dot" cx="1100" cy="368" r="3.8" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="skills-aaif" data-unlock-link="3" aria-label="Oct '26: Skills to Linux AAIF — 70+ platforms integrated">
+            <rect x="1126" y="164" width="142" height="44" rx="5" fill="transparent"></rect>
+            <line x1="1268" y1="368" x2="1268" y2="186" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="1268" y1="186" x2="1264" y2="186" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="1260" y="177" text-anchor="end" font-size="9.4" font-weight="800" fill="#475569">Oct '26</text>
+            <text class="ca-pin-title" x="1260" y="190" text-anchor="end" font-size="11.1" font-weight="750" fill="#1E293B">Skills &rarr; Linux AAIF</text>
+            <text x="1260" y="202" text-anchor="end" font-size="9.2" fill="#64748B">70+ platforms integrated</text>
+            <circle class="ca-dot" cx="1268" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="self-hosted-ma" data-unlock-link="4" aria-label="Nov '26: Self-Hosted Managed Agents — VPC/on-prem · ZDR · OTel">
+            <rect x="1310" y="226" width="184" height="44" rx="5" fill="transparent"></rect>
+            <line x1="1310" y1="368" x2="1310" y2="248" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="1310" y1="248" x2="1314" y2="248" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="1318" y="239" font-size="9.4" font-weight="800" fill="#475569">Nov '26</text>
+            <circle cx="1368" cy="236" r="6.8" fill="#0F766E"></circle>
+            <text x="1368" y="239.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="#FFFFFF">4</text>
+            <text class="ca-pin-title" x="1318" y="252" font-size="11.1" font-weight="750" fill="#1E293B">Self-Hosted Managed Agents</text>
+            <text x="1318" y="264" font-size="9.2" fill="#64748B">VPC/on-prem &middot; ZDR &middot; OTel</text>
+            <circle class="ca-dot" cx="1310" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <g class="ca-node ca-pin" tabindex="0" role="button" data-item-id="plugins-auto-router" data-unlock-link="4" aria-label="Dec '26: Plugins API + Auto Router — 80x price-spread routing">
+            <rect x="1352" y="294" width="156" height="44" rx="5" fill="transparent"></rect>
+            <line x1="1352" y1="368" x2="1352" y2="316" stroke="#94A3B8" stroke-width="1.2"></line>
+            <line x1="1352" y1="316" x2="1356" y2="316" stroke="#94A3B8" stroke-width="1.2"></line>
+            <text x="1360" y="307" font-size="9.4" font-weight="800" fill="#475569">Dec '26</text>
+            <circle cx="1410" cy="304" r="6.8" fill="#0F766E"></circle>
+            <text x="1410" y="307.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="#FFFFFF">4</text>
+            <text class="ca-pin-title" x="1360" y="320" font-size="11.1" font-weight="750" fill="#1E293B">Plugins API + Auto Router</text>
+            <text x="1360" y="332" font-size="9.2" fill="#64748B">80&times; price-spread routing</text>
+            <circle class="ca-dot" cx="1352" cy="368" r="3.8" fill="#475569" stroke="#FFFFFF" stroke-width="1.4"></circle>
+          </g>
+
+          <!-- SYNCHRONIZED FOUNDATION MODEL TIMELINE & CO-EVOLUTION BRIDGES BELOW SPINE -->
+          <g id="v1-bridges-layer" pointer-events="none"></g>
+          <g id="v1-models-layer"></g>
+        </svg>
+      </div>
+
+      <!-- KPI Stack -->
+      <div class="ca-kpi-stack">
+        <div class="ca-kpi-row ca-kpi-coral">
+          <div class="ca-kpi-metric">55% / 58.1%</div>
+          <div class="ca-kpi-desc">
+            <strong>Enterprise LLM API &amp; corporate token spend share</strong> &mdash; Menlo Ventures estimates 55% enterprise LLM spend (Nov &rsquo;26, up from 12% in &rsquo;23) while Ramp tracks 58.1% of US corporate token spend (wk ending Dec 11, &rsquo;26) <span class="ca-tag-inline">[Measured]</span>.
+          </div>
+        </div>
+        <div class="ca-kpi-row ca-kpi-teal">
+          <div class="ca-kpi-metric">10K+ / 70+</div>
+          <div class="ca-kpi-desc">
+            <strong>Open-standard ecosystem gravity</strong> &mdash; Over 10,000 public MCP servers (97M+ monthly SDK downloads, donated to Linux Foundation AAIF Dec &rsquo;25) and 70+ external platforms integrating Agent Skills (donated Oct &rsquo;26) <span class="ca-tag-inline">[Measured]</span>.
+          </div>
+        </div>
+        <div class="ca-kpi-row ca-kpi-neutral">
+          <div class="ca-kpi-metric">2.6&times; / 80&times;</div>
+          <div class="ca-kpi-desc">
+            <strong>Model release acceleration &amp; API input price spread</strong> &mdash; Distinct launches climbed from 5 (&rsquo;23) to 13 (&rsquo;26) while Opus fell &minus;73% ($15&rarr;$4) and Haiku fell &minus;90% ($1&rarr;$0.10), spanning 80&times; up to Fable 5.2 ($8) <span class="ca-tag-inline">[Observed]</span>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent PM Tradeoffs -->
+      <div class="ca-tradeoffs">
+        <div class="ca-tradeoffs-kicker">THREE SPRINT-LEVEL AGENT PM TRADEOFFS</div>
+        <div class="ca-tradeoffs-list">
+          <div><strong>1. Protocol vs. Lock-In:</strong> Should you open-source your tool/workflow spec (MCP, Skills) to pull ecosystem integrations&mdash;or keep connectors proprietary?</div>
+          <div><strong>2. Harness Reuse vs. Bespoke Bots:</strong> Are your coding and knowledge-worker agents running on one shared runtime (Agent SDK / Managed Agents), or duplicating loops?</div>
+          <div><strong>3. Token Economics vs. 80&times; Model Spread:</strong> Are you hardcoding one flagship model string&mdash;or routing routine polling, verification, and synthesis across tiered prices + effort knobs?</div>
+        </div>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Note: Scale break (//) at Jan &rsquo;26 expands 2026 to 1.68&times; width. Fable/Mythos paired releases count as 1 launch each (25 chronological dates = 31 distinct releases).</span>
+        <span>Research cut-off: Dec 15, 2026 | Sources: Anthropic Tracker, Strategy Deep Dive, Case Study &amp; Fall 2026 Landscape</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VISUAL 02: 4 CO-EVOLUTION LAWS (HOW MODELS + PLATFORM COUPLE)-->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-02" aria-label="How Foundation Models and Dev Platform Evolve Together">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">CO-EVOLUTION SYNTHESIS &middot; VISUAL 02</div>
+          <h2 class="ca-title">Four Empirical Laws: How Foundation Models &amp; the Dev Platform Evolve Together</h2>
+          <p class="ca-subtitle">Synthesized directly from the synchronized dual timeline above &mdash; click any law card to inspect its verified evidence or jump straight to its spotlighted pairs</p>
+        </div>
+        <button type="button" class="sp-btn is-coupled" id="jump-coupled-btn">&#8593; Spotlight Coupled Pairs on Visual 01</button>
+      </div>
+
+      <div class="ca-svg-wrap">
+        <svg id="v2-coev-svg" class="ca-svg" viewBox="0 0 1320 296" role="img" aria-label="Four empirical laws showing how Anthropic Foundation Models and Developer Platform co-evolve"></svg>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Epistemic discipline: Co-launch timing is <code>[Observed]</code>; exact causal split between model weights vs. platform harness remains <code>[Unknown]</code> in public data.</span>
+        <span>Every law card is clickable &mdash; open the drawer for full launch-pair breakdown.</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VISUAL 03: MODEL CAPABILITY LEAPS & BENCHMARK SATURATION     -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-03" aria-label="Model Capability Leaps and Benchmark Saturation">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">MODEL RELEASE INSIGHTS &middot; VISUAL 03</div>
+          <h2 class="ca-title">Capability Inflections Behind the Timeline: From 49% Coding &amp; 15% GUI to 93.9% Safety-Gated Frontier</h2>
+          <p class="ca-subtitle">Verified Anthropic benchmark trajectory across 2024&ndash;2026 releases &mdash; showing why agents crossed production reliability in late 2025, hit safety gating in Apr 2026, and forced harder next-gen evals</p>
+        </div>
+        <div class="ca-legend">
+          <span class="ca-pill coral">&bull; SWE-bench Verified</span>
+          <span class="ca-pill teal">&bull; OSWorld GUI (4.1&times;)</span>
+          <span class="ca-pill purple">&diams; Next-Gen Evals (TB 4.0 / SWE v2 / Auto)</span>
+        </div>
+      </div>
+
+      <div class="ca-interact-bar" role="group" aria-label="Filter benchmark series">
+        <div class="spotlight-pills" id="bench-filter-pills">
+          <span class="sp-label">Filter Series:</span>
+          <button type="button" class="sp-btn is-active" data-bf="all">All Benchmarks</button>
+          <button type="button" class="sp-btn" data-bf="swe">Coding (SWE-bench Verified)</button>
+          <button type="button" class="sp-btn" data-bf="osworld">Desktop GUI (OSWorld 4.1&times;)</button>
+          <button type="button" class="sp-btn" data-bf="nextgen">Late-&rsquo;26 Next-Gen Evals</button>
+        </div>
+        <span style="font-size:11.6px; color:#64748b;">Click any dot to inspect rival comparison, price &amp; caveat</span>
+      </div>
+
+      <div class="ca-scroll-hint"><span>Scroll benchmark chart horizontally &rarr;</span><span>Oct &rsquo;24 &ndash; Nov &rsquo;26</span></div>
+      <div class="ca-svg-wrap">
+        <svg id="v3-bench-svg" class="ca-svg" viewBox="0 0 1320 444" role="img" aria-label="Model benchmark trajectory from October 2024 to November 2026 showing SWE-bench Verified, OSWorld 4.1x jump, saturation at 93.9%, and late-2026 next-gen evaluations"></svg>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Caveat: Benchmarks are <strong>vendor-reported</strong> and vary across suites &mdash; e.g. on AutomationBench (Nov &rsquo;26), <strong>Google Gemini 4 Carbon (53.9%)</strong> leads Fable 5.2 (51.4%).</span>
+        <span>All points sourced strictly from workspace tracker &amp; launch notes <code>[Measured]</code>.</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FIVE STRATEGIC MODEL-RELEASE INSIGHTS                        -->
+    <!-- ============================================================ -->
+    <section class="mi-card" id="model-insights" aria-label="Five Strategic Model Release Insights">
+      <div class="ca-context-head" style="margin-bottom:4px;">
+        <div>
+          <div class="ca-ctx-kicker">DEEP-DIVE MODEL ANALYSIS &middot; 31 DISTINCT RELEASES</div>
+          <h2 class="ca-ctx-title">Five Strategic Patterns Across Anthropic&rsquo;s 2023&ndash;2026 Model Lineup</h2>
+        </div>
+        <span class="ca-ctx-pill">2 &rarr; 3 &rarr; 5 Tiers &middot; 2.6&times; Cadence</span>
+      </div>
+      <div class="mi-grid">
+        <article class="mi-item navy">
+          <div class="mi-kicker">Insight 1 &middot; Wedge</div>
+          <div class="mi-stat">9K &rarr; 1M Context</div>
+          <h3>Context Window as First-Mover Moat</h3>
+          <p><code>100K</code> (May &rsquo;23, 3&times; GPT-4) and <code>200K</code> (Nov &rsquo;23) won document-heavy enterprise APIs before pricing tiers matured. <code>1M</code> beta in <strong>Opus 4.6</strong> (Feb &rsquo;26) unlocked full-monorepo agent sessions.</p>
+        </article>
+        <article class="mi-item">
+          <div class="mi-kicker">Insight 2 &middot; Efficiency</div>
+          <div class="mi-stat">&minus;76% Output Tokens</div>
+          <h3>Mid-Tier Leapfrogging &amp; Reset Economics</h3>
+          <p>Mid-tiers repeatedly beat older flagships: <strong>3.5 Sonnet</strong> (64% vs 38% Opus 3), <strong>Sonnet 4.6</strong> preferred <strong>59%</strong> vs Opus 4.5, and <strong>Sonnet 5.5</strong> (70.6% TB 4.0) beat Opus 5.5 (66.4%). <strong>Opus 4.5</strong> matched SWE-bench at <code>&minus;67%</code> price &amp; <code>&minus;76%</code> tokens.</p>
+        </article>
+        <article class="mi-item teal">
+          <div class="mi-kicker">Insight 3 &middot; Pricing</div>
+          <div class="mi-stat">2 &rarr; 3 &rarr; 5 Tiers</div>
+          <h3>Bifurcation &amp; The Haiku U-Turn</h3>
+          <p>Portfolio split from 2 tiers &rarr; 3 tiers (Mar &rsquo;24) &rarr; <strong>5 tiers in 2026</strong> (<code>$0.10</code> Haiku to <code>$8</code> Fable + gated Mythos). Haiku hiked <strong>4&times;</strong> (<code>$0.25&rarr;$1</code>, Nov &rsquo;24), then slashed <strong>&minus;90%</strong> (<code>$1&rarr;$0.10</code>, Oct &rsquo;26) to defend subagent loops.</p>
+        </article>
+        <article class="mi-item blue">
+          <div class="mi-kicker">Insight 4 &middot; Velocity</div>
+          <div class="mi-stat">5 &rarr; 13 Launches/yr</div>
+          <h3>Cadence &amp; Eval Saturation</h3>
+          <p>Shipping nearly monthly in 2026 (<strong>2.6&times;</strong> 2023 pace) compressed model half-life to weeks and saturated legacy evals (<code>93.9%</code> SWE-bench Verified), forcing harder tests (TB 4.0, SWE v2) and runtime auto-routing.</p>
+        </article>
+        <article class="mi-item purple">
+          <div class="mi-kicker">Insight 5 &middot; Governance</div>
+          <div class="mi-stat">Fable vs. Mythos</div>
+          <h3>Dual-Tier Safety Splitting</h3>
+          <p>Starting Apr &rsquo;26, frontier intelligence split into gated <strong>Mythos</strong> (Glasswing security partners) and commercial <strong>Fable</strong> (routes risky prompts to Opus 4.8 + Jul 1 classifier blocking <code>&gt;99%</code> of targeted technique, w/ higher benign false positives).</p>
+        </article>
+      </div>
+      <div class="mi-foot">
+        <span><strong>Source Date Notes (Workspace Tracker):</strong> <code>3.5 Sonnet</code> Jun 20 (Reuters) vs Jun 21 (Anthropic) &middot; <code>Fable 5.1</code> Sep 1 vs Sep 15 &middot; <code>Opus 5.5</code> Sep 22 vs Aug 31 (New Runtime).</span>
+        <span><code>[Observed / Measured]</code> &middot; Model-vs-harness causal split remains <code>[Unknown]</code>.</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SEQUENCE ANALYSIS CONTEXT CARD                               -->
+    <!-- ============================================================ -->
+    <section class="ca-context-card" aria-label="Sequence Analysis and Key Takeaways">
+      <div class="ca-context-head">
+        <div>
+          <div class="ca-ctx-kicker">WHY THIS SEQUENCE MATTERS FOR AGENT PMs</div>
+          <h2 class="ca-ctx-title">Model Overhang &rarr; Open Edge Standards &rarr; Routed Perimeter Runtime</h2>
+        </div>
+        <span class="ca-ctx-pill">Foundation Models + Product Line 02</span>
+      </div>
+      <div class="ca-ctx-grid">
+        <div class="ca-ctx-item">
+          <h3>1. Models created overhang; primitives made it spend</h3>
+          <p>
+            Every major platform unlock paired a model leap with an economic or execution fix:
+            <code>100K/200K</code> context needed <strong>Prompt Caching</strong> (<code>-90%</code> cost),
+            <code>3.5 Sonnet</code> (<code>14.9% OSWorld</code>) enabled <strong>Computer Use</strong>, and
+            <code>Sonnet 4.5</code> (<code>61.4% OSWorld</code>) + <strong>Agent SDK</strong> catalyzed both
+            <strong>Claude Code</strong> and <strong>Cowork</strong>.
+          </p>
+        </div>
+        <div class="ca-ctx-item">
+          <h3>2. Open at the edges, hosted &amp; VPC at the core</h3>
+          <p>
+            Anthropic donated <strong>MCP</strong> (Dec &rsquo;25) and <strong>Agent Skills</strong> (Oct &rsquo;26)
+            to the neutral Linux Foundation AAIF&mdash;trading protocol lock-in for
+            <code>10K+</code> servers and <code>70+</code> platforms. Meanwhile, it monetized core execution via
+            <strong>Managed Agents</strong> (Apr &rsquo;26) and <strong>Self-Hosted VPC</strong> deployment (Nov &rsquo;26).
+          </p>
+        </div>
+        <div class="ca-ctx-item">
+          <h3>3. Cadence &amp; price spread forced auto-routing</h3>
+          <p>
+            With <strong>13 model drops in 2026</strong> (<code>2.6&times;</code> 2023 cadence),
+            an <strong><code>80&times;</code> input price spread</strong> (<code>$0.10</code> Haiku 5.5 to
+            <code>$8</code> Fable 5.2), and <code>xhigh</code> effort knobs, hardcoded model strings broke
+            down&mdash;making <strong>Auto Model Router</strong> (Dec &rsquo;26 beta) an architectural necessity.
+          </p>
+        </div>
+      </div>
+      <div class="ca-ctx-upcoming">
+        <span><strong>Scope:</strong> 31 distinct Foundation Models + 19 Platform Milestones (Mar 2023 &ndash; Dec 2026).</span>
+        <span><strong>Epistemic Note:</strong> Causal split between model intelligence vs. tooling remains <code>[Unknown]</code> in public data.</span>
+      </div>
+    </section>
+
+    <!-- Chapter Pager -->
+    <nav class="cs-chapter-pager" aria-label="Chapter Navigation">
+      <a class="cs-pager-card" href="../index.html">
+        <span class="cs-pager-kicker">&larr; Portfolio Overview</span>
+        <span class="cs-pager-title">8-Lane Anthropic Case Study</span>
+        <span class="cs-pager-sub">Full product evolution map across all seven product lines (2023 &ndash; 2026)</span>
+      </a>
+      <a class="cs-pager-card is-next" href="./competitor-landscape.html">
+        <span class="cs-pager-kicker">Next View &rarr; 02B</span>
+        <span class="cs-pager-title">02B &middot; Competitor Landscape</span>
+        <span class="cs-pager-sub">5-swimlane timeline, Menlo enterprise share flip &amp; 2&times;2 ecosystem force map</span>
+      </a>
+    </nav>
+
+    <div class="cs-footer-meta">
+      <span>Sources: Anthropic Product &amp; Launch Tracker, Strategy Deep Dive, Case Study &amp; Fall 2026 Landscape (Anthropic-only scope, cut-off Dec 15, 2026).</span>
+      <span>Product Line 02 &middot; Developer &amp; Agent Platform + Foundation Models</span>
+    </div>
+  </div>
+
+  <footer class="site">
+    <span>Interactive Visual Case Study &middot; Zero-dependency static HTML/SVG</span>
+    <span>
+      <a href="../index.html">Overview</a> &middot;
+      <a href="./competitor-landscape.html">02B · Competitor Landscape</a>
+    </span>
+  </footer>
+</div>
+
+<!-- Floating Hover Tooltip -->
+<div class="ca-tooltip" id="ca-tooltip" role="tooltip" aria-hidden="true">
+  <div class="ca-tt-meta" id="ca-tt-meta"></div>
+  <div class="ca-tt-title" id="ca-tt-title"></div>
+  <div class="ca-tt-summary" id="ca-tt-summary"></div>
+  <div class="ca-tt-prompt">Click to inspect details &rarr;</div>
+</div>
+
+<!-- Slide-Over Inspector Drawer -->
+<div class="ca-drawer-backdrop" id="ca-drawer-backdrop">
+  <aside class="ca-drawer" role="dialog" aria-modal="true" aria-labelledby="ca-dr-title">
+    <div class="ca-drawer-top" id="ca-dr-top">
+      <div>
+        <div class="ca-eyebrow" id="ca-dr-eyebrow">Milestone</div>
+        <h2 id="ca-dr-title" class="ca-dr-heading"></h2>
+        <div id="ca-dr-date" class="ca-dr-date"></div>
+      </div>
+      <button type="button" class="ca-drawer-close" id="ca-dr-close" title="Close (Esc)">Close &times;</button>
+    </div>
+    <div class="ca-dr-badges" id="ca-dr-badges"></div>
+    <div class="ca-drawer-section">
+      <div class="ca-drawer-k" id="ca-dr-k1">Developer / Agent Bottleneck</div>
+      <div class="ca-drawer-v" id="ca-dr-prob"></div>
+    </div>
+    <div class="ca-drawer-section">
+      <div class="ca-drawer-k" id="ca-dr-k2">What Anthropic Shipped</div>
+      <div class="ca-drawer-v" id="ca-dr-built"></div>
+    </div>
+    <div class="ca-drawer-section ca-drawer-evidence">
+      <div class="ca-drawer-k ca-ev-k" id="ca-dr-k3">Why It Mattered &middot; Agent PM Takeaway</div>
+      <div class="ca-drawer-v" id="ca-dr-why"></div>
+    </div>
+    <div class="ca-drawer-nav">
+      <button type="button" class="ca-drawer-step-btn" id="ca-dr-prev">&larr; Previous</button>
+      <div class="ca-drawer-pos" id="ca-dr-pos"></div>
+      <button type="button" class="ca-drawer-step-btn" id="ca-dr-next">Next &rarr;</button>
+    </div>
+    <div class="ca-drawer-kbd">Keyboard: &larr; / &rarr; to step chronology &middot; Esc to close</div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  // =========================================================================
+  // VISUAL 01 DATA: Foundation Model Waves (4) + Platform Milestones (19)
+  // =========================================================================
+  const V1_ITEMS = [
+    {
+      id: "wave-1",
+      kind: "unlock",
+      unlockId: "1",
+      date: "Mar – Nov 2023",
+      title: "Model Wave ①: Claude 1 / Instant → Claude 2 / 2.1 (5 Models)",
+      stage: "Enables Stage 1 · Long-Context Model API",
+      ev: "Measured",
+      prob: "Early 4K–9K token models forced brittle document chunking, hallucinated frequently, and lacked any structured way to invoke external tools.",
+      built: "Shipped 5 distinct releases: Claude (Mar 14), Claude Instant (Mar 14), Claude 2 (Jul 11: 100K ctx, 71.2% HumanEval), Instant 1.2 (Aug 9), and Claude 2.1 (Nov 21: 200K ctx, 2× fewer false statements, beta tool use, Workbench).",
+      why: "Established Anthropic's long-context differentiation 9 months before Gemini 1.5 and seeded both enterprise API distribution (Amazon Bedrock) and early tool-use experiments.",
+      causal: "Linked Launches: Claude API, Amazon Bedrock, 100K Context API, 200K + Beta Tool Use"
+    },
+    {
+      id: "claude-api",
+      kind: "launch",
+      unlockLink: "1",
+      date: "Mar 14, 2023",
+      title: "Claude API (First Product)",
+      stage: "Stage 1 · Long-Context Model API",
+      ev: "Observed",
+      prob: "Enterprises and product builders lacked a safer, more steerable programmatic alternative to early LLM APIs.",
+      built: "Launched Claude and faster/cheaper Claude Instant via API and limited chat interface after closed alpha with Notion, Quora (Poe), and DuckDuckGo — followed by Slack beta on Mar 30.",
+      why: "Anthropic went B2B API-first four months before launching claude.ai public beta (Jul 11, 2023), locking in enterprise DNA from day one.",
+      causal: "Enabled by Model Wave ① (Claude 1 / Instant)"
+    },
+    {
+      id: "amazon-bedrock",
+      kind: "launch",
+      unlockLink: "1",
+      date: "Apr 13, 2023 (GA Sep 28)",
+      title: "Amazon Bedrock Launch Partner",
+      stage: "Stage 1 · Long-Context Model API",
+      ev: "Observed",
+      prob: "Large enterprises stalled in security and procurement reviews when buying foundation models from standalone startups.",
+      built: "Shipped Claude 1.3 and Claude Instant as day-one launch models on Amazon Bedrock (following Google Cloud partnership Feb 3, 2023). Reached GA for all AWS customers on Sep 28, 2023.",
+      why: "Put Claude directly on hyperscaler cloud billing and governance rails from month two, lowering enterprise adoption friction.",
+      causal: "Enabled by Model Wave ① (Claude 1.3 / Instant / 2)"
+    },
+    {
+      id: "100k-context",
+      kind: "launch",
+      unlockLink: "1",
+      date: "May 11, 2023",
+      title: "100K Context Window API",
+      stage: "Stage 1 · Long-Context Model API",
+      ev: "Measured",
+      prob: "Standard 4K–9K token windows could not fit entire contracts, codebases, or books without destructive chunking.",
+      built: "Expanded context from 9K to 100K tokens (~75,000 words). Demo loaded The Great Gatsby (72K tokens) and spotted a modified line in 22 seconds.",
+      why: "First flagship differentiator (~3× GPT-4's ~32K window), establishing Anthropic's core enterprise document-analysis positioning.",
+      causal: "Enabled by Model Wave ①"
+    },
+    {
+      id: "200k-tool-use",
+      kind: "launch",
+      unlockLink: "1",
+      date: "Nov 21, 2023",
+      title: "200K Context + Beta Tool Use + Workbench",
+      stage: "Stage 1 · Long-Context Model API",
+      ev: "Measured",
+      prob: "Developers needed longer memory, fewer hallucinations, controllable system prompts, and structured API tool calls.",
+      built: "Doubled context to 200K tokens with Claude 2.1, cut false statements 2× vs. Claude 2.0, and launched beta Tool Use, system prompts, and the Workbench console.",
+      why: "Planted the first structured agent-loop primitive (Tool Use) a full year before MCP and 15 months before Claude Code.",
+      causal: "Enabled by Model Wave ① (Claude 2.1)"
+    },
+    {
+      id: "wave-2",
+      kind: "unlock",
+      unlockId: "2",
+      date: "Mar – Oct 2024",
+      title: "Model Wave ②: Claude 3 Family → 3.5 Sonnet / Haiku (6 Models)",
+      stage: "Enables Stage 2 · Stateful & Connected Tools",
+      ev: "Measured",
+      prob: "Single-tier pricing forced tradeoffs between cost and quality, while coding and pixel-level UI reasoning fell short of agent thresholds.",
+      built: "Introduced 3-tier vision family (Claude 3 Opus $15/$75, Sonnet $3/$15, Haiku $0.25/$1.25 in Mar '24), 3.5 Sonnet (Jun '24: 64% internal coding eval at 2× speed), upgraded 3.5 Sonnet (Oct '24: 49.0% SWE-bench, 14.9% OSWorld), and 3.5 Haiku ($1/$5).",
+      why: "3.5 Sonnet made coding agents viable and pushed Anthropic's enterprise share from 12% (2023) to 24% (2024) per Menlo Ventures.",
+      causal: "Linked Launches: Prompt Caching, Computer Use Beta, ★ MCP Open-Sourced, MCP → AAIF"
+    },
+    {
+      id: "prompt-caching",
+      kind: "launch",
+      unlockLink: "2",
+      date: "Aug 14, 2024 (GA Dec 17)",
+      title: "Prompt Caching",
+      stage: "Stage 2 · Stateful & Connected Tools",
+      ev: "Measured",
+      prob: "Multi-turn agents resending long codebases, system prompts, and knowledge bases on every API call blew up latency and token bills.",
+      built: "Added API prompt caching pricing cached prefix reads at 10% of base input price (public beta Aug 14, 2024; GA Dec 17, 2024).",
+      why: "Cut repeated-context costs up to 90% and latency up to 85%, making stateful long-context agents and 500K Enterprise workspaces economically viable.",
+      causal: "Enabled by Model Wave ②"
+    },
+    {
+      id: "computer-use",
+      kind: "launch",
+      unlockLink: "2",
+      date: "Oct 22, 2024",
+      title: "Computer Use (Public Beta)",
+      stage: "Stage 2 · Stateful & Connected Tools",
+      ev: "Measured",
+      prob: "Vast amounts of legacy enterprise and desktop software have no programmatic APIs to call.",
+      built: "Shipped screenshot-reading plus cursor/keyboard GUI control alongside upgraded Claude 3.5 Sonnet (49.0% SWE-bench Verified).",
+      why: "Hit 14.9% on OSWorld vs. 7.8% for the next-best system at launch, preceding Google Gemini 2.0 agents (~1.6 mo) and OpenAI Operator (~3 mo).",
+      causal: "Enabled by Model Wave ② (upgraded 3.5 Sonnet)"
+    },
+    {
+      id: "mcp-open-source",
+      kind: "hero",
+      unlockLink: "2",
+      date: "Nov 25, 2024",
+      title: "★ Model Context Protocol (MCP) Open-Sourced",
+      stage: "Stage 2 · Stateful & Connected Tools",
+      ev: "Measured",
+      prob: "Every AI product built brittle, bespoke N×M connector integrations for Slack, GitHub, Postgres, and enterprise data sources.",
+      built: "Open-sourced the vendor-neutral Model Context Protocol specification and SDKs so tools and data sources expose capabilities once.",
+      why: "Strongest ecosystem-gravity decision in the dataset: 10,000+ public MCP servers, 97M+ monthly SDK downloads, adopted by OpenAI in Mar '25 ('People love MCP'), and later donated to the Linux Foundation AAIF.",
+      causal: "Enabled by Model Wave ②"
+    },
+    {
+      id: "wave-3",
+      kind: "unlock",
+      unlockId: "3",
+      date: "Feb – Nov 2025",
+      title: "Model Wave ③: 3.7 Thinking → Claude 4 → Opus 4.5 (7 Models)",
+      stage: "Enables Stage 3 · Reusable Agent Harness",
+      ev: "Measured",
+      prob: "Single-pass token prediction drifted on long-horizon tasks, and $15/$75 flagship Opus pricing was prohibitive for multi-agent loops.",
+      built: "Shipped 3.7 Sonnet hybrid reasoning (Feb '25), Opus 4 & Sonnet 4 (May '25: 72.7% SWE-bench, ASL-3), Opus 4.1 (Aug '25: 74.5%), Sonnet 4.5 (Sep '25: 77.2% SWE / 61.4% OSWorld), Haiku 4.5 (Oct '25: $1/$5), and Opus 4.5 (Nov '25: $5/$25, -76% output tokens).",
+      why: "OSWorld desktop reliability jumped 4.1× (14.9% → 61.4%) while Opus 4.5 slashed unit cost per solved task — unlocking production agent SDKs and Cowork.",
+      causal: "Linked Launches: Thinking Budgets, Code Exec + Files API, ★ Agent SDK, Agent Skills, Skills → AAIF"
+    },
+    {
+      id: "thinking-budgets",
+      kind: "launch",
+      unlockLink: "3",
+      date: "Feb 24, 2025",
+      title: "Extended Thinking Budgets",
+      stage: "Stage 3 · Reusable Agent Harness",
+      ev: "Observed",
+      prob: "Fixed reasoning effort either over-spent tokens on trivial queries or failed hard multi-file engineering problems.",
+      built: "Launched hybrid reasoning in Claude 3.7 Sonnet letting developers toggle instant replies vs. explicit visible thinking token budgets.",
+      why: "Shipped the exact same day as Claude Code research preview, establishing test-time compute as a developer-tunable API knob.",
+      causal: "Enabled by Model Wave ③ (Claude 3.7 Sonnet)"
+    },
+    {
+      id: "code-exec-files",
+      kind: "launch",
+      unlockLink: "3",
+      date: "May 22, 2025",
+      title: "Code Execution, Files API & MCP Connector",
+      stage: "Stage 3 · Reusable Agent Harness",
+      ev: "Observed",
+      prob: "Application teams wasted engineering sprints building custom execution sandboxes, binary file handlers, and remote MCP glue code.",
+      built: "Added server-side Code Execution tool, native remote MCP Connector, and Files API alongside Claude Opus 4 and Sonnet 4 (and Claude Code GA).",
+      why: "Moved heavy agent scaffolding from the customer's backend into Anthropic's API, shrinking time-to-production for multi-step agents.",
+      causal: "Enabled by Model Wave ③ (Claude 4)"
+    },
+    {
+      id: "agent-sdk",
+      kind: "hero",
+      unlockLink: "3",
+      date: "Sep 29, 2025",
+      title: "★ Claude Agent SDK",
+      stage: "Stage 3 · Reusable Agent Harness",
+      ev: "Observed",
+      prob: "Developers and Anthropic's own product teams kept rebuilding retry loops, context compaction, subagent orchestration, and safety hooks from scratch.",
+      built: "Packaged the production agent harness underlying Claude Code as a general-purpose developer SDK, shipped alongside Claude Sonnet 4.5 (77.2% SWE-bench, 61.4% OSWorld).",
+      why: "Turned one harness investment into a compounding platform substrate: the exact same SDK powers Claude Code, Cowork (Jan '26), and Duet (Oct '26).",
+      causal: "Enabled by Model Wave ③ (Claude Sonnet 4.5)"
+    },
+    {
+      id: "agent-skills",
+      kind: "launch",
+      unlockLink: "3",
+      date: "Oct 16, 2025 (Open Std Dec '25)",
+      title: "Agent Skills",
+      stage: "Stage 3 · Reusable Agent Harness",
+      ev: "Measured",
+      prob: "Teams had to repeatedly paste SOPs, brand guidelines, and domain procedures across chat, coding agents, and API calls.",
+      built: "Launched portable packaged expertise (Agent Skills) runnable across Claude apps, Claude Code, and the API; published as an open standard in Dec 2025.",
+      why: "Became the repeatable recipe (Connectors + Skills + Plugins) powering 8+ vertical suites and reaching 70+ external platforms by Oct 2026.",
+      causal: "Enabled by Model Wave ③"
+    },
+    {
+      id: "msft-foundry",
+      kind: "launch",
+      date: "Nov 18, 2025",
+      title: "Microsoft Foundry & M365 Copilot",
+      stage: "Stage 3 · Reusable Agent Harness",
+      ev: "Observed",
+      prob: "Azure-committed enterprises faced procurement and billing friction when purchasing Claude outside existing Microsoft cloud commits.",
+      built: "Launched Claude natively inside Microsoft Foundry and Microsoft 365 Copilot, eligible for Azure consumption commitments.",
+      why: "Completed tri-cloud hyperscaler distribution (AWS Bedrock + Google Cloud + Microsoft Foundry) — trading UI ownership for zero-friction enterprise reach.",
+      causal: null
+    },
+    {
+      id: "mcp-aaif",
+      kind: "launch",
+      unlockLink: "2",
+      date: "Dec 9, 2025",
+      title: "MCP Donated to Linux Foundation AAIF",
+      stage: "Stage 3 · Reusable Agent Harness",
+      ev: "Observed",
+      prob: "Single-vendor ownership created hesitation among competing labs and enterprises considering MCP as an industry standard.",
+      built: "Donated MCP to the vendor-neutral Agentic AI Foundation (AAIF) under the Linux Foundation, co-founded with OpenAI and Block.",
+      why: "Neutral governance accelerated cross-industry adoption while shifting differentiation up the stack to models, harnesses, and runtime reliability.",
+      causal: "Governance milestone for ★ MCP (Model Wave ②)"
+    },
+    {
+      id: "wave-4",
+      kind: "unlock",
+      unlockId: "4",
+      date: "Feb – Nov 2026",
+      title: "Model Wave ④: Opus 4.6 (1M) → 5.5 · Haiku $0.10 · Fable 5.2 (13 Models)",
+      stage: "Enables Stage 4–5 · Hosted & Routed Stack",
+      ev: "Measured",
+      prob: "Monorepos overflowed 200K context, high-volume subagent polling cost too much on $1+ models, and frontier cyber risk outpaced open release.",
+      built: "13 distinct launches (2.6× 2023 cadence): Opus 4.6 (1M ctx, adaptive thinking), Sonnet 4.6, gated Mythos Preview (93.9% SWE-bench), Opus 4.7/4.8/5/5.5 ($4/$20), Sonnet 5/5.5 ($2/$10), Haiku 5.5 ($0.10/$0.50), and Fable/Mythos 5→5.2 ($8/$40).",
+      why: "Created an 80× API input price spread ($0.10 to $8.00) alongside safety-gated tiers — directly driving Managed Agents, Self-Hosted VPC, and Auto Model Router.",
+      causal: "Linked Launches: ★ Managed Agents, Adaptive Thinking + xhigh, Export Halt, Self-Hosted MA, Plugins + Auto Router"
+    },
+    {
+      id: "managed-agents",
+      kind: "hero",
+      unlockLink: "4",
+      date: "Apr 8, 2026 (Memory Apr 23)",
+      title: "★ Claude Managed Agents (Beta)",
+      stage: "Stage 4 · Hosted Agent Control Plane",
+      ev: "Measured",
+      prob: "Self-hosting durable agent queues, isolated sandboxes, session state, and long-term memory delayed enterprise agent deployments.",
+      built: "Launched a hosted agent runtime and control plane managing execution sandboxes, orchestration loops, and persistent memory (added Apr 23, 2026).",
+      why: "Extended Anthropic from raw API tokens into the production runtime layer, supporting 55% enterprise LLM spend (Menlo Nov '26) and 58.1% corporate token spend (Ramp Dec '26).",
+      causal: "Enabled by Model Wave ④"
+    },
+    {
+      id: "adaptive-thinking",
+      kind: "launch",
+      unlockLink: "4",
+      date: "Feb 5 – Apr 16, 2026",
+      title: "1M Context + Adaptive Thinking + xhigh Effort",
+      stage: "Stage 4 · Hosted Agent Control Plane",
+      ev: "Observed",
+      prob: "Entire monorepos exceeded 200K windows, and static thinking budgets forced suboptimal cost-vs-quality tradeoffs per call.",
+      built: "Shipped 1M-token context beta and adaptive thinking in Opus 4.6 (Feb 5), followed by the xhigh effort level in Opus 4.7 (Apr 16) at unchanged $5/$25 pricing.",
+      why: "Gave platform engineers fine-grained per-request dials over latency, reasoning depth, and token spend inside autonomous loops.",
+      causal: "Enabled by Model Wave ④ (Opus 4.6 & 4.7)"
+    },
+    {
+      id: "export-halt",
+      kind: "launch",
+      unlockLink: "4",
+      date: "Jun 12 – Jul 1, 2026",
+      title: "19-Day Export-Control Halt (Constraint)",
+      stage: "Stage 4 · Hosted Agent Control Plane",
+      ev: "Observed",
+      prob: "Immediate US export controls on Fable 5 and Mythos 5 took effect without real-time nationality verification infrastructure.",
+      built: "Suspended both flagship models globally on Jun 12. Lifted controls Jun 30 and redeployed Fable 5 Jul 1 with a new safety classifier blocking >99% of a targeted technique.",
+      why: "Concrete warning for Agent PMs: frontier model dependency carries regulatory outage risk and false-positive costs (Anthropic noted benign coding prompts flagged more often).",
+      causal: "Regulatory constraint on Model Wave ④ (Fable/Mythos 5)"
+    },
+    {
+      id: "skills-aaif",
+      kind: "launch",
+      unlockLink: "3",
+      date: "Oct 22, 2026",
+      title: "Agent Skills Donated to Linux AAIF",
+      stage: "Stage 5 · Perimeter & Auto-Routed Stack",
+      ev: "Measured",
+      prob: "Enterprises adopting agent playbooks wanted assurance that reusable Skills would not become a proprietary lock-in trap.",
+      built: "Donated the open Agent Skills standard to the Agentic AI Foundation, repeating the neutral-stewardship playbook used for MCP.",
+      why: "Reached 70+ integrated platforms at donation, solidifying Anthropic's open-standards ecosystem gravity at both the tool (MCP) and workflow (Skills) layers.",
+      causal: "Governance milestone for Agent Skills (Model Wave ③)"
+    },
+    {
+      id: "self-hosted-ma",
+      kind: "launch",
+      unlockLink: "4",
+      date: "Nov 12, 2026",
+      title: "Self-Hosted Claude Managed Agents (Priv. Beta)",
+      stage: "Stage 5 · Perimeter & Auto-Routed Stack",
+      ev: "Observed",
+      prob: "Regulated enterprises pushed back against running stateful agent databases, secrets vaults, and tool workers inside opaque vendor clouds.",
+      built: "Decoupled the agent harness ('brain') from ephemeral sandboxes ('hands'), deploying server, session DB, vault, and workers inside customer VPC/on-prem with Zero Data Retention (ZDR), network allowlists, and OpenTelemetry export.",
+      why: "Directly met CISOs' inside-the-perimeter and observability demands. Standalone enterprise pricing remains [Unknown].",
+      causal: "Enabled by Model Wave ④"
+    },
+    {
+      id: "plugins-auto-router",
+      kind: "launch",
+      unlockLink: "4",
+      date: "Dec 15, 2026",
+      title: "Plugins API GA & Auto Model Router (Beta)",
+      stage: "Stage 5 · Perimeter & Auto-Routed Stack",
+      ev: "Observed",
+      prob: "Enterprises needed programmatic plugin governance, and manually picking across 5 tiers spanning an 80× price gap caused cost waste or latency drag.",
+      built: "Shipped Plugins API GA, Salesforce plugin GA, and Auto Model Router (beta) dynamically dispatching requests across Haiku ($0.10) to Fable ($8) tiers.",
+      why: "Marks the architectural endpoint of the 45-month arc: raw API completions evolved into a policy-governed, auto-routed agent operating system.",
+      causal: "Enabled by Model Wave ④ (80× price spread)"
+    }
+  ];
+
+  // =========================================================================
+  // FOUNDATION MODELS TIMELINE (25 CHRONOLOGICAL DATES = 31 DISTINCT RELEASES)
+  // Shared x-scale: 2023–2025 = 25px/mo (Mar '23 = 40); 2026 = 42px/mo (Jan '26 = 890)
+  // =========================================================================
+  const NS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs = {}, parent = null) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  const RAIL_Y = 540;
+  // pos: "a" (above rail) or "b" (below rail), tier: 0 (closest), 1 (mid), 2 (far), 3 (extra below)
+  // align: "start" | "middle" | "end", dx: optional horizontal label nudge
+  const V1_MODELS = [
+    // Era ① — 2023 (5 models)
+    { id: "fm-c1", x: 40, era: "1", kind: "major", date: "Mar 14, 2023", pos: "a", tier: 1, align: "start", dx: 0,
+      lbl: "Mar '23 Claude 1 & Instant", title: "Claude 1 & Claude Instant (2 Releases)", price: "Partner API", ev: "Observed",
+      coupledTo: "claude-api",
+      prob: "Enterprises lacked safer, steerable programmatic models with both quality and latency tiers.",
+      built: "Launched Claude (1.0/1.3) and faster, lower-cost Claude Instant (1.0/1.1) via API and closed alpha (Notion, Quora, DuckDuckGo).",
+      why: "Shipped the exact same day as Claude API (B2B-first, 4 months before claude.ai web beta)." },
+    { id: "fm-100k", x: 90, era: "1", kind: "major", date: "May 11, 2023", pos: "b", tier: 0, align: "start", dx: -44,
+      lbl: "May '23 100K Context", title: "100K Context Window Model Refresh", price: "API Refresh", ev: "Measured",
+      coupledTo: "100k-context",
+      prob: "Standard 4K–9K windows forced brittle document chunking across contracts and codebases.",
+      built: "Expanded usable prompt context from 9K → 100K tokens (~75,000 words; parsed Great Gatsby in 22s).",
+      why: "Same-day co-launch with 100K Context API — 3× GPT-4's 32K window, establishing Anthropic's core moat." },
+    { id: "fm-c2", x: 140, era: "1", kind: "std", date: "Jul 11, 2023", pos: "b", tier: 1, align: "middle", dx: 8,
+      lbl: "Jul '23 Claude 2", title: "Claude 2", price: "Unchanged", ev: "Measured",
+      prob: "Needed stronger coding and legal reasoning alongside 100K context.",
+      built: "76.5% Bar MC (vs 73.0%), 71.2% HumanEval (vs 56.0%), 88.0% GSM8K (vs 85.2%).",
+      why: "Powered claude.ai public beta and Amazon Bedrock GA (Sep 28, 2023)." },
+    { id: "fm-inst12", x: 165, era: "1", kind: "std", date: "Aug 9, 2023", pos: "a", tier: 2, align: "middle", dx: 12,
+      lbl: "Aug '23 Instant 1.2", title: "Claude Instant 1.2", price: "Low-Cost Tier", ev: "Measured",
+      prob: "Needed Claude 2 safety/coding learnings inside the cheaper, faster tier.",
+      built: "58.7% Codex eval (vs 52.8% 1.1), 86.7% GSM8K (vs 80.9%); lower hallucination & stronger jailbreak resistance.",
+      why: "Kept low-latency API routing competitive during 2023 enterprise trials." },
+    { id: "fm-c21", x: 240, era: "1", kind: "major", date: "Nov 21, 2023", pos: "b", tier: 0, align: "middle", dx: 26,
+      lbl: "Nov '23 Claude 2.1 (200K)", title: "Claude 2.1 (200K Context)", price: "API Refresh", ev: "Measured",
+      coupledTo: "200k-tool-use",
+      prob: "Needed larger context, fewer hallucinations, and structured external tool invocation.",
+      built: "200K-token context, 2× fewer false statements vs 2.0, paired with beta Tool Use & system prompts.",
+      why: "Same-day co-launch planted Anthropic's first agent-loop primitive 12 months before MCP." },
+
+    // Era ② — 2024 (6 models)
+    { id: "fm-c3", x: 340, era: "2", kind: "major", date: "Mar 4 & Mar 13, 2024", pos: "a", tier: 1, align: "middle", dx: 26,
+      lbl: "Mar '24 Claude 3 (Opus/Sonnet/Haiku)", title: "Claude 3 Family (3 Releases)", price: "$15/$3/$0.25 in", ev: "Observed",
+      prob: "Single-tier pricing forced tradeoffs between cost, latency, and frontier accuracy.",
+      built: "Opus ($15/$75), Sonnet ($3/$15), and Haiku ($0.25/$1.25) — all multimodal vision with 200K context.",
+      why: "Established the 3-tier naming convention and pricing ladder still underpinning auto-routing." },
+    { id: "fm-35s", x: 415, era: "2", kind: "major", date: "Jun 20, 2024", pos: "a", tier: 0, align: "middle", dx: 8, pill: true,
+      lbl: "Jun '24 3.5 Sonnet", title: "Claude 3.5 Sonnet", price: "$3 / $15", ev: "Measured",
+      prob: "Mid-tier models still trailed frontier coding agents while costing too much at Opus rates.",
+      built: "64% internal agentic coding eval (vs 38% Opus 3) at 2× speed for $3/$15.",
+      why: "Catalyzed coding-agent demand and pushed Anthropic's Menlo enterprise share from 12% → 24%; drove Prompt Caching (-90%) 2 mo later." },
+    { id: "fm-35u", x: 515, era: "2", kind: "major", date: "Oct 22 / Nov 4, 2024", pos: "b", tier: 0, align: "middle", dx: 0,
+      lbl: "Oct '24 3.5 Sonnet (upg) & Haiku", title: "Upgraded 3.5 Sonnet & 3.5 Haiku (2 Releases)", price: "$3/$15 · $1/$5", ev: "Measured",
+      coupledTo: "computer-use",
+      prob: "Legacy desktop software had no APIs, demanding reliable pixel-level GUI control.",
+      built: "49.0% SWE-bench Verified, 14.9% OSWorld (vs 7.8% next-best); 3.5 Haiku repriced 4× ($0.25→$1).",
+      why: "Same-day co-launch with Computer Use public beta; preceded MCP open-sourcing by 5 weeks." },
+
+    // Era ③ — 2025 (7 models)
+    { id: "fm-37s", x: 615, era: "3", kind: "major", date: "Feb 24, 2025", pos: "a", tier: 0, align: "middle", dx: 2, pill: true,
+      lbl: "Feb '25 3.7 Sonnet (Thinking)", title: "Claude 3.7 Sonnet (Hybrid Reasoning)", price: "$3 / $15", ev: "Observed",
+      coupledTo: "thinking-budgets",
+      prob: "Fixed reasoning either wasted tokens on simple prompts or failed hard multi-file tasks.",
+      built: "First hybrid reasoning model with developer-configurable visible thinking token budget.",
+      why: "Same-day triple launch with Extended Thinking Budgets API AND Claude Code Research Preview." },
+    { id: "fm-c4", x: 690, era: "3", kind: "major", date: "May 22, 2025", pos: "a", tier: 1, align: "middle", dx: 8,
+      lbl: "May '25 Opus 4 & Sonnet 4", title: "Claude Opus 4 & Sonnet 4 (2 Releases)", price: "$15/$75 · $3/$15", ev: "Measured",
+      coupledTo: "code-exec-files",
+      prob: "Multi-step agents drifted on long-horizon work and required heavy backend scaffolding.",
+      built: "72.7% SWE-bench Verified (Sonnet 4 vs o3 69.1%); ASL-3 protections activated on Opus 4.",
+      why: "Same-day co-launch with Code Execution, Files API, remote MCP Connector, and Claude Code GA." },
+    { id: "fm-o41", x: 765, era: "3", kind: "std", date: "Aug 5, 2025", pos: "b", tier: 1, align: "end", dx: -4,
+      lbl: "Aug '25 Opus 4.1", title: "Claude Opus 4.1", price: "$15 / $75", ev: "Measured",
+      prob: "Needed incremental coding reliability ahead of the 4.5 generation.",
+      built: "74.5% SWE-bench Verified at unchanged $15/$75.",
+      why: "Bridged enterprise agent reliability between May's Claude 4 and Sep's Sonnet 4.5." },
+    { id: "fm-s45", x: 790, era: "3", kind: "major", date: "Sep 29, 2025", pos: "a", tier: 2, align: "middle", dx: -4,
+      lbl: "Sep '25 Sonnet 4.5", title: "Claude Sonnet 4.5", price: "$3 / $15", ev: "Measured",
+      coupledTo: "agent-sdk",
+      prob: "Desktop and coding agents needed reliable endurance before shipping a shared SDK.",
+      built: "77.2% SWE-bench Verified and 61.4% OSWorld (4.1× jump from 14.9% in 11 months).",
+      why: "Same-day co-launch with ★ Claude Agent SDK — powering Code, Cowork, and Duet." },
+    { id: "fm-h45", x: 815, era: "3", kind: "teal", date: "Oct 15, 2025", pos: "a", tier: 0, align: "start", dx: 4,
+      lbl: "Oct '25 Haiku 4.5", title: "Claude Haiku 4.5", price: "$1 / $5", ev: "Observed",
+      prob: "High-volume subagent polling and Skills calls were expensive on Sonnet/Opus.",
+      built: "Refreshed lightweight tier at $1/$5 right before Agent Skills (Oct 16).",
+      why: "Lowered subagent execution latency and cost ahead of multi-agent workflows." },
+    { id: "fm-o45", x: 840, era: "3", kind: "major", date: "Nov 24, 2025", pos: "b", tier: 0, align: "middle", dx: 0,
+      lbl: "Nov '25 Opus 4.5 ($5 cut)", title: "Claude Opus 4.5 (−67% Price Reset)", price: "$5 / $25", ev: "Measured",
+      prob: "$15/$75 flagship Opus pricing made multi-agent loops economically prohibitive.",
+      built: "Slashed price −67% ($15→$5 input) while matching Sonnet 4.5 SWE-bench with 76% fewer output tokens.",
+      why: "Catalyzed Claude Code $1B run-rate (Dec 2) and unlocked Opus-class multi-agent loops." },
+
+    // Era ④ — 2026 (13 models across 11 launch slots!)
+    { id: "fm-46", x: 932, era: "4", kind: "major", date: "Feb 5 & Feb 17, 2026", pos: "b", tier: 1, align: "middle", dx: 26,
+      lbl: "Feb '26 Opus 4.6 (1M) & Sonnet 4.6", title: "Opus 4.6 (1M) & Sonnet 4.6 (2 Releases)", price: "$5/$25 · $3/$15", ev: "Measured",
+      coupledTo: "adaptive-thinking",
+      prob: "Monorepos overflowed 200K context and static budgets wasted reasoning tokens.",
+      built: "1M-token context beta, adaptive thinking, agent teams (+144 Elo vs GPT-5.2 GDPval-AA); Sonnet 4.6 preferred 59% vs Opus 4.5.",
+      why: "Directly powered Adaptive Thinking platform knobs and set up Apr's Managed Agents beta." },
+    { id: "fm-mythp", x: 1016, era: "4", kind: "purple", date: "Apr 7, 2026", pos: "a", tier: 0, align: "middle", dx: -24, pill: true,
+      lbl: "Apr '26 Mythos Preview*", title: "Claude Mythos Preview (Gated)", price: "Restricted (Glasswing)", ev: "Measured",
+      prob: "Frontier cyber capabilities outpaced safe unrestricted public release.",
+      built: "93.9% SWE-bench Verified (vs 80.8% Opus 4.6). First model withheld from GA release.",
+      why: "Turned access control and safety gating into a formal platform distribution tier." },
+    { id: "fm-o47", x: 1028, era: "4", kind: "std", date: "Apr 16, 2026", pos: "b", tier: 2, align: "middle", dx: -4,
+      lbl: "Apr '26 Opus 4.7", title: "Claude Opus 4.7 (xhigh effort)", price: "$5 / $25", ev: "Observed",
+      coupledTo: "adaptive-thinking",
+      prob: "Platform engineers wanted finer per-request reasoning effort control inside Managed Agents.",
+      built: "Added xhigh effort knob at unchanged $5/$25 pricing, 8 days after Managed Agents beta.",
+      why: "Completed the dynamic effort-tuning interface paired with adaptive thinking." },
+    { id: "fm-o48", x: 1058, era: "4", kind: "std", date: "May 28, 2026", pos: "a", tier: 2, align: "end", dx: -4,
+      lbl: "May '26 Opus 4.8", title: "Claude Opus 4.8", price: "$5 / $25", ev: "Measured",
+      prob: "Automated review agents missed subtle code defects during high-velocity loops.",
+      built: "~4× less likely than Opus 4.7 to leave code flaws unremarked.",
+      why: "Fallback safety target when Fable 5 routes risky cyber/bio/distillation prompts." },
+    { id: "fm-f5", x: 1100, era: "4", kind: "purple", date: "Jun 9, 2026", pos: "a", tier: 1, align: "middle", dx: 14, pill: true,
+      lbl: "Jun '26 Fable/Mythos 5", title: "Claude Fable 5 & Mythos 5", price: "$10 / $50 (Mythos gated)", ev: "Observed",
+      coupledTo: "export-halt",
+      prob: "Opened a new frontier tier above Opus requiring dual-tier safeguard routing.",
+      built: "Fable routes risky prompts to Opus 4.8; suspended globally Jun 12–Jul 1 during US export-control halt.",
+      why: "Proved frontier model dependency carries regulatory outage risk — driving VPC & multi-tier routing." },
+    { id: "fm-s5", x: 1116, era: "4", kind: "std", date: "Jun 30, 2026", pos: "b", tier: 0, align: "start", dx: 6,
+      lbl: "Jun '26 Sonnet 5", title: "Claude Sonnet 5 (−33% Price Reset)", price: "$2 / $10", ev: "Observed",
+      prob: "Balanced workhorse floor ($3/$15) held steady since Mar 2024.",
+      built: "Lowered Sonnet list price −33% ($3 → $2 input / $15 → $10 output).",
+      why: "Widened production agent margin headroom during Fable 5 export suspension." },
+    { id: "fm-o5", x: 1142, era: "4", kind: "std", date: "Jul 24, 2026", pos: "a", tier: 0, align: "start", dx: 4,
+      lbl: "Jul '26 Opus 5", title: "Claude Opus 5", price: "$5 / $25", ev: "Observed",
+      prob: "Enterprises wanted near-Fable 5 quality without paying $10/$50 list pricing.",
+      built: "Close to Fable 5 capability at half the list price ($5/$25).",
+      why: "Anchored Opus as the default everyday flagship workhorse." },
+    { id: "fm-f51", x: 1220, era: "4", kind: "purple", date: "Sep 1, 2026", pos: "a", tier: 2, align: "middle", dx: 12, pill: true,
+      lbl: "Sep '26 Fable/Mythos 5.1", title: "Claude Fable 5.1 & Mythos 5.1", price: "$10 / $50 (cache −75%)", ev: "Measured",
+      prob: "Long agent traces made top-tier prompt cache reads expensive.",
+      built: "Terminal-Bench 4.0: 55.8% (vs GPT-5.6 Sol 37.3%); cache reads cut −75% to $0.25/1M.",
+      why: "Paired frontier intelligence with aggressive trace-caching economics." },
+    { id: "fm-55", x: 1238, era: "4", kind: "major", date: "Sep 22 & Sep 28, 2026", pos: "a", tier: 1, align: "start", dx: 0, pill: true,
+      lbl: "Sep '26 Opus 5.5 & Sonnet 5.5", title: "Opus 5.5 & Sonnet 5.5 (2 Releases)", price: "$4/$20 · $2/$10", ev: "Measured",
+      prob: "Rival flagships closed in on speed and cost efficiency for autonomous loops.",
+      built: "Opus 5.5: −73% vs 3 Opus, 40% cheaper / 30% faster than Opus 5 (66.4% TB 4.0). Sonnet 5.5: 70.6% TB 4.0.",
+      why: "Anchored proactive agents (Duet) and pushed frontier efficiency lower." },
+    { id: "fm-h55", x: 1268, era: "4", kind: "teal", date: "Oct 7, 2026", pos: "b", tier: 3, align: "middle", dx: 2,
+      lbl: "Oct '26 Haiku 5.5 ($0.10)", title: "Claude Haiku 5.5 (−90% Price Reset)", price: "$0.10 / $0.50 (≤100K)", ev: "Observed",
+      coupledTo: "plugins-auto-router",
+      prob: "Subagent polling & open-weight challengers compressed utility-token willingness to pay.",
+      built: "Slashed Haiku −90% ($1 → $0.10 input), creating an 80× API spread vs Fable 5.2 ($8).",
+      why: "Directly made Dec 15 Auto Model Router an architectural necessity." },
+    { id: "fm-f52", x: 1310, era: "4", kind: "purple", date: "Nov 9, 2026", pos: "b", tier: 2, align: "middle", dx: 18, pill: true,
+      lbl: "Nov '26 Fable/Mythos 5.2", title: "Claude Fable 5.2 & Mythos 5.2", price: "$8 / $40 (−20% vs F5)", ev: "Measured",
+      coupledTo: "plugins-auto-router",
+      prob: "Rival flagships converged at $8/$40 list pricing while matching automation benchmarks.",
+      built: "SWE v2: 69.9%, FrontierCode 2.0: 49.1% (vs GPT-6 Astra 65.5%/42.8%); AutomationBench: 51.4% (vs Gemini 4 Carbon 53.9%).",
+      why: "Anchored top end of the 80× price spread ($0.10–$8) routed by Dec '26 Auto Model Router." }
+  ];
+
+  // Coupled Bridges connecting Exact Platform Dot (y=368) ↔ Exact Model Dot (y=540)
+  const CO_BRIDGES = [
+    { id: "br-c1",  era: "1", x1: 40,   x2: 40,   col: "#0F766E", lbl: "Same-day API", fm: "fm-c1", pm: "claude-api" },
+    { id: "br-100k",era: "1", x1: 90,   x2: 90,   col: "#0F766E", lbl: "Same-day 100K", fm: "fm-100k", pm: "100k-context" },
+    { id: "br-c21", era: "1", x1: 240,  x2: 240,  col: "#0F766E", lbl: "Same-day Tool Use", fm: "fm-c21", pm: "200k-tool-use" },
+    { id: "br-cu",  era: "2", x1: 515,  x2: 515,  col: "#0F766E", lbl: "Same-day GUI", fm: "fm-35u", pm: "computer-use" },
+    { id: "br-37",  era: "3", x1: 615,  x2: 615,  col: "#0F766E", lbl: "Same-day Thinking", fm: "fm-37s", pm: "thinking-budgets" },
+    { id: "br-c4",  era: "3", x1: 690,  x2: 690,  col: "#0F766E", lbl: "Same-day Tools", fm: "fm-c4", pm: "code-exec-files" },
+    { id: "br-sdk", era: "3", x1: 790,  x2: 790,  col: "#D96B43", lbl: "Same-day ★ SDK", fm: "fm-s45", pm: "agent-sdk" },
+    { id: "br-46",  era: "4", x1: 1042, x2: 932,  col: "#0F766E", lbl: "1M + Adaptive", fm: "fm-46", pm: "adaptive-thinking" },
+    { id: "br-halt",era: "4", x1: 1100, x2: 1100, col: "#B91C1C", lbl: "Export Halt", fm: "fm-f5", pm: "export-halt" },
+    { id: "br-rtr", era: "4", x1: 1352, x2: 1268, col: "#7C3AED", lbl: "80× Router", fm: "fm-h55", pm: "plugins-auto-router" }
+  ];
+
+  // Render Bridges & Foundation Model Timeline
+  const bridgesLayer = document.getElementById("v1-bridges-layer");
+  const modelsLayer = document.getElementById("v1-models-layer");
+
+  // Year dividers extended down cleanly through model timeline
+  [290, 590, 890].forEach(x => {
+    svgEl("line", { x1: x, y1: 404, x2: x, y2: 676, stroke: "#E7E5E4", "stroke-width": 1, "stroke-dasharray": "3 3" }, bridgesLayer);
+  });
+  // Main horizontal Foundation Models rail
+  svgEl("line", { x1: 30, y1: RAIL_Y, x2: 1500, y2: RAIL_Y, stroke: "#94A3B8", "stroke-width": 2.2 }, modelsLayer);
+  // Subtle era pills band along bottom of SVG
+  [
+    { x0: 36,  w: 248, lbl: "Era ① 2023 · 5 models (Context & API)", col: "#475569", bg: "#F8FAFC", bd: "#CBD5E1" },
+    { x0: 294, w: 290, lbl: "Era ② 2024 · 6 models (3-Tier, Coding & GUI)", col: "#0F766E", bg: "#F0FDF9", bd: "#99F6E4" },
+    { x0: 594, w: 290, lbl: "Era ③ 2025 · 7 models (Thinking, Claude 4 & $5 Opus)", col: "#B54720", bg: "#FFF7F3", bd: "#F3C4B0" },
+    { x0: 894, w: 604, lbl: "Era ④ 2026 · 13 models (1M ctx, 2.6× cadence, 80× spread & gated Frontier)  =  31 distinct releases", col: "#6D28D9", bg: "#F5F3FF", bd: "#DDD6FE" }
+  ].forEach(eb => {
+    svgEl("rect", { x: eb.x0, y: 684, width: eb.w, height: 22, rx: 5, fill: eb.bg, stroke: eb.bd, "stroke-width": 1 }, modelsLayer);
+    svgEl("text", { x: eb.x0 + eb.w / 2, y: 698.5, "text-anchor": "middle", "font-size": 9.4, "font-weight": 800, fill: eb.col }, modelsLayer).textContent = eb.lbl;
+  });
+
+  CO_BRIDGES.forEach(b => {
+    const g = svgEl("g", { class: "co-bridge", "data-era": b.era, "data-fm": b.fm, "data-pm": b.pm }, bridgesLayer);
+    if (b.x1 === b.x2) {
+      svgEl("line", { x1: b.x1, y1: 372, x2: b.x2, y2: RAIL_Y - 7, stroke: b.col, "stroke-width": 1.4, "stroke-dasharray": "3 3", opacity: 0.45 }, g);
+    } else {
+      svgEl("path", {
+        d: `M${b.x1},372 C${b.x1},435 ${b.x2},470 ${b.x2},${RAIL_Y - 7}`,
+        fill: "none", stroke: b.col, "stroke-width": 1.5, "stroke-dasharray": "4 3", opacity: 0.48
+      }, g);
+    }
+    svgEl("polygon", { points: `${b.x2},${RAIL_Y - 5} ${b.x2 - 4},${RAIL_Y - 12} ${b.x2 + 4},${RAIL_Y - 12}`, fill: b.col, opacity: 0.72 }, g);
+  });
+
+  const aboveY = [504, 476, 448];
+  const belowY = [574, 603, 632, 661];
+  const modelDrawerList = V1_MODELS.map(m => ({
+    id: m.id, kind: "model", era: m.era, date: m.date,
+    title: m.title, stage: `Foundation Model · Era ${m.era} · ${m.price}`,
+    ev: m.ev, prob: m.prob, built: m.built, why: m.why,
+    causal: m.coupledTo ? `Coupled with PL02 launch (${m.coupledTo})` : `Foundation Model Era ${m.era}`
+  }));
+
+  V1_MODELS.forEach((m, idx) => {
+    const ty = m.pos === "a" ? aboveY[m.tier] : belowY[m.tier];
+    const g = svgEl("g", {
+      class: "fm-node", tabindex: 0, role: "button",
+      "aria-label": `${m.title} (${m.date})`,
+      "data-era": m.era, "data-fm-id": m.id,
+      "data-coupled": m.coupledTo ? "true" : "false"
+    }, modelsLayer);
+
+    // Stem from model rail to label
+    const stemEndY = m.pos === "a" ? ty + 6 : ty - 11;
+    svgEl("line", { x1: m.x, y1: RAIL_Y, x2: m.x, y2: stemEndY, stroke: m.kind === "purple" ? "#A78BFA" : (m.kind === "teal" ? "#5EEAD4" : "#94A3B8"), "stroke-width": 1.15 }, g);
+
+    // Label (optional pill background for key releases)
+    const tx = m.x + m.dx;
+    const isMajor = m.kind === "major", isPurple = m.kind === "purple", isTeal = m.kind === "teal";
+    if (m.pill) {
+      const approxW = Math.max(m.lbl.length * 5.25 + 18, 96);
+      const rx = m.align === "middle" ? tx - approxW / 2 : (m.align === "end" ? tx - approxW : tx - 6);
+      svgEl("rect", {
+        x: rx, y: ty - 11.5, width: approxW, height: 17, rx: 4,
+        fill: isPurple ? "#F5F3FF" : (isTeal ? "#F0FDF9" : "#F1F5F9"),
+        stroke: isPurple ? "#8B5CF6" : (isTeal ? "#0F766E" : "#CBD5E1"),
+        "stroke-width": 1.1, class: "fm-pill"
+      }, g);
+    }
+    svgEl("text", {
+      x: tx, y: ty, "text-anchor": m.align,
+      "font-size": isMajor || m.pill ? 9.8 : 9.1,
+      "font-weight": isMajor || m.pill ? 800 : 650,
+      fill: isPurple ? "#6D28D9" : (isTeal ? "#0F766E" : (isMajor ? "#0F172A" : "#475569"))
+    }, g).textContent = m.lbl;
+
+    // Dot on rail
+    const dotCol = isPurple ? "#7C3AED" : (isTeal ? "#0F766E" : (isMajor ? "#0F172A" : "#FFFFFF"));
+    const dotStroke = isPurple ? "#7C3AED" : (isTeal ? "#0F766E" : "#0F172A");
+    if (isMajor || isPurple) {
+      svgEl("circle", { cx: m.x, cy: RAIL_Y, r: 8.2, fill: isPurple ? "#7C3AED" : "#0F172A", opacity: 0.14 }, g);
+    }
+    svgEl("circle", {
+      cx: m.x, cy: RAIL_Y, r: isMajor ? 5.2 : (isPurple ? 4.8 : 3.6),
+      fill: dotCol, stroke: m.kind === "std" ? "#475569" : "#FFFFFF", "stroke-width": m.kind === "std" ? 1.5 : 1.7,
+      class: "fm-dot"
+    }, g);
+
+    g.addEventListener("mouseenter", e => showTooltip(e, modelDrawerList[idx], `Model · ${m.price}`));
+    g.addEventListener("mousemove", e => positionTooltip(e.clientX, e.clientY));
+    g.addEventListener("mouseleave", hideTooltip);
+    g.addEventListener("click", () => openDrawerFromList(modelDrawerList, idx, "model", g));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawerFromList(modelDrawerList, idx, "model", g); } });
+  });
+
+  // =========================================================================
+  // VISUAL 01 DUAL-TRACK SPOTLIGHT CONTROLLER
+  // =========================================================================
+  const v1ById = new Map(V1_ITEMS.map((item, idx) => [item.id, { item, idx }]));
+  let activeSpotlight = "all";
+  const v1Nodes = Array.from(document.querySelectorAll("#v1-svg .ca-node"));
+  const fmNodes = Array.from(document.querySelectorAll("#v1-models-layer .fm-node"));
+  const brNodes = Array.from(document.querySelectorAll("#v1-bridges-layer .co-bridge"));
+  const spBtns = Array.from(document.querySelectorAll("#spotlight-pills .sp-btn"));
+  const resetBtn = document.getElementById("ca-reset-unlock");
+  const activeUnlockNumEl = document.getElementById("ca-active-unlock-num");
+
+  const coupledPmIds = new Set(CO_BRIDGES.map(b => b.pm));
+  const coupledFmIds = new Set(CO_BRIDGES.map(b => b.fm));
+
+  function applyDualSpotlight(mode) {
+    activeSpotlight = mode;
+    spBtns.forEach(b => b.classList.toggle("is-active", b.dataset.sp === mode));
+    if (mode === "all") {
+      resetBtn.hidden = true;
+      v1Nodes.forEach(n => n.classList.remove("is-dimmed", "is-lit"));
+      fmNodes.forEach(n => n.classList.remove("is-dimmed", "is-lit"));
+      brNodes.forEach(n => n.classList.remove("is-dimmed", "is-lit"));
+      return;
+    }
+    activeUnlockNumEl.textContent = mode === "coupled" ? "Coupled Pairs" : `Era ${mode}`;
+    resetBtn.hidden = false;
+
+    v1Nodes.forEach(n => {
+      const id = n.dataset.itemId || "";
+      const hit = mode === "coupled" ? coupledPmIds.has(id) : (n.dataset.unlockLink === mode);
+      n.classList.toggle("is-lit", hit);
+      n.classList.toggle("is-dimmed", !hit);
+    });
+    fmNodes.forEach(n => {
+      const hit = mode === "coupled" ? coupledFmIds.has(n.dataset.fmId) : (n.dataset.era === mode);
+      n.classList.toggle("is-lit", hit);
+      n.classList.toggle("is-dimmed", !hit);
+    });
+    brNodes.forEach(b => {
+      const hit = mode === "coupled" ? true : (b.dataset.era === mode);
+      b.classList.toggle("is-lit", hit);
+      b.classList.toggle("is-dimmed", !hit);
+    });
+  }
+  spBtns.forEach(btn => btn.addEventListener("click", () => applyDualSpotlight(btn.dataset.sp)));
+  resetBtn.addEventListener("click", () => applyDualSpotlight("all"));
+
+  // =========================================================================
+  // VISUAL 02: 4 EMPIRICAL CO-EVOLUTION LAWS (FULL-WIDTH SVG)
+  // =========================================================================
+  const sCoev = document.getElementById("v2-coev-svg");
+  const COEV_LAWS = [
+    {
+      num: "1", tag: "SAME-DAY PAIRING", col: "#D96B43", bg: "#FFF7F3", bd: "#F3C4B0",
+      title: "Atomic Co-Launches", metric: "7 exact pairs",
+      l1: "Capability & API knob ship together:",
+      l2: "100K, 2.1, 3.5 GUI, 3.7 Think, C4, SDK",
+      sp: "coupled",
+      date: "Mar 2023 – Sep 2025", stage: "Co-Evolution Law 1 · Atomic Pairing", ev: "Observed",
+      prob: "Shipping raw model weights without developer-facing control knobs strands capability behind brittle user hacks.",
+      built: "7 exact same-day co-launches: Claude 1↔API, 100K↔100K API, 2.1↔Tool Use, 3.5 Sonnet upg↔Computer Use, 3.7 Sonnet↔Thinking Budgets, Claude 4↔Code Exec/Files, and Sonnet 4.5↔★ Agent SDK.",
+      why: "Pattern for Agent PMs: pair every major model leap with the minimum API primitive that lets developers steer, recover, or verify it on day one."
+    },
+    {
+      num: "2", tag: "ECONOMIC CATCH-UP", col: "#0F766E", bg: "#F0FDF9", bd: "#99F6E4",
+      title: "Overhang → Economic Fix", metric: "2–6 mo lag",
+      l1: "Model jumps break old unit economics:",
+      l2: "100K→Cache (−90%) · 80×→Auto Router",
+      sp: "2",
+      date: "Aug 2024 – Dec 2026", stage: "Co-Evolution Law 2 · Overhang & Fix", ev: "Measured",
+      prob: "Model capability leaps create new cost or integration bottlenecks before the product layer catches up.",
+      built: "100K/200K context drove huge input bills → fixed by Prompt Caching (−90% read cost, Aug '24). 3.5 Sonnet coding drove connector sprawl → fixed by ★ MCP (Nov '24). 80× spread ($0.10–$8) → fixed by Auto Model Router (Dec '26).",
+      why: "Models create capability overhang; platform economics turn that overhang into sustained enterprise spend (55% Menlo / 58.1% Ramp)."
+    },
+    {
+      num: "3", tag: "ABSTRACTION LIFT", col: "#2563EB", bg: "#EFF6FF", bd: "#BFDBFE",
+      title: "Cadence Forces Runtime", metric: "2.6× pace (5→13)",
+      l1: "Rapid drops broke hardcoded strings:",
+      l2: "Agent SDK → Managed → VPC Runtime",
+      sp: "3",
+      date: "2023 – Dec 2026", stage: "Co-Evolution Law 3 · Cadence & Abstraction", ev: "Observed",
+      prob: "When model launches accelerate from 5/yr (2023) to 13/yr (2026), bespoke customer harnesses rot every 4 weeks.",
+      built: "Anthropic absorbed the churn by climbing the stack: Tool Use ('23) → MCP ('24) → Server Tools & Agent SDK ('25) → Managed Agents & Self-Hosted VPC ('26).",
+      why: "The faster models ship, the more enterprise value migrates upward into durable runtime abstractions."
+    },
+    {
+      num: "4", tag: "SAFETY AS INFRA", col: "#7C3AED", bg: "#F5F3FF", bd: "#DDD6FE",
+      title: "Risk Becomes Runtime", metric: "19-day halt",
+      l1: "Frontier risk moved out of weights:",
+      l2: "Gating, Classifiers, ZDR, VPC & OTel",
+      sp: "4",
+      date: "Apr – Nov 2026", stage: "Co-Evolution Law 4 · Governance Layer", ev: "Observed",
+      prob: "Frontier cyber capabilities (Mythos Preview* 93.9% SWE-bench) and export controls broke pure open-API distribution.",
+      built: "Dual-tier safety routing (Fable → Opus 4.8), Jun '26 19-day export halt + classifier (>99% block), and Nov '26 Self-Hosted Managed Agents (VPC, ZDR, network allowlists, OpenTelemetry).",
+      why: "Enterprise trust is no longer just model alignment — it is deployable perimeter infrastructure."
+    }
+  ];
+
+  const coevDrawerList = COEV_LAWS.map(c => ({
+    id: `coev-${c.num}`, kind: "coev", date: c.date, title: `Law ${c.num}: ${c.title}`,
+    stage: c.stage, ev: c.ev, prob: c.prob, built: c.built, why: c.why, causal: c.metric
+  }));
+
+  const cw = 304, cGap = 18, cX0 = 24;
+  COEV_LAWS.forEach((c, i) => {
+    const x = cX0 + i * (cw + cGap);
+    const g = svgEl("g", { class: "coev-card", tabindex: 0, role: "button", "aria-label": `Law ${c.num}: ${c.title}` }, sCoev);
+    svgEl("rect", { x, y: 22, width: cw, height: 248, rx: 12, fill: c.bg, stroke: c.bd, "stroke-width": 1.6, class: "coev-bg" }, g);
+    svgEl("rect", { x, y: 22, width: cw, height: 7, rx: 3.5, fill: c.col }, g);
+    svgEl("circle", { cx: x + 26, cy: 56, r: 13, fill: c.col }, g);
+    svgEl("text", { x: x + 26, y: 60.5, "text-anchor": "middle", "font-size": 12, "font-weight": 850, fill: "#FFFFFF" }, g).textContent = c.num;
+    svgEl("text", { x: x + 48, y: 54, "font-size": 10, "font-weight": 800, "letter-spacing": "0.05em", fill: c.col }, g).textContent = c.tag;
+    svgEl("text", { x: x + 48, y: 68, "font-size": 10, "font-weight": 700, fill: "#64748B" }, g).textContent = c.date;
+
+    svgEl("text", { x: x + 16, y: 104, "font-size": 17, "font-weight": 850, fill: "#0F172A" }, g).textContent = c.title;
+    svgEl("rect", { x: x + 16, y: 118, width: 128, height: 26, rx: 6, fill: "#FFFFFF", stroke: c.bd }, g);
+    svgEl("text", { x: x + 80, y: 135, "text-anchor": "middle", "font-size": 12, "font-weight": 850, fill: c.col }, g).textContent = c.metric;
+
+    svgEl("line", { x1: x + 16, y1: 162, x2: x + cw - 16, y2: 162, stroke: c.bd, "stroke-width": 1 }, g);
+    svgEl("text", { x: x + 16, y: 186, "font-size": 11.2, "font-weight": 750, fill: "#334155" }, g).textContent = c.l1;
+    svgEl("text", { x: x + 16, y: 205, "font-size": 10.6, "font-weight": 650, fill: "#475569" }, g).textContent = c.l2;
+
+    svgEl("rect", { x: x + 16, y: 224, width: cw - 32, height: 30, rx: 7, fill: "#FFFFFF", stroke: c.col, "stroke-width": 1.1 }, g);
+    svgEl("text", { x: x + cw / 2, y: 243, "text-anchor": "middle", "font-size": 10.5, "font-weight": 800, fill: c.col }, g).textContent = "Inspect evidence & launch pairs →";
+
+    g.addEventListener("mouseenter", e => showTooltip(e, coevDrawerList[i], c.tag));
+    g.addEventListener("mousemove", e => positionTooltip(e.clientX, e.clientY));
+    g.addEventListener("mouseleave", hideTooltip);
+    g.addEventListener("click", () => openDrawerFromList(coevDrawerList, i, "coev", g));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawerFromList(coevDrawerList, i, "coev", g); } });
+  });
+
+  document.getElementById("jump-coupled-btn").addEventListener("click", () => {
+    applyDualSpotlight("coupled");
+    document.getElementById("visual-01").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // =========================================================================
+  // VISUAL 03: MODEL CAPABILITY LEAPS & BENCHMARK SATURATION
+  // =========================================================================
+  const sBench = document.getElementById("v3-bench-svg");
+  const bpL = 78, bpR = 1272, bpT = 42, bpB = 374;
+  const xB = m => bpL + (m / 26) * (bpR - bpL); // Oct '24 = 0, Nov '26 = 25 (extra margin at 26)
+  const yB = pct => bpB - (pct / 100) * (bpB - bpT);
+
+  // Horizontal strategic threshold bands
+  svgEl("rect", { x: bpL, y: yB(100), width: bpR - bpL, height: yB(90) - yB(100), fill: "#F5F3FF", opacity: 0.72 }, sBench);
+  svgEl("text", { x: bpL + 10, y: yB(94.5), "font-size": 9.6, "font-weight": 800, "letter-spacing": "0.05em", fill: "#6D28D9" }, sBench).textContent = ">90% SAFETY-GATING THRESHOLD (RESTRICTED ACCESS TRIGGER)";
+
+  svgEl("rect", { x: bpL, y: yB(70), width: bpR - bpL, height: yB(60) - yB(70), fill: "#F0FDF9", opacity: 0.85 }, sBench);
+  svgEl("text", { x: bpL + 10, y: yB(63.5), "font-size": 9.6, "font-weight": 800, "letter-spacing": "0.05em", fill: "#0F766E" }, sBench).textContent = "60–70% PRODUCTION AGENT THRESHOLD (GA RELIABILITY CROSSOVER)";
+
+  // Saturation & Eval Shift vertical boundary (Apr–Aug '26 = m 18..22.5)
+  const satX0 = xB(18.5), satX1 = xB(22.2);
+  svgEl("rect", { x: satX0, y: bpT, width: satX1 - satX0, height: bpB - bpT, fill: "#F8FAFC", stroke: "#CBD5E1", "stroke-dasharray": "4 4", "stroke-width": 1 }, sBench);
+  svgEl("text", { x: (satX0 + satX1) / 2, y: bpT + 19, "text-anchor": "middle", "font-size": 9.6, "font-weight": 800, fill: "#475569" }, sBench).textContent = "EVAL SATURATION";
+  svgEl("text", { x: (satX0 + satX1) / 2, y: bpT + 32, "text-anchor": "middle", "font-size": 9.2, "font-weight": 700, fill: "#64748B" }, sBench).textContent = "SWE-bench Verified →";
+  svgEl("text", { x: (satX0 + satX1) / 2, y: bpT + 44, "text-anchor": "middle", "font-size": 9.2, "font-weight": 700, fill: "#64748B" }, sBench).textContent = "Harder Next-Gen Suites";
+
+  // Y gridlines
+  [0, 20, 40, 60, 80, 100].forEach(pct => {
+    const y = yB(pct);
+    svgEl("line", { x1: bpL, y1: y, x2: bpR, y2: y, stroke: pct === 0 ? "#1E293B" : "#E5E2DC", "stroke-width": pct === 0 ? 1.6 : 0.9, "stroke-dasharray": pct === 0 ? "" : "3 4" }, sBench);
+    svgEl("text", { x: bpL - 12, y: y + 4, "text-anchor": "end", "font-size": 10.6, "font-weight": 700, fill: "#57534E" }, sBench).textContent = `${pct}%`;
+  });
+
+  // X ticks
+  [
+    { m: 0, l: "Oct '24" }, { m: 4, l: "Feb '25" }, { m: 7, l: "May '25" },
+    { m: 10, l: "Aug '25" }, { m: 11.2, l: "Sep '25" }, { m: 16, l: "Feb '26" },
+    { m: 18.2, l: "Apr '26" }, { m: 23.0, l: "Sep '26" }, { m: 25.3, l: "Nov '26" }
+  ].forEach(t => {
+    const x = xB(t.m);
+    svgEl("line", { x1: x, y1: bpB, x2: x, y2: bpB + 6, stroke: "#94A3B8" }, sBench);
+    svgEl("text", { x, y: bpB + 21, "text-anchor": "middle", "font-size": 10.1, "font-weight": (t.m === 11.2 || t.m === 18.2 || t.m === 25.3) ? 800 : 600, fill: "#475569" }, sBench).textContent = t.l;
+  });
+
+  const BENCH_ALL = [];
+  // Series 1: SWE-bench Verified
+  const SWE_PTS = [
+    { m: 0,    v: 49.0, lbl: "3.5 Sonnet (upg)", score: "49.0%", dx: 6, dy: -16, anc: "start", price: "$3/$15", date: "Oct 22, 2024",
+      prob: "Needed coding agent accuracy ahead of early reasoning previews.",
+      built: "49.0% SWE-bench Verified (ahead of o1-preview) paired with Computer Use public beta.",
+      why: "First major benchmark proof that a $3 balanced model could drive multi-step software fixes." },
+    { m: 7,    v: 72.7, lbl: "Sonnet 4", score: "72.7%", dx: -6, dy: -15, anc: "end", price: "$3/$15", date: "May 22, 2025",
+      prob: "Crossing into production GA coding required reliable multi-file endurance.",
+      built: "72.7% SWE-bench Verified (vs o3 69.1%, Gemini 2.5 Pro 63.2%, GPT-4.1 54.6%).",
+      why: "Crossed the 70% production reliability zone — unlocked Claude Code GA & server tools." },
+    { m: 10,   v: 74.5, lbl: "Opus 4.1", score: "74.5%", dx: -8, dy: 20, anc: "end", price: "$15/$75", date: "Aug 5, 2025",
+      prob: "Incremental frontier lift before the 4.5 wave.",
+      built: "74.5% SWE-bench Verified at $15/$75.",
+      why: "Bridged enterprise reliability ahead of Sonnet 4.5 & Agent SDK." },
+    { m: 11.2, v: 77.2, lbl: "Sonnet 4.5", score: "77.2%", dx: 0, dy: -15, anc: "middle", price: "$3/$15", date: "Sep 29, 2025",
+      prob: "Needed repeatable coding + desktop accuracy for a shared Agent SDK.",
+      built: "77.2% SWE-bench Verified (later matched by Opus 4.5 at −76% output tokens & −67% price).",
+      why: "Proved mid-tier $3 models could match flagship coding loops — catalyzed ★ Agent SDK." },
+    { m: 16,   v: 80.8, lbl: "Opus 4.6 (1M)", score: "80.8%", dx: -8, dy: 20, anc: "middle", price: "$5/$25", date: "Feb 5, 2026",
+      prob: "Monorepos exceeded 200K windows and demanded adaptive reasoning.",
+      built: "80.8% SWE-bench Verified, 1M-token context beta, +144 Elo vs GPT-5.2 GDPval-AA.",
+      why: "Last major public flagship step before Mythos Preview* crossed 90%." },
+    { m: 18.2, v: 93.9, lbl: "Mythos Preview*", score: "93.9% (Gated)", dx: -10, dy: -14, anc: "end", price: "Restricted (Glasswing)", date: "Apr 7, 2026", gated: true,
+      prob: "Frontier cyber/coding jump outpaced safe unrestricted public release.",
+      built: "93.9% SWE-bench Verified (+13.1 pts vs Opus 4.6) — first model withheld from GA release.",
+      why: "Forced safety gating as a platform tier AND saturated SWE-bench Verified, triggering harder late-2026 suites." }
+  ];
+
+  const gSwe = svgEl("g", { class: "b-series", "data-bf": "swe" }, sBench);
+  svgEl("path", { d: SWE_PTS.map((p, i) => `${i === 0 ? "M" : "L"}${xB(p.m)},${yB(p.v)}`).join(" "), fill: "none", stroke: "#D96B43", "stroke-width": 2.9, "stroke-linecap": "round", "stroke-linejoin": "round" }, gSwe);
+
+  SWE_PTS.forEach(p => {
+    const cx = xB(p.m), cy = yB(p.v);
+    const col = p.gated ? "#7C3AED" : "#D96B43";
+    const g = svgEl("g", { class: "b-dot", tabindex: 0, role: "button", "aria-label": `${p.lbl}: ${p.score}` }, gSwe);
+    svgEl("circle", { cx, cy, r: 10.5, fill: col, opacity: 0.14, class: "b-ring" }, g);
+    svgEl("circle", { cx, cy, r: p.gated ? 6.2 : 5.2, fill: col, stroke: "#FFFFFF", "stroke-width": 2 }, g);
+    svgEl("text", { x: cx + p.dx, y: cy + p.dy, "text-anchor": p.anc, "font-size": 10.2, "font-weight": 850, fill: col }, g).textContent = `${p.lbl} ${p.score}`;
+    const item = { id: `b-swe-${p.m}`, kind: "bench", date: p.date, title: `${p.lbl} — ${p.score} SWE-bench Verified`, stage: `SWE-bench Verified · ${p.price}`, ev: "Measured", prob: p.prob, built: p.built, why: p.why, causal: p.gated ? "Safety-Gated Frontier" : "Vendor-Reported" };
+    const idx = BENCH_ALL.length; BENCH_ALL.push(item);
+    g.addEventListener("mouseenter", e => showTooltip(e, item, "SWE-bench Verified"));
+    g.addEventListener("mousemove", e => positionTooltip(e.clientX, e.clientY));
+    g.addEventListener("mouseleave", hideTooltip);
+    g.addEventListener("click", () => openDrawerFromList(BENCH_ALL, idx, "bench", g));
+  });
+
+  // Series 2: OSWorld Desktop GUI (4.1× jump!)
+  const OSW_PTS = [
+    { m: 0,    v: 14.9, lbl: "3.5 Sonnet (upg)", score: "14.9%", dx: 12, dy: 5, anc: "start", price: "$3/$15", date: "Oct 22, 2024",
+      prob: "Legacy enterprise GUI apps had no APIs.",
+      built: "14.9% OSWorld (vs 7.8% next-best system at launch).",
+      why: "Enough to debut Computer Use beta — ~3 mo ahead of rival GUI agents." },
+    { m: 11.2, v: 61.4, lbl: "Sonnet 4.5", score: "61.4% (4.1×)", dx: 12, dy: 14, anc: "start", price: "$3/$15", date: "Sep 29, 2025",
+      prob: "Early 15% GUI reliability was too brittle for daily autonomous work.",
+      built: "61.4% OSWorld — a 4.1× leap in just 11 months.",
+      why: "Crossed the 60% usability floor, directly unlocking Agent SDK, Claude Code desktop loops & Cowork." }
+  ];
+  const gOsw = svgEl("g", { class: "b-series", "data-bf": "osworld" }, sBench);
+  svgEl("path", { d: `M${xB(OSW_PTS[0].m)},${yB(OSW_PTS[0].v)} L${xB(OSW_PTS[1].m)},${yB(OSW_PTS[1].v)}`, fill: "none", stroke: "#0F766E", "stroke-width": 2.9, "stroke-dasharray": "7 4" }, gOsw);
+  // Highlight 4.1x jump label along line midpoint
+  const midOx = (xB(0) + xB(11.2)) / 2, midOy = (yB(14.9) + yB(61.4)) / 2;
+  svgEl("rect", { x: midOx - 62, y: midOy - 14, width: 124, height: 21, rx: 10.5, fill: "#F0FDF9", stroke: "#0F766E", "stroke-width": 1.2 }, gOsw);
+  svgEl("text", { x: midOx, y: midOy + 0.5, "text-anchor": "middle", "font-size": 9.8, "font-weight": 850, fill: "#0F766E" }, gOsw).textContent = "OSWorld: 4.1× in 11 mo";
+
+  OSW_PTS.forEach(p => {
+    const cx = xB(p.m), cy = yB(p.v);
+    const g = svgEl("g", { class: "b-dot", tabindex: 0, role: "button", "aria-label": `${p.lbl} OSWorld: ${p.score}` }, gOsw);
+    svgEl("circle", { cx, cy, r: 10.5, fill: "#0F766E", opacity: 0.14, class: "b-ring" }, g);
+    svgEl("circle", { cx, cy, r: 5.5, fill: "#0F766E", stroke: "#FFFFFF", "stroke-width": 2 }, g);
+    svgEl("text", { x: cx + p.dx, y: cy + p.dy, "text-anchor": p.anc, "font-size": 10.2, "font-weight": 850, fill: "#0F766E" }, g).textContent = `${p.lbl} · ${p.score}`;
+    const item = { id: `b-osw-${p.m}`, kind: "bench", date: p.date, title: `${p.lbl} — ${p.score} OSWorld`, stage: `OSWorld Desktop GUI · ${p.price}`, ev: "Measured", prob: p.prob, built: p.built, why: p.why, causal: "Desktop Reliability Leap" };
+    const idx = BENCH_ALL.length; BENCH_ALL.push(item);
+    g.addEventListener("mouseenter", e => showTooltip(e, item, "OSWorld GUI"));
+    g.addEventListener("mousemove", e => positionTooltip(e.clientX, e.clientY));
+    g.addEventListener("mouseleave", hideTooltip);
+    g.addEventListener("click", () => openDrawerFromList(BENCH_ALL, idx, "bench", g));
+  });
+
+  // Series 3: Late-2026 Next-Gen Evals (distinct diamond markers!)
+  const NEXT_PTS = [
+    { m: 22.6, v: 55.8, lbl: "Fable 5.1 · TB 4.0", score: "55.8%", dx: -12, dy: 4, anc: "end", col: "#7C3AED", price: "$10/$50", date: "Sep 1, 2026",
+      prob: "Replaced saturated coding tests with harder terminal agent tasks.",
+      built: "Terminal-Bench 4.0: 55.8% (vs GPT-5.6 Sol 37.3%); cache read cut −75% to $0.25.",
+      why: "Showed large margin over GPT-5.6 Sol on real CLI agent execution." },
+    { m: 23.3, v: 66.4, lbl: "Opus 5.5 · TB 4.0", score: "66.4%", dx: -12, dy: 4, anc: "end", col: "#0F172A", price: "$4/$20", date: "Sep 22, 2026",
+      prob: "Needed faster, cheaper everyday flagship accuracy.",
+      built: "Terminal-Bench 4.0: 66.4% (vs GPT-6 Astra 57.9%) at 40% lower cost & 30% faster.",
+      why: "Anchored Duet proactive agents while lowering flagship price −73% vs Claude 3 Opus." },
+    { m: 23.8, v: 70.6, lbl: "Sonnet 5.5 · TB 4.0", score: "70.6%", dx: 0, dy: -38, anc: "middle", col: "#2563EB", price: "$2/$10", date: "Sep 28, 2026",
+      prob: "Mid-tier models kept compressing the gap against flagship Opus.",
+      built: "Terminal-Bench 4.0: 70.6% — outscoring Opus 5.5 (66.4%) at half the list price.",
+      why: "Textbook example of mid-tier leapfrogging inside Anthropic's 2026 lineup." },
+    { m: 25.3, v: 69.9, lbl: "Fable 5.2 · SWE v2", score: "69.9%", dx: 12, dy: -15, anc: "end", col: "#7C3AED", price: "$8/$40", date: "Nov 9, 2026",
+      prob: "SWE-bench Verified saturated above 93%, forcing shift to SWE v2 & FrontierCode 2.0.",
+      built: "SWE v2: 69.9% & FrontierCode 2.0: 49.1% (vs GPT-6 Astra 65.5% / 42.8%).",
+      why: "Held coding lead while converging to $8/$40 list price parity with rival flagships." },
+    { m: 25.3, v: 51.4, lbl: "Fable 5.2 · AutoBench", score: "51.4%*", dx: -12, dy: 4, anc: "end", col: "#D97706", price: "$8/$40", date: "Nov 9, 2026",
+      prob: "Cross-lab automation competition tightened sharply by late 2026.",
+      built: "AutomationBench: 51.4% vs Google Gemini 4 Carbon 53.9% (rival lead!).",
+      why: "Important epistemic check: Anthropic leads coding suites, not every automation eval." }
+  ];
+  const gNext = svgEl("g", { class: "b-series", "data-bf": "nextgen" }, sBench);
+  svgEl("text", { x: xB(24.0), y: bpT + 19, "text-anchor": "middle", "font-size": 9.8, "font-weight": 850, fill: "#6D28D9" }, gNext).textContent = "NEXT-GEN SUITES (SEP–NOV '26)";
+  NEXT_PTS.forEach(p => {
+    const cx = xB(p.m), cy = yB(p.v);
+    const g = svgEl("g", { class: "b-dot", tabindex: 0, role: "button", "aria-label": `${p.lbl}: ${p.score}` }, gNext);
+    svgEl("circle", { cx, cy, r: 10.5, fill: p.col, opacity: 0.14, class: "b-ring" }, g);
+    svgEl("polygon", { points: `${cx},${cy - 6.5} ${cx + 6.5},${cy} ${cx},${cy + 6.5} ${cx - 6.5},${cy}`, fill: p.col, stroke: "#FFFFFF", "stroke-width": 1.8 }, g);
+    const anc = p.anc;
+    const dx = p.dx;
+    svgEl("text", { x: cx + dx, y: cy + p.dy, "text-anchor": anc, "font-size": 9.9, "font-weight": 800, fill: p.col }, g).textContent = `${p.lbl} (${p.score})`;
+    const item = { id: `b-nx-${p.m}-${p.v}`, kind: "bench", date: p.date, title: `${p.lbl} — ${p.score}`, stage: `Next-Gen Evaluation · ${p.price}`, ev: "Measured", prob: p.prob, built: p.built, why: p.why, causal: p.v === 51.4 ? "Rival Leads (Gemini 4 53.9%)" : "Vendor-Reported" };
+    const idx = BENCH_ALL.length; BENCH_ALL.push(item);
+    g.addEventListener("mouseenter", e => showTooltip(e, item, "Late-'26 Eval"));
+    g.addEventListener("mousemove", e => positionTooltip(e.clientX, e.clientY));
+    g.addEventListener("mouseleave", hideTooltip);
+    g.addEventListener("click", () => openDrawerFromList(BENCH_ALL, idx, "bench", g));
+  });
+
+  // Series filter pills wiring
+  document.querySelectorAll("#bench-filter-pills .sp-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.bf;
+      document.querySelectorAll("#bench-filter-pills .sp-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+      sBench.querySelectorAll(".b-series").forEach(ser => {
+        ser.classList.toggle("is-dimmed", f !== "all" && ser.dataset.bf !== f);
+      });
+    });
+  });
+
+  // Small note inside SVG bottom
+  svgEl("text", { x: bpL, y: 424, "font-size": 10.2, "font-weight": 700, fill: "#64748B" }, sBench).textContent = "*AutomationBench note: Google Gemini 4 Carbon (53.9%) leads Fable 5.2 (51.4%)  ·  SWE-bench Verified & OSWorld curves reflect distinct task suites (not directly interchangeable scores).";
+
+  // =========================================================================
+  // SHARED TOOLTIP & INSPECTOR DRAWER
+  // =========================================================================
+  const tooltip = document.getElementById("ca-tooltip");
+  const ttMeta = document.getElementById("ca-tt-meta");
+  const ttTitle = document.getElementById("ca-tt-title");
+  const ttSummary = document.getElementById("ca-tt-summary");
+
+  function positionTooltip(clientX, clientY) {
+    const pad = 14;
+    const w = tooltip.offsetWidth || 300;
+    const h = tooltip.offsetHeight || 114;
+    let x = clientX + 16;
+    let y = clientY - h / 2;
+    if (x + w > window.innerWidth - pad) x = clientX - w - 16;
+    if (x < pad) x = pad;
+    if (y + h > window.innerHeight - pad) y = window.innerHeight - h - pad;
+    if (y < pad) y = pad;
+    tooltip.style.left = x + "px";
+    tooltip.style.top = y + "px";
+  }
+  function showTooltip(e, item, extraTag = "") {
+    const pricePart = item.price !== undefined ? ` · $${item.price}/$${item.outPrice}` : "";
+    ttMeta.textContent = `${item.date}${pricePart} · ${extraTag || item.ev}`;
+    ttTitle.textContent = item.title;
+    ttSummary.textContent = item.why;
+    tooltip.classList.add("visible");
+    tooltip.setAttribute("aria-hidden", "false");
+    positionTooltip(e.clientX, e.clientY);
+  }
+  function hideTooltip() {
+    tooltip.classList.remove("visible");
+    tooltip.setAttribute("aria-hidden", "true");
+  }
+
+  let drawerList = [];
+  let drawerIdx = -1;
+  let drawerMode = "v1";
+  let lastFocusedEl = null;
+
+  const backdrop = document.getElementById("ca-drawer-backdrop");
+  const drTop = document.getElementById("ca-dr-top");
+  const drClose = document.getElementById("ca-dr-close");
+  const drPrev = document.getElementById("ca-dr-prev");
+  const drNext = document.getElementById("ca-dr-next");
+  const drPos = document.getElementById("ca-dr-pos");
+
+  function renderDrawer() {
+    if (drawerIdx < 0 || drawerIdx >= drawerList.length) return;
+    const it = drawerList[drawerIdx];
+
+    if (drawerMode === "model") {
+      drTop.style.borderLeftColor = "#0F766E";
+      document.getElementById("ca-dr-eyebrow").textContent = it.stage;
+      document.getElementById("ca-dr-title").textContent = it.title;
+      document.getElementById("ca-dr-date").textContent = it.date;
+      document.getElementById("ca-dr-badges").innerHTML =
+        `<span class="ca-badge ca-b-teal">Foundation Model</span>` +
+        `<span class="ca-badge ${it.ev === "Measured" ? "ca-b-measured" : "ca-b-observed"}">${it.ev}</span>` +
+        (it.causal ? `<span class="ca-badge ca-b-coral">${it.causal}</span>` : "");
+      document.getElementById("ca-dr-k1").textContent = "Capability / Market Bottleneck";
+      document.getElementById("ca-dr-k2").textContent = "Pricing & Verified Specs";
+      document.getElementById("ca-dr-k3").textContent = "Platform Co-Evolution Unlock";
+    } else if (drawerMode === "coev") {
+      drTop.style.borderLeftColor = "#D96B43";
+      document.getElementById("ca-dr-eyebrow").textContent = it.stage;
+      document.getElementById("ca-dr-title").textContent = it.title;
+      document.getElementById("ca-dr-date").textContent = it.date;
+      document.getElementById("ca-dr-badges").innerHTML =
+        `<span class="ca-badge ca-b-coral">${it.causal}</span>` +
+        `<span class="ca-badge ${it.ev === "Measured" ? "ca-b-measured" : "ca-b-observed"}">${it.ev}</span>`;
+      document.getElementById("ca-dr-k1").textContent = "Structural Tension";
+      document.getElementById("ca-dr-k2").textContent = "Observed Launch Sequence";
+      document.getElementById("ca-dr-k3").textContent = "Agent PM Takeaway";
+    } else if (drawerMode === "bench") {
+      drTop.style.borderLeftColor = "#7C3AED";
+      document.getElementById("ca-dr-eyebrow").textContent = it.stage;
+      document.getElementById("ca-dr-title").textContent = it.title;
+      document.getElementById("ca-dr-date").textContent = it.date;
+      document.getElementById("ca-dr-badges").innerHTML =
+        `<span class="ca-badge ca-b-measured">${it.ev}</span>` +
+        `<span class="ca-badge ca-b-purple">${it.causal}</span>`;
+      document.getElementById("ca-dr-k1").textContent = "Problem / Eval Context";
+      document.getElementById("ca-dr-k2").textContent = "Verified Score & Rival Comparison";
+      document.getElementById("ca-dr-k3").textContent = "Platform & Product Unlock";
+    } else {
+      const isUnlock = it.kind === "unlock";
+      const isHero = it.kind === "hero";
+      const isHalt = it.id === "export-halt";
+      drTop.style.borderLeftColor = isHalt ? "#B91C1C" : (isUnlock ? "#0F766E" : (isHero ? "#D96B43" : "#475569"));
+      document.getElementById("ca-dr-eyebrow").textContent = it.stage;
+      document.getElementById("ca-dr-title").textContent = it.title;
+      document.getElementById("ca-dr-date").textContent = it.date;
+
+      const kindBadge = isHalt
+        ? `<span class="ca-badge ca-b-crimson">Regulatory Constraint</span>`
+        : (isUnlock ? `<span class="ca-badge ca-b-teal">Model Wave</span>`
+          : (isHero ? `<span class="ca-badge ca-b-coral">Platform Turning Point</span>` : `<span class="ca-badge ca-b-observed">Platform Launch</span>`));
+      const evBadge = `<span class="ca-badge ${it.ev === "Measured" ? "ca-b-measured" : "ca-b-observed"}">${it.ev}</span>`;
+      const causalBadge = it.causal ? `<span class="ca-badge ca-b-teal">${it.causal}</span>` : "";
+      document.getElementById("ca-dr-badges").innerHTML = `${kindBadge}${evBadge}${causalBadge}`;
+      document.getElementById("ca-dr-k1").textContent = "Developer / Agent Bottleneck";
+      document.getElementById("ca-dr-k2").textContent = "What Anthropic Shipped";
+      document.getElementById("ca-dr-k3").textContent = "Why It Mattered · Agent PM Takeaway";
+    }
+
+    document.getElementById("ca-dr-prob").textContent = it.prob;
+    document.getElementById("ca-dr-built").textContent = it.built;
+    document.getElementById("ca-dr-why").textContent = it.why;
+
+    drPrev.disabled = drawerIdx === 0;
+    drNext.disabled = drawerIdx === drawerList.length - 1;
+    drPos.textContent = `${drawerIdx + 1} / ${drawerList.length} ${drawerMode === "model" ? "model releases" : (drawerMode === "coev" ? "laws" : (drawerMode === "bench" ? "benchmarks" : "items"))}`;
+  }
+
+  function openDrawerFromList(list, idx, mode, triggerEl) {
+    hideTooltip();
+    lastFocusedEl = triggerEl || document.activeElement;
+    drawerList = list;
+    drawerIdx = idx;
+    drawerMode = mode;
+    renderDrawer();
+    backdrop.classList.add("open");
+    drClose.focus();
+  }
+
+  function closeDrawer() {
+    backdrop.classList.remove("open");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+  }
+
+  drClose.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
+  drPrev.addEventListener("click", () => { if (drawerIdx > 0) { drawerIdx -= 1; renderDrawer(); } });
+  drNext.addEventListener("click", () => { if (drawerIdx < drawerList.length - 1) { drawerIdx += 1; renderDrawer(); } });
+
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (backdrop.classList.contains("open")) { closeDrawer(); return; }
+      if (activeSpotlight !== "all") applyDualSpotlight("all");
+    }
+    if (!backdrop.classList.contains("open")) return;
+    if (e.key === "ArrowLeft" && drawerIdx > 0) { drawerIdx -= 1; renderDrawer(); }
+    if (e.key === "ArrowRight" && drawerIdx < drawerList.length - 1) { drawerIdx += 1; renderDrawer(); }
+  });
+
+  v1Nodes.forEach(node => {
+    const entry = v1ById.get(node.dataset.itemId || "");
+    if (!entry) return;
+    const { item, idx } = entry;
+    node.addEventListener("mouseenter", e => showTooltip(e, item));
+    node.addEventListener("mousemove", e => positionTooltip(e.clientX, e.clientY));
+    node.addEventListener("mouseleave", hideTooltip);
+    node.addEventListener("click", () => openDrawerFromList(V1_ITEMS, idx, "v1", node));
+    node.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openDrawerFromList(V1_ITEMS, idx, "v1", node);
+      }
+    });
+  });
+
+  // Auto-scroll sticky nav pill track to active chapter
+  const track = document.getElementById("cs-study-nav-track");
+  if (track) {
+    const active = track.querySelector(".cs-nav-pill.is-active");
+    if (active && track.scrollWidth > track.clientWidth) {
+      const left = active.offsetLeft - track.clientWidth / 2 + active.offsetWidth / 2;
+      track.scrollTo({ left: Math.max(0, left), behavior: "auto" });
+    }
+  }
+})();
+</script>
+</body>
+</html>
