@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03B · ARR, Pricing &amp; Guardrails · Claude Code &amp; Claude Ship</title>
+<meta name="description" content="Two full-width visuals for Anthropic Product Line 03 monetization and trust: Claude Code ARR trajectory with explicit post-May 2026 visibility boundary, and the 6-stage friction-removal pricing and sandboxing ladder.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3E3B%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff; --ink: #202124; --muted: #5f6368; --faint: #80868b; --line: #dadce0;
+    --accent: #1a73e8; --accent-hover: #174ea6;
+    --g-blue: #4285f4; --g-red: #ea4335; --g-yellow: #fbbc05; --g-green: #34a853;
+    --coral: #D96B43; --coral-dark: #B54720; --coral-bg: #FFF7F3; --coral-border: #F3C4B0;
+    --teal: #0F766E; --teal-bg: #F0FDF9; --teal-border: #99F6E4;
+    --blue: #2563EB; --purple: #7C3AED; --amber: #D97706;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; max-width: 100%; overflow-x: clip;
+    background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+  .wrap-full { max-width: 1480px; margin: 0 auto; padding: 24px 22px 72px; }
+
+  header.site { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; position: relative; }
+  header.site::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(to right, var(--g-blue) 0 25%, var(--g-red) 25% 50%, var(--g-yellow) 50% 75%, var(--g-green) 75% 100%); }
+  .wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .g-mark { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .g-mark i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+  .g-mark i:nth-child(1) { background: var(--g-blue); }
+  .g-mark i:nth-child(2) { background: var(--g-red); }
+  .g-mark i:nth-child(3) { background: var(--g-yellow); }
+  .g-mark i:nth-child(4) { background: var(--g-green); }
+  .site-meta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
+  .site-meta-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .site-meta-links a:hover { color: var(--ink); }
+
+  .cs-anthropic { color: #0f172a; min-width: 0; max-width: 100%; }
+  .cs-nav-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cs-crumb-row { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+  .cs-back { font-size: 13px; font-weight: 600; color: #64748b; text-decoration: none; }
+  .cs-back:hover { color: #0f172a; }
+  .cs-crumb-sep { color: #cbd5e1; font-size: 12px; }
+  .cs-crumb-label { font-size: 13px; font-weight: 700; color: #0f172a; }
+  .cs-status-pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #1e293b; color: #fff; font-variant-numeric: tabular-nums; }
+
+  .cs-study-nav { position: sticky; top: 8px; z-index: 90; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border: 1px solid #E2E8F0; border-radius: 12px; padding: 6px 8px; box-shadow: 0 2px 10px rgba(15,23,42,.06); margin-bottom: 12px; }
+  .cs-study-nav-track { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .cs-study-nav-track::-webkit-scrollbar { display: none; }
+  .cs-nav-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0; text-decoration: none; border: 1px solid transparent; transition: all .14s ease; }
+  .cs-nav-pill.is-live { color: #1e293b; background: #f8fafc; border-color: #e2e8f0; }
+  .cs-nav-pill.is-live:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .cs-nav-pill.is-active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .cs-nav-pill.is-soon { color: #94a3b8; border-color: #f1f5f9; cursor: not-allowed; }
+  .cs-nav-code { font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 5px; background: rgba(15,23,42,.06); }
+  .cs-nav-pill.is-active .cs-nav-code { background: rgba(255,255,255,.18); color: #fff; }
+  .cs-nav-pill.is-soon .cs-nav-code { background: #f8fafc; color: #94a3b8; }
+  .cs-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+  .cs-nav-pill.is-active .cs-nav-dot { background: #fdba74; }
+
+  .subview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subview-pills { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 10px; background: #F1F5F9; border: 1px solid #E2E8F0; }
+  .subview-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 7px; font-size: 12.4px; font-weight: 700; color: #475569; text-decoration: none; transition: all .14s ease; }
+  .subview-link:hover { color: #0f172a; }
+  .subview-link.active { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+  .subview-badge { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; }
+  .subview-link.active .subview-badge { background: var(--coral-bg); color: var(--coral-dark); }
+
+  /* Strictly 1 full-width visual per row */
+  .ca-visual {
+    background: #fff; border: 1px solid #E5E2DC; border-radius: 14px;
+    padding: 22px 24px 18px; box-shadow: 0 1px 3px rgba(15,23,42,.05);
+    display: flex; flex-direction: column; gap: 13px; margin-bottom: 22px;
+  }
+  .ca-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; border-bottom: 1.5px solid #E5E2DC; padding-bottom: 12px; }
+  .ca-kicker { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--coral); margin-bottom: 4px; }
+  h1.ca-title, h2.ca-title { margin: 0 0 4px; font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; letter-spacing: -.02em; color: #1c1917; line-height: 1.18; }
+  .ca-subtitle { margin: 0; font-size: 13.4px; color: #57534e; max-width: 980px; }
+
+  .ca-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ca-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid #E5E2DC; background: #faf9f6; color: #334155; white-space: nowrap; }
+  .ca-pill.coral { background: var(--coral-bg); border-color: var(--coral-border); color: var(--coral-dark); }
+  .ca-pill.amber { background: #FFFBEB; border-color: #FDE68A; color: #B45309; }
+  .ca-pill.teal { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal); }
+  .ca-pill.slate { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
+
+  .ca-scroll-hint { display: none; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: #faf9f6; border: 1px solid #E5E2DC; font-size: 11.5px; font-weight: 600; color: #57534e; }
+  .ca-svg-wrap { width: 100%; overflow-x: auto; border: 1px solid #E5E2DC; border-radius: 10px; background: #fff; padding: 8px 10px; -webkit-overflow-scrolling: touch; }
+  .ca-svg { display: block; width: 100%; min-width: 1040px; height: auto; }
+
+  .m-click { cursor: pointer; transition: transform .14s ease, opacity .14s ease; }
+  .m-click:hover .m-card, .m-click:focus-visible .m-card { stroke-width: 2.2; filter: drop-shadow(0 4px 12px rgba(15,23,42,.14)); }
+  .m-click:hover circle.m-dot, .m-click:focus-visible circle.m-dot { filter: drop-shadow(0 2px 8px rgba(15,23,42,.28)); }
+  .m-click:focus-visible { outline: none; }
+
+  .ca-kpi-row { border-radius: 9px; padding: 11px 18px; display: flex; align-items: center; gap: 18px; background: var(--coral-bg); border: 1px solid var(--coral-border); }
+  .ca-kpi-row.teal { background: var(--teal-bg); border-color: var(--teal-border); }
+  .ca-kpi-metric { width: 192px; flex-shrink: 0; font-size: 20.5px; font-weight: 850; color: var(--coral-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ca-kpi-row.teal .ca-kpi-metric { color: var(--teal); }
+  .ca-kpi-desc { font-size: 12.8px; color: #1E293B; line-height: 1.42; }
+
+  .ca-vis-footer { padding-top: 8px; border-top: 1px solid #E5E2DC; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: #78716c; }
+
+  .cs-chapter-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .cs-pager-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; border: 1px solid #E2E8F0; background: #fff; text-decoration: none; box-shadow: 0 1px 2px rgba(15,23,42,.04); transition: all .14s ease; }
+  a.cs-pager-card:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,.08); }
+  .cs-pager-card.is-next { text-align: right; align-items: flex-end; }
+  .cs-pager-kicker { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); }
+  .cs-pager-title { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+  .cs-pager-sub { font-size: 12px; color: #64748b; }
+
+  footer.site { margin-top: 38px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer.site a { color: var(--muted); }
+
+  .ca-tooltip {
+    position: fixed; z-index: 220; pointer-events: none; max-width: 325px;
+    background: rgba(15,23,42,.96); backdrop-filter: blur(8px); color: #f8fafc;
+    border: 1px solid rgba(148,163,184,.28); border-radius: 10px; padding: 10px 12px;
+    box-shadow: 0 16px 40px rgba(15,23,42,.22); opacity: 0; transform: translateY(4px);
+    transition: opacity .12s ease, transform .12s ease;
+  }
+  .ca-tooltip.visible { opacity: 1; transform: translateY(0); }
+  .ca-tt-meta { font-size: 10.5px; font-weight: 700; color: #fdba74; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .ca-tt-title { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 4px; }
+  .ca-tt-summary { font-size: 11.5px; color: #cbd5e1; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ca-tt-prompt { font-size: 10.5px; font-weight: 600; color: #93c5fd; margin-top: 6px; }
+
+  .ca-drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.34); z-index: 250; display: none; justify-content: flex-end; }
+  .ca-drawer-backdrop.open { display: flex; }
+  .ca-drawer { width: 460px; max-width: 94vw; background: #fff; height: 100%; overflow-y: auto; padding: 22px 24px 18px; box-shadow: 0 16px 40px rgba(15,23,42,.22); display: flex; flex-direction: column; gap: 14px; color: #0f172a; }
+  .ca-drawer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid #E2E8F0; border-left: 4px solid var(--coral); padding-left: 12px; padding-bottom: 12px; }
+  .ca-eyebrow { display: inline-flex; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--coral-dark); background: var(--coral-bg); border: 1px solid var(--coral-border); padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+  .ca-dr-heading { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700; color: #0f172a; }
+  .ca-dr-date { font-size: 12.5px; color: #64748b; margin-top: 3px; }
+  .ca-dr-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ca-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: .03em; text-transform: uppercase; }
+  .ca-b-measured { background: #ecfdf5; color: #047857; border: 1px solid #A7F3D0; }
+  .ca-b-observed { background: #f1f5f9; color: #334155; border: 1px solid #CBD5E1; }
+  .ca-b-lowconf { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+  .ca-b-coral { background: var(--coral-bg); color: var(--coral-dark); border: 1px solid var(--coral-border); }
+  .ca-b-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+  .ca-b-purple { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+  .ca-drawer-close { border: 1px solid #E2E8F0; background: #f8fafc; border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; color: #0f172a; cursor: pointer; font-family: inherit; }
+  .ca-drawer-section { border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+  .ca-drawer-evidence { background: #fffbf8; border-color: #f1ddd3; }
+  .ca-drawer-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-bottom: 4px; }
+  .ca-ev-k { color: var(--coral-dark); }
+  .ca-drawer-v { font-size: 13.5px; color: #334155; line-height: 1.5; }
+  .ca-drawer-nav { margin-top: auto; padding-top: 14px; border-top: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ca-drawer-step-btn { border: 1px solid #E2E8F0; background: #fff; color: #0f172a; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .ca-drawer-step-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .ca-drawer-pos { font-size: 11.5px; color: #64748b; text-align: center; flex: 1; }
+  .ca-drawer-kbd { font-size: 11px; color: #64748b; text-align: center; }
+
+  @media (max-width: 1080px) { .ca-scroll-hint { display: flex; } }
+  @media (max-width: 900px) { .ca-kpi-row { flex-direction: column; align-items: flex-start; gap: 6px; } .ca-kpi-metric { width: auto; } }
+  @media (max-width: 720px) { .cs-chapter-pager { grid-template-columns: minmax(0, 1fr); } .cs-pager-card.is-next { text-align: left; align-items: flex-start; } }
+  @media (max-width: 640px) { .wrap-full { padding: 14px 12px 48px; } .ca-visual { padding: 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap-full">
+  <header class="site">
+    <a class="wordmark" href="https://agentproductnews.com/case-studies/anthropic">
+      <span class="g-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Anthropic Product Strategy Case Study
+    </a>
+    <div class="site-meta-links">
+      <a href="./index.html">03A · Evolution</a>
+      <a href="./competitor-landscape.html">03C · Battleground</a>
+      <a href="./claude-code-and-ship-launches.md">Launch Audit (.md)</a>
+    </div>
+  </header>
+
+  <div class="cs-anthropic">
+    <div class="cs-nav-header">
+      <div class="cs-crumb-row">
+        <a class="cs-back" href="https://agentproductnews.com/case-studies/anthropic">&larr; Portfolio Overview</a>
+        <span class="cs-crumb-sep" aria-hidden="true">/</span>
+        <span class="cs-crumb-label">03B &middot; ARR, Pricing &amp; Guardrails</span>
+      </div>
+      <span class="cs-status-pill">2 Full-Width Visuals &middot; Explicit Post-May &rsquo;26 Boundary</span>
+    </div>
+
+    <nav class="cs-study-nav" aria-label="Anthropic Case Study Chapters">
+      <div class="cs-study-nav-track">
+        <a href="https://agentproductnews.com/case-studies/anthropic" class="cs-nav-pill is-live"><span class="cs-nav-lbl">Overview</span><span class="cs-nav-dot"></span></a>
+        <a href="../01-claude-apps/v3/agent-pm-playbook-01-claude-apps-and-plans.md" class="cs-nav-pill is-live"><span class="cs-nav-code">01</span><span class="cs-nav-lbl">Apps &amp; Plans</span><span class="cs-nav-dot"></span></a>
+        <a href="../02-dev-platform/index.html" class="cs-nav-pill is-live"><span class="cs-nav-code">02</span><span class="cs-nav-lbl">Dev Platform &amp; Models</span><span class="cs-nav-dot"></span></a>
+        <a href="./index.html" class="cs-nav-pill is-live is-active" aria-current="page"><span class="cs-nav-code">03</span><span class="cs-nav-lbl">Claude Code</span><span class="cs-nav-dot"></span></a>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">04</span><span class="cs-nav-lbl">Workplace</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">05</span><span class="cs-nav-lbl">Security</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">06</span><span class="cs-nav-lbl">Verticals</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">07</span><span class="cs-nav-lbl">Design</span></span>
+      </div>
+    </nav>
+
+    <div class="subview-bar">
+      <div class="subview-pills" role="tablist" aria-label="Chapter 03 Views">
+        <a href="./index.html" class="subview-link" role="tab" aria-selected="false">
+          <span class="subview-badge">03A</span>
+          <span>Evolution Trajectory</span>
+        </a>
+        <a href="./monetization-and-scale.html" class="subview-link active" role="tab" aria-selected="true">
+          <span class="subview-badge">03B</span>
+          <span>ARR, Pricing &amp; Guardrails</span>
+        </a>
+        <a href="./competitor-landscape.html" class="subview-link" role="tab" aria-selected="false">
+          <span class="subview-badge">03C</span>
+          <span>Coding Battleground</span>
+        </a>
+      </div>
+      <span style="font-size:12px; color:#64748b;">One full-width visual per row &middot; Every chart tells one complete story</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 1 — VISUAL M1: CLAUDE CODE ARR TRAJECTORY                -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-m1" aria-label="Claude Code ARR Trajectory">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">REVENUE RAMP &amp; VISIBILITY BOUNDARY &middot; VISUAL M1</div>
+          <h1 class="ca-title">From $0 Research Preview to &gt;$2.5B Verified Run-Rate in 11.5 Months</h1>
+          <p class="ca-subtitle">Solid coral curve tracks primary Anthropic disclosures; dashed amber extends to Sacra&rsquo;s secondary May 2026 estimate [Low Conf]; shaded zone marks zero public CC-specific ARR after May 2026 [Unknown]</p>
+        </div>
+        <div class="ca-legend">
+          <span class="ca-pill coral">&mdash; Primary Disclosure [Measured]</span>
+          <span class="ca-pill amber">--- Secondary Est. [Low Conf]</span>
+          <span class="ca-pill slate">//// Undisclosed [Unknown]</span>
+        </div>
+      </div>
+
+      <div class="ca-scroll-hint"><span>&harr; Scroll horizontally to inspect ARR milestones</span><span>Feb &rsquo;25 &ndash; Dec &rsquo;26</span></div>
+      <div class="ca-svg-wrap">
+        <svg id="m1-svg" class="ca-svg" viewBox="0 0 1320 470" role="img" aria-label="Claude Code annualized run-rate trajectory from February 2025 to December 2026"></svg>
+      </div>
+
+      <div class="ca-kpi-row">
+        <div class="ca-kpi-metric">&gt;50% Enterprise</div>
+        <div class="ca-kpi-desc"><strong>Composition flip inside 6 months of Team/Ent seats:</strong> By Feb 12, 2026 (&gt;$2.5B run-rate, &gt;2&times; since Jan 1), enterprise accounted for more than half of Claude Code revenue, with business subscriptions up <strong>4&times;</strong> and WAU up <strong>2&times;</strong> in the first six weeks of 2026. <em>Cohort retention &amp; Pro&rarr;Max conversion remain [Unknown].</em></div>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Sources: Anthropic Series F post (Sep 2, 2025), Dec 2, 2025 disclosure, Feb 12, 2026 update [Measured]; Sacra May 2026 estimate [Low Conf].</span>
+        <span>Click any data point or vertical launch marker to inspect details in the drawer.</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ROW 2 — VISUAL M2: 6-STAGE FRICTION-REMOVAL LADDER           -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-m2" aria-label="Six-Stage Monetization and Guardrail Ladder">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">PACKAGING, GUARDRAILS &amp; TRUST &middot; VISUAL M2</div>
+          <h2 class="ca-title">The 6-Stage Friction-Removal Ladder: Turning CLI Curiosity Into Enterprise Governance</h2>
+          <p class="ca-subtitle">Each commercial or trust release removed exactly one adoption blocker &mdash; from metered API bill shock to 24/7 loop abuse, corporate compliance, and 93% manual approval fatigue</p>
+        </div>
+        <div class="ca-legend">
+          <span class="ca-pill coral">Pricing / Funnel</span>
+          <span class="ca-pill slate">Margin Guardrail</span>
+          <span class="ca-pill teal">Trust &amp; Autonomy</span>
+        </div>
+      </div>
+
+      <div class="ca-scroll-hint"><span>&harr; Scroll horizontally to read all 6 ladder stages</span><span>Feb &rsquo;25 &ndash; Nov &rsquo;26</span></div>
+      <div class="ca-svg-wrap">
+        <svg id="m2-svg" class="ca-svg" viewBox="0 0 1320 500" role="img" aria-label="Six-stage monetization and guardrail ladder with inline approval fatigue vs sandboxing impact bar"></svg>
+      </div>
+
+      <div class="ca-kpi-row teal">
+        <div class="ca-kpi-metric">93% &rarr; &minus;84%</div>
+        <div class="ca-kpi-desc"><strong>Why trust engineering is a monetization lever:</strong> Before OS sandboxing (Oct 20, 2025), developers clicked &ldquo;Approve&rdquo; on ~93% of permission prompts by reflex. Cutting prompts by <strong>&minus;84%</strong> turned an exhausting babysitting loop into autonomous multi-agent execution &mdash; unlocking the shift from individual Max accounts to Enterprise fleets and Claude Ship. <span style="color:#0F766E; font-weight:700;">[Measured]</span></div>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Sources: Anthropic pricing, policy &amp; engineering posts (Feb &rsquo;25 &ndash; Nov &rsquo;26); DevClass (early API bill friction); aggregator Sep 14, 2026 weekly limit update (+25% vs. pre-promo) [Low Conf].</span>
+        <span>Every stage card is clickable &mdash; open the drawer for exact terms &amp; tradeoffs.</span>
+      </div>
+    </section>
+
+    <nav class="cs-chapter-pager" aria-label="Chapter Navigation">
+      <a href="./index.html" class="cs-pager-card">
+        <span class="cs-pager-kicker">&larr; Previous View</span>
+        <span class="cs-pager-title">03A &middot; Evolution Trajectory</span>
+        <span class="cs-pager-sub">16 milestones across 4 phases &amp; 4 enabling model waves</span>
+      </a>
+      <a href="./competitor-landscape.html" class="cs-pager-card is-next">
+        <span class="cs-pager-kicker">Next View &rarr;</span>
+        <span class="cs-pager-title">03C &middot; Coding Battleground</span>
+        <span class="cs-pager-sub">5-swimlane timeline, SO &rsquo;26 &amp; Menlo share, convergence &amp; 2&times;2 map</span>
+      </a>
+    </nav>
+  </div>
+
+  <footer class="site">
+    <span>Anthropic Product Strategy Case Study &middot; Chapter 03B (ARR, Pricing &amp; Guardrails) &middot; Strictly workspace-grounded data</span>
+    <span><a href="https://agentproductnews.com/case-studies/anthropic">Portfolio Overview</a> &middot; <a href="./index.html">03A</a> &middot; <a href="./competitor-landscape.html">03C</a></span>
+  </footer>
+</div>
+
+<div class="ca-tooltip" id="ca-tooltip" role="tooltip">
+  <div class="ca-tt-meta" id="ca-tt-meta"></div>
+  <div class="ca-tt-title" id="ca-tt-title"></div>
+  <div class="ca-tt-summary" id="ca-tt-summary"></div>
+  <div class="ca-tt-prompt">Click to inspect full details &rarr;</div>
+</div>
+
+<div class="ca-drawer-backdrop" id="ca-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="ca-dr-title">
+  <div class="ca-drawer">
+    <div class="ca-drawer-top" id="ca-dr-top">
+      <div>
+        <div class="ca-eyebrow" id="ca-dr-eyebrow"></div>
+        <h2 class="ca-dr-heading" id="ca-dr-title"></h2>
+        <div class="ca-dr-date" id="ca-dr-date"></div>
+      </div>
+      <button type="button" class="ca-drawer-close" id="ca-dr-close" aria-label="Close inspector">Close &times;</button>
+    </div>
+    <div class="ca-dr-badges" id="ca-dr-badges"></div>
+    <div class="ca-drawer-section">
+      <div class="ca-drawer-k" id="ca-dr-k1">What Happened</div>
+      <div class="ca-drawer-v" id="ca-dr-what"></div>
+    </div>
+    <div class="ca-drawer-section">
+      <div class="ca-drawer-k" id="ca-dr-k2">Friction Removed / Strategic Impact</div>
+      <div class="ca-drawer-v" id="ca-dr-why"></div>
+    </div>
+    <div class="ca-drawer-section ca-drawer-evidence">
+      <div class="ca-drawer-k ca-ev-k">Source &amp; Caveat</div>
+      <div class="ca-drawer-v" id="ca-dr-ev"></div>
+    </div>
+    <div class="ca-drawer-nav">
+      <button type="button" class="ca-drawer-step-btn" id="ca-dr-prev">&larr; Prev</button>
+      <div class="ca-drawer-pos" id="ca-dr-pos"></div>
+      <button type="button" class="ca-drawer-step-btn" id="ca-dr-next">Next &rarr;</button>
+    </div>
+    <div class="ca-drawer-kbd">Use &larr; / &rarr; to step &middot; Esc to close</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, parent = null) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  const allItems = [];
+  const tip = document.getElementById("ca-tooltip");
+  function showTip(ev, it) {
+    document.getElementById("ca-tt-meta").textContent = `${it.date} · ${it.conf}`;
+    document.getElementById("ca-tt-title").textContent = it.title;
+    document.getElementById("ca-tt-summary").textContent = it.what;
+    tip.classList.add("visible");
+    moveTip(ev.clientX, ev.clientY);
+  }
+  function moveTip(x, y) {
+    const pad = 16, r = tip.getBoundingClientRect();
+    let tx = x + 14, ty = y + 14;
+    if (tx + r.width > window.innerWidth - pad) tx = x - r.width - 14;
+    if (ty + r.height > window.innerHeight - pad) ty = y - r.height - 14;
+    tip.style.left = Math.max(pad, tx) + "px";
+    tip.style.top = Math.max(pad, ty) + "px";
+  }
+  function hideTip() { tip.classList.remove("visible"); }
+
+  function bindClickable(node, item) {
+    const idx = allItems.length;
+    allItems.push(item);
+    node.setAttribute("tabindex", "0");
+    node.setAttribute("role", "button");
+    node.setAttribute("aria-label", `${item.title} (${item.date})`);
+    node.addEventListener("mouseenter", ev => showTip(ev, item));
+    node.addEventListener("mousemove", ev => moveTip(ev.clientX, ev.clientY));
+    node.addEventListener("mouseleave", hideTip);
+    node.addEventListener("click", () => openDrawer(idx, node));
+    node.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openDrawer(idx, node); } });
+  }
+
+  // =========================================================================
+  // VISUAL M1: ARR TRAJECTORY (Feb '25 = 0 to Dec '26 = 22)
+  // =========================================================================
+  const s1 = document.getElementById("m1-svg");
+  const defs1 = el("defs", {}, s1);
+  // Hatch pattern for Undisclosed zone
+  const pat = el("pattern", { id: "hatch-unk", width: 10, height: 10, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs1);
+  el("rect", { width: 10, height: 10, fill: "#F8FAFC" }, pat);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: 10, stroke: "#E2E8F0", "stroke-width": 2.4 }, pat);
+
+  // Soft coral gradient under solid line
+  const grad = el("linearGradient", { id: "arr-fill", x1: 0, y1: 0, x2: 0, y2: 1 }, defs1);
+  el("stop", { offset: "0%", "stop-color": "#D96B43", "stop-opacity": 0.24 }, grad);
+  el("stop", { offset: "100%", "stop-color": "#D96B43", "stop-opacity": 0.02 }, grad);
+
+  const pL = 82, pR = 1272, pT = 46, pB = 368;
+  const xM = m => pL + (m / 22) * (pR - pL);
+  const maxVal = 9.0; // $B
+  const yV = v => pB - (v / maxVal) * (pB - pT);
+
+  // Shaded Unknown Zone (May '26 = 15 to Dec '26 = 22)
+  const unkX = xM(15.2);
+  el("rect", { x: unkX, y: pT, width: pR - unkX, height: pB - pT, fill: "url(#hatch-unk)", stroke: "#CBD5E1", "stroke-dasharray": "4,3", "stroke-width": 1 }, s1);
+  el("text", { x: unkX + (pR - unkX) / 2, y: 120, "text-anchor": "middle", "font-size": 12.2, "font-weight": 800, fill: "#475569" }, s1).textContent = "DATA-VISIBILITY BOUNDARY";
+  el("text", { x: unkX + (pR - unkX) / 2, y: 140, "text-anchor": "middle", "font-size": 11.2, "font-weight": 700, fill: "#64748B" }, s1).textContent = "No public Claude Code ARR";
+  el("text", { x: unkX + (pR - unkX) / 2, y: 156, "text-anchor": "middle", "font-size": 11.2, "font-weight": 700, fill: "#64748B" }, s1).textContent = "disclosed after May 2026";
+  el("rect", { x: unkX + (pR - unkX) / 2 - 48, y: 168, width: 96, height: 22, rx: 11, fill: "#E2E8F0" }, s1);
+  el("text", { x: unkX + (pR - unkX) / 2, y: 183, "text-anchor": "middle", "font-size": 10.2, "font-weight": 800, fill: "#334155" }, s1).textContent = "[UNKNOWN]";
+
+  // Y gridlines ($0, $1B, $2.5B, $4B, $6B, $8B)
+  [0, 1, 2.5, 4, 6, 8].forEach(v => {
+    const y = yV(v);
+    el("line", { x1: pL, y1: y, x2: pR, y2: y, stroke: v === 0 ? "#1E293B" : "#E5E2DC", "stroke-width": v === 0 ? 1.8 : 1, "stroke-dasharray": v === 0 ? "" : "3,4" }, s1);
+    el("text", { x: pL - 12, y: y + 4, "text-anchor": "end", "font-size": 11, "font-weight": 700, fill: "#57534E" }, s1).textContent = v === 0 ? "$0" : `$${v}B`;
+  });
+
+  // X ticks
+  const mTicks = [
+    { m: 0, l: "Feb '25" }, { m: 2, l: "Apr '25" }, { m: 4, l: "Jun '25" },
+    { m: 6, l: "Aug '25" }, { m: 8, l: "Oct '25" }, { m: 10, l: "Dec '25" },
+    { m: 12, l: "Feb '26" }, { m: 14, l: "Apr '26" }, { m: 15, l: "May '26" },
+    { m: 18, l: "Aug '26" }, { m: 21, l: "Nov '26" }, { m: 22, l: "Dec '26" }
+  ];
+  mTicks.forEach(t => {
+    const x = xM(t.m);
+    el("line", { x1: x, y1: pB, x2: x, y2: pB + 6, stroke: "#94A3B8" }, s1);
+    el("text", { x, y: pB + 21, "text-anchor": "middle", "font-size": 10.4, "font-weight": (t.m === 0 || t.m === 10 || t.m === 12) ? 800 : 600, fill: "#475569" }, s1).textContent = t.l;
+  });
+
+  // Vertical packaging/catalyst annotations below baseline
+  const CATALYSTS = [
+    { m: 1.5, lbl: "Max $100/$200", date: "Apr 9, '25", row: 0, col: "#7C3AED" },
+    { m: 3.4, lbl: "$20 Pro Plan", date: "Jun 4, '25", row: 1, col: "#7C3AED" },
+    { m: 5.9, lbl: "Team/Ent Seats", date: "Aug 20, '25", row: 0, col: "#0F766E" },
+    { m: 7.9, lbl: "Sandbox −84%", date: "Oct 20, '25", row: 1, col: "#0F766E" },
+    { m: 9.1, lbl: "Opus 4.5 ($5)", date: "Nov 24, '25", row: 0, col: "#D96B43" },
+    { m: 12.0, lbl: "CC Security", date: "Feb 20, '26", row: 1, col: "#1E293B" },
+    { m: 21.1, lbl: "Claude Ship Beta", date: "Nov 23, '26", row: 0, col: "#D96B43" }
+  ];
+  CATALYSTS.forEach(c => {
+    const x = xM(c.m);
+    el("line", { x1: x, y1: pT + 14, x2: x, y2: pB, stroke: c.col, "stroke-width": 1, "stroke-dasharray": "2,4", opacity: 0.42 }, s1);
+    const ty = c.row === 0 ? pB + 44 : pB + 70;
+    el("line", { x1: x, y1: pB + 24, x2: x, y2: ty - 11, stroke: c.col, "stroke-width": 1, opacity: 0.5 }, s1);
+    const g = el("g", { class: "m-click" }, s1);
+    el("rect", { x: x - 52, y: ty - 12, width: 104, height: 22, rx: 6, fill: "#FFFFFF", stroke: c.col, "stroke-width": 1.15, class: "m-card" }, g);
+    el("text", { x, y: ty + 3, "text-anchor": "middle", "font-size": 9.8, "font-weight": 800, fill: c.col }, g).textContent = c.lbl;
+    bindClickable(g, {
+      eyebrow: "Revenue Catalyst", title: c.lbl, date: c.date, conf: "Observed", badge: "ca-b-coral", col: c.col,
+      what: `Key packaging, model, or trust milestone coinciding with Claude Code's revenue inflection (${c.date}).`,
+      why: "See Visual M2 below for the exact adoption barrier removed and measured unit-economics impact.",
+      ev: "Anthropic primary launch record; see 03A Evolution Trajectory for full causal context."
+    });
+  });
+
+  // Primary Data Points (Verified Anthropic disclosures)
+  const PTS = [
+    { m: 0.0, v: 0.0, lbl: "$0 · Launch", sub: "Feb 24 '25", dx: 12, dy: -16, anchor: "start", conf: "Observed", badge: "ca-b-observed",
+      title: "Claude Code Launch ($0 Run-Rate)", date: "Feb 24, 2025",
+      what: "Invite-only npm CLI metered at Claude 3.7 Sonnet API rates ($3/$15 per 1M tokens).",
+      why: "Minimal surface area kept investment low while validating real terminal agent demand.",
+      ev: "Anthropic Feb 24, 2025 launch post [Observed]." },
+    { m: 6.3, v: 0.5, lbl: ">$500M", sub: "Sep 2 '25 · >10× usage", dx: 0, dy: -22, anchor: "middle", conf: "Measured", badge: "ca-b-measured",
+      title: ">$500M Annualized Run-Rate", date: "Sep 2, 2025",
+      what: "Claude Code crossed $500M annualized run-rate, with usage expanding >10× in just 3 months.",
+      why: "Driven directly by flat-rate Max ($100/$200), May GA, June $20 Pro inclusion, and Aug Team/Ent seats.",
+      ev: "Anthropic Series F disclosure (Sep 2, 2025) [Measured]." },
+    { m: 9.3, v: 1.0, lbl: "$1.0B", sub: "Dec 2 '25 · Bun Acq", dx: -12, dy: -20, anchor: "end", conf: "Measured", badge: "ca-b-measured",
+      title: "$1.0B Run-Rate & Bun Acquisition", date: "Dec 2, 2025",
+      what: "Doubled run-rate in 3 months to $1.0B; acquired Bun runtime the same week.",
+      why: "Checkpoints/Subagents (Sep 29), Sandboxing −84% (Oct 20), and Opus 4.5 −67% price reset (Nov 24) compounded autonomous usage.",
+      ev: "Anthropic Dec 2, 2025 disclosure [Measured]." },
+    { m: 11.7, v: 2.5, lbl: ">$2.5B", sub: "Feb 12 '26 · >50% Ent", dx: -14, dy: -16, anchor: "end", conf: "Measured", badge: "ca-b-measured",
+      title: ">$2.5B Annualized Run-Rate", date: "Feb 12, 2026",
+      what: "More than doubled since Jan 1, 2026. Over 50% enterprise revenue; business subscriptions 4×; WAU 2× in first 6 weeks of 2026.",
+      why: "Marks the structural crossover where enterprise seat contracts overtook individual power users.",
+      ev: "Anthropic Feb 12, 2026 disclosure [Measured]." }
+  ];
+
+  // Area & Solid Line
+  const areaD = `M${xM(PTS[0].m)},${pB} ` + PTS.map(p => `L${xM(p.m)},${yV(p.v)}`).join(" ") + ` L${xM(PTS[PTS.length - 1].m)},${pB} Z`;
+  el("path", { d: areaD, fill: "url(#arr-fill)" }, s1);
+  const lineD = PTS.map((p, i) => `${i === 0 ? "M" : "L"}${xM(p.m)},${yV(p.v)}`).join(" ");
+  el("path", { d: lineD, fill: "none", stroke: "#D96B43", "stroke-width": 3.4, "stroke-linecap": "round", "stroke-linejoin": "round" }, s1);
+
+  // Dashed Secondary Extension: Feb '26 ($2.5B) -> May '26 (~$8.0B Sacra Low Conf)
+  const sacra = {
+    m: 15.0, v: 8.0, conf: "Low Conf", badge: "ca-b-lowconf",
+    title: "~$8.0B Sacra Secondary Estimate", date: "May 2026",
+    what: "Secondary analyst model from Sacra estimating Claude Code reached ~$8B annualized run-rate by May 2026.",
+    why: "Directional scale context only — NOT an audited or primary Anthropic disclosure.",
+    ev: "Sacra secondary estimate (May 2026) [Low Conf]. Do not cite as official ARR; Anthropic disclosed no CC-specific ARR after May 2026 [Unknown]."
+  };
+  el("path", {
+    d: `M${xM(11.7)},${yV(2.5)} L${xM(sacra.m)},${yV(sacra.v)}`,
+    fill: "none", stroke: "#D97706", "stroke-width": 2.6, "stroke-dasharray": "7,6", "stroke-linecap": "round"
+  }, s1);
+
+  // Primary Dots + Labels
+  PTS.forEach(p => {
+    const cx = xM(p.m), cy = yV(p.v);
+    const g = el("g", { class: "m-click" }, s1);
+    el("circle", { cx, cy, r: 10, fill: "#D96B43", opacity: 0.14 }, g);
+    el("circle", { cx, cy, r: 6.2, fill: "#D96B43", stroke: "#FFFFFF", "stroke-width": 2.2, class: "m-dot" }, g);
+    el("text", { x: cx + p.dx, y: cy + p.dy, "text-anchor": p.anchor, "font-size": 14, "font-weight": 850, fill: "#9A3412" }, g).textContent = p.lbl;
+    el("text", { x: cx + p.dx, y: cy + p.dy + 13, "text-anchor": p.anchor, "font-size": 10.2, "font-weight": 700, fill: "#57534E" }, g).textContent = p.sub;
+    bindClickable(g, { eyebrow: "Primary ARR Disclosure", col: "#D96B43", ...p });
+  });
+
+  // Sacra Dot + Callout Card
+  const sg = el("g", { class: "m-click" }, s1);
+  const sx = xM(sacra.m), sy = yV(sacra.v);
+  el("circle", { cx: sx, cy: sy, r: 6.8, fill: "#FFFBEB", stroke: "#D97706", "stroke-width": 2.6, class: "m-dot" }, sg);
+  el("rect", { x: sx - 178, y: sy - 20, width: 164, height: 42, rx: 8, fill: "#FFFBEB", stroke: "#F59E0B", "stroke-width": 1.3, class: "m-card" }, sg);
+  el("text", { x: sx - 96, y: sy - 3, "text-anchor": "middle", "font-size": 13, "font-weight": 850, fill: "#B45309" }, sg).textContent = "~$8B (Sacra est.)";
+  el("text", { x: sx - 96, y: sy + 13, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "#92400E" }, sg).textContent = "May '26 · [Low Conf]";
+  bindClickable(sg, { eyebrow: "Secondary Estimate", col: "#D97706", ...sacra });
+
+  // =========================================================================
+  // VISUAL M2: 6-STAGE FRICTION-REMOVAL MONETIZATION & GUARDRAIL LADDER
+  // =========================================================================
+  const s2 = document.getElementById("m2-svg");
+  const STAGES = [
+    {
+      num: "1", date: "FEB '25", title: "Metered API", price: "$3 / $15 per 1M",
+      cat: "Pricing Wedge", col: "#64748B", bg: "#F8FAFC", border: "#CBD5E1",
+      blocker: "Wedge: Raw CLI (no IDE rebuild)",
+      impact: "Limit: Unpredictable bills",
+      conf: "Observed", badge: "ca-b-observed",
+      what: "Claude Code Research Preview billed directly at Claude 3.7 Sonnet API token rates ($3 input / $15 output).",
+      why: "Shipped instantly with zero subscription billing overhead, but exposed heavy power users to sudden API cost spikes.",
+      ev: "Anthropic Feb 24, 2025 launch post & DevClass early developer reporting [Observed]."
+    },
+    {
+      num: "2", date: "APR '25", title: "Claude Max", price: "$100 / $200 mo",
+      cat: "Pricing Unlock", col: "#D96B43", bg: "#FFF7F3", border: "#F3C4B0",
+      blocker: "Removed: Metered bill shock",
+      impact: "5× / 20× Pro → >10× usage",
+      conf: "Observed", badge: "ca-b-coral",
+      what: "Introduced flat-rate Max subscriptions at $100/mo (5× Pro) and $200/mo (20× Pro), matching ChatGPT Pro's $200 price anchor.",
+      why: "Eliminated per-loop cost anxiety so developers could let Claude Code iterate freely on complex multi-file tasks.",
+      ev: "Anthropic Apr 9, 2025 announcement; preceded >10× usage surge in 3 months (Series F post) [Measured]."
+    },
+    {
+      num: "3", date: "JUN '25", title: "Pro Plan", price: "$20 / mo",
+      cat: "Funnel Unlock", col: "#7C3AED", bg: "#F5F3FF", border: "#DDD6FE",
+      blocker: "Removed: $100 entry barrier",
+      impact: "Widest individual dev funnel",
+      conf: "Observed", badge: "ca-b-purple",
+      what: "Included Claude Code (with shorter session allowances) inside the mainstream $20/mo Claude Pro subscription.",
+      why: "Turned Claude Code from a power-user CLI into an accessible habit for millions of existing Pro subscribers.",
+      ev: "Anthropic Jun 4, 2025 announcement [Observed]. Conversion rate Pro→Max remains [Unknown]."
+    },
+    {
+      num: "4", date: "JUL–AUG '25", title: "Weekly Caps", price: "Atop 5-hr Limits",
+      cat: "Margin Guardrail", col: "#334155", bg: "#F1F5F9", border: "#94A3B8",
+      blocker: "Curbed: 24/7 loop & resale abuse",
+      impact: "<5% subscribers affected",
+      conf: "Observed", badge: "ca-b-observed",
+      what: "Layered weekly compute caps atop existing 5-hour rolling windows (later raised +25% vs. pre-promo on Sep 14, '26 [agg]).",
+      why: "Flat-rate economics break if bots run 24/7 or accounts are resold. Targeted caps protected unit margins with minimal collateral damage.",
+      ev: "Anthropic Jul 28 / Aug 28, 2025 update: <5% of subscribers affected [Observed]."
+    },
+    {
+      num: "5", date: "AUG '25", title: "Team & Ent Seats", price: "Premium + Admin",
+      cat: "Enterprise Unlock", col: "#0F766E", bg: "#F0FDF9", border: "#99F6E4",
+      blocker: "Removed: IT & compliance block",
+      impact: ">50% of $2.5B+ ARR (Feb '26)",
+      conf: "Measured", badge: "ca-b-teal",
+      what: "Launched Team & Enterprise Premium seats with centralized analytics, spend limits, managed settings, and Compliance API.",
+      why: "Converted bottom-up shadow developer adoption into CFO-approved, IT-governed corporate contracts.",
+      ev: "Aug 20, 2025 launch; Feb 12, 2026 disclosure showed >50% enterprise revenue & 4× business subs [Measured]."
+    },
+    {
+      num: "6", date: "OCT '25→NOV '26", title: "Sandbox & Ship", price: "Autonomy + PRs",
+      cat: "Trust & SDLC", col: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE",
+      blocker: "Removed: 93% fatigue & PR queue",
+      impact: "−84% prompts · Ship PR steward",
+      conf: "Measured", badge: "ca-b-teal",
+      what: "OS-level sandboxed Bash + Web (Oct 20, '25), Bun runtime acquisition (Dec 2, '25), CC Security (Feb '26), and Claude Ship PR Governance (Nov 23, '26).",
+      why: "Safety engineering expanded what users could delegate autonomously — then Ship solved the resulting pull-request review bottleneck.",
+      ev: "Anthropic Oct 20, 2025 post (−84% prompts from ~93% manual approval) & Nov 23, 2026 Ship Beta [Measured]."
+    }
+  ];
+
+  // Ascending arrow spine behind cards
+  el("path", { d: "M60,310 C320,255 680,175 1265,92", fill: "none", stroke: "#E2E8F0", "stroke-width": 4, "stroke-dasharray": "8,6" }, s2);
+  el("text", { x: 46, y: 34, "font-size": 10.6, "font-weight": 800, "letter-spacing": "0.06em", fill: "#64748B" }, s2).textContent = "ASCENDING COMMERCIAL MATURITY & AUTONOMY (CLICK ANY STAGE TO INSPECT) →";
+
+  const cardW = 192, cardH = 196, gap = 16, startX = 44;
+  STAGES.forEach((st, i) => {
+    const x = startX + i * (cardW + gap);
+    const y = 176 - i * 24; // ascending step staircase!
+    const g = el("g", { class: "m-click" }, s2);
+
+    // Connector to next card
+    if (i < STAGES.length - 1) {
+      el("line", { x1: x + cardW, y1: y + 58, x2: x + cardW + gap, y2: (176 - (i + 1) * 24) + 58, stroke: st.col, "stroke-width": 2.2, opacity: 0.65 }, s2);
+    }
+
+    el("rect", { x, y, width: cardW, height: cardH, rx: 12, fill: st.bg, stroke: st.border, "stroke-width": 1.6, class: "m-card" }, g);
+    el("rect", { x, y, width: cardW, height: 7, rx: 3.5, fill: st.col }, g);
+
+    // Step circle
+    el("circle", { cx: x + 22, cy: y + 29, r: 12, fill: st.col }, g);
+    el("text", { x: x + 22, y: y + 33, "text-anchor": "middle", "font-size": 11.5, "font-weight": 800, fill: "#FFFFFF" }, g).textContent = st.num;
+    el("text", { x: x + 42, y: y + 27, "font-size": 9.8, "font-weight": 800, fill: st.col }, g).textContent = st.date;
+    el("text", { x: x + 42, y: y + 40, "font-size": 9.4, "font-weight": 700, fill: "#64748B" }, g).textContent = st.cat;
+
+    el("text", { x: x + 14, y: y + 69, "font-size": 15.2, "font-weight": 850, fill: "#0F172A" }, g).textContent = st.title;
+    el("text", { x: x + 14, y: y + 88, "font-size": 12.2, "font-weight": 800, fill: st.col }, g).textContent = st.price;
+
+    el("line", { x1: x + 14, y1: y + 101, x2: x + cardW - 14, y2: y + 101, stroke: "#CBD5E1", "stroke-width": 0.9 }, g);
+
+    // Blocker pill
+    const bLines = st.blocker.split(": ");
+    el("text", { x: x + 14, y: y + 120, "font-size": 9.4, "font-weight": 800, fill: "#64748B" }, g).textContent = (bLines[0] || "ROLE").toUpperCase() + ":";
+    el("text", { x: x + 14, y: y + 135, "font-size": 11.1, "font-weight": 700, fill: "#1E293B" }, g).textContent = bLines[1] || st.blocker;
+
+    // Impact footer box
+      el("rect", { x: x + 12, y: y + 152, width: cardW - 24, height: 30, rx: 7, fill: "#FFFFFF", stroke: st.border, "stroke-width": 1 }, g);
+      el("text", { x: x + cardW / 2, y: y + 171, "text-anchor": "middle", "font-size": 9.8, "font-weight": 800, fill: st.col }, g).textContent = st.impact;
+
+    bindClickable(g, {
+      eyebrow: `Stage ${st.num} · ${st.cat}`, date: st.date, col: st.col,
+      title: `${st.title} (${st.price})`, conf: st.conf, badge: st.badge,
+      what: st.what, why: st.why, ev: st.ev
+    });
+  });
+
+  // Inline Approval Fatigue vs. Sandboxed Autonomy proportional bar strip inside Visual M2
+  el("rect", { x: 44, y: 396, width: 1232, height: 84, rx: 10, fill: "#FAF9F7", stroke: "#E5E2DC", "stroke-width": 1.2 }, s2);
+  el("text", { x: 64, y: 419, "font-size": 11, "font-weight": 800, "letter-spacing": "0.06em", fill: "#0F766E" }, s2).textContent = "TRUST UNIT ECONOMICS · SANDBOXED BASH TELEMETRY (OCT 20, 2025) [MEASURED]";
+
+  // Bar 1: Pre-sandbox 93% manual click-through
+  el("text", { x: 64, y: 444, "font-size": 11.5, "font-weight": 700, fill: "#334155" }, s2).textContent = "Before Sandbox · Manual prompt approval rate:";
+  el("rect", { x: 355, y: 432, width: 520, height: 16, rx: 8, fill: "#E2E8F0" }, s2);
+  el("rect", { x: 355, y: 432, width: 520 * 0.93, height: 16, rx: 8, fill: "#D96B43" }, s2);
+  el("text", { x: 890, y: 444, "font-size": 12.2, "font-weight": 850, fill: "#9A3412" }, s2).textContent = "~93% approved (rubber-stamp fatigue)";
+
+  // Bar 2: Post-sandbox remaining prompt burden (16% left = -84%)
+  el("text", { x: 64, y: 468, "font-size": 11.5, "font-weight": 700, fill: "#334155" }, s2).textContent = "After Sandbox · Remaining permission prompts:";
+  el("rect", { x: 355, y: 456, width: 520, height: 16, rx: 8, fill: "#E2E8F0" }, s2);
+  el("rect", { x: 355, y: 456, width: 520 * 0.16, height: 16, rx: 8, fill: "#0F766E" }, s2);
+  el("text", { x: 890, y: 468, "font-size": 12.2, "font-weight": 850, fill: "#0F766E" }, s2).textContent = "−84% fewer prompts (safe delegation unlocked)";
+
+  // Drawer engine
+  let drIdx = -1, lastEl = null;
+  const backdrop = document.getElementById("ca-drawer-backdrop");
+  const drTop = document.getElementById("ca-dr-top");
+  const drClose = document.getElementById("ca-dr-close");
+  const drPrev = document.getElementById("ca-dr-prev");
+  const drNext = document.getElementById("ca-dr-next");
+
+  function renderDrawer() {
+    const it = allItems[drIdx]; if (!it) return;
+    drTop.style.borderLeftColor = it.col || "#D96B43";
+    document.getElementById("ca-dr-eyebrow").textContent = it.eyebrow || "Monetization Detail";
+    document.getElementById("ca-dr-title").textContent = it.title;
+    document.getElementById("ca-dr-date").textContent = it.date;
+    document.getElementById("ca-dr-badges").innerHTML = `<span class="ca-badge ${it.badge}">${it.conf}</span>`;
+    document.getElementById("ca-dr-what").textContent = it.what;
+    document.getElementById("ca-dr-why").textContent = it.why;
+    document.getElementById("ca-dr-ev").textContent = it.ev;
+    document.getElementById("ca-dr-pos").textContent = `${drIdx + 1} / ${allItems.length} items`;
+    drPrev.disabled = drIdx === 0;
+    drNext.disabled = drIdx === allItems.length - 1;
+  }
+  function openDrawer(idx, trigger) {
+    hideTip(); lastEl = trigger || document.activeElement; drIdx = idx;
+    renderDrawer(); backdrop.classList.add("open"); drClose.focus();
+  }
+  function closeDrawer() { backdrop.classList.remove("open"); if (lastEl && lastEl.focus) { lastEl.focus(); lastEl = null; } }
+  drClose.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
+  drPrev.addEventListener("click", () => { if (drIdx > 0) { drIdx--; renderDrawer(); } });
+  drNext.addEventListener("click", () => { if (drIdx < allItems.length - 1) { drIdx++; renderDrawer(); } });
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape" && backdrop.classList.contains("open")) closeDrawer();
+    if (!backdrop.classList.contains("open")) return;
+    if (e.key === "ArrowLeft" && drIdx > 0) { drIdx--; renderDrawer(); }
+    if (e.key === "ArrowRight" && drIdx < allItems.length - 1) { drIdx++; renderDrawer(); }
+  });
+})();
+</script>
+</body>
+</html>

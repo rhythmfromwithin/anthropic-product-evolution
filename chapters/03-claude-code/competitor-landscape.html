@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03C · Coding Battleground · Claude Code &amp; Ship Competitor Landscape</title>
+<meta name="description" content="Five full-width competitive visuals for Anthropic Product Line 03: 5-swimlane coding agent battleground timeline with unclipped reaction arcs, Stack Overflow 2026 developer adoption, Menlo Ventures coding spend &amp; $24B/$34B duopoly, form-factor convergence map, and 2×2 strategic positioning &amp; force map.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3E3C%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff; --ink: #202124; --muted: #5f6368; --faint: #80868b; --line: #dadce0;
+    --accent: #1a73e8; --accent-hover: #174ea6;
+    --g-blue: #4285f4; --g-red: #ea4335; --g-yellow: #fbbc05; --g-green: #34a853;
+    --coral: #D96B43; --coral-dark: #B54720; --coral-bg: #FFF7F3; --coral-border: #F3C4B0;
+    --teal: #0F766E; --teal-bg: #F0FDF9; --teal-border: #99F6E4;
+    --blue: #2563EB; --indigo: #4F46E5; --amber: #D97706; --emerald: #059669; --purple: #7C3AED;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; max-width: 100%; overflow-x: clip;
+    background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+  .wrap-full { max-width: 1480px; margin: 0 auto; padding: 24px 22px 72px; }
+
+  header.site { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; position: relative; }
+  header.site::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(to right, var(--g-blue) 0 25%, var(--g-red) 25% 50%, var(--g-yellow) 50% 75%, var(--g-green) 75% 100%); }
+  .wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .g-mark { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .g-mark i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+  .g-mark i:nth-child(1) { background: var(--g-blue); }
+  .g-mark i:nth-child(2) { background: var(--g-red); }
+  .g-mark i:nth-child(3) { background: var(--g-yellow); }
+  .g-mark i:nth-child(4) { background: var(--g-green); }
+  .site-meta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
+  .site-meta-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .site-meta-links a:hover { color: var(--ink); }
+
+  .cs-anthropic { color: #0f172a; min-width: 0; max-width: 100%; }
+  .cs-nav-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cs-crumb-row { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+  .cs-back { font-size: 13px; font-weight: 600; color: #64748b; text-decoration: none; }
+  .cs-back:hover { color: #0f172a; }
+  .cs-crumb-sep { color: #cbd5e1; font-size: 12px; }
+  .cs-crumb-label { font-size: 13px; font-weight: 700; color: #0f172a; }
+  .cs-status-pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #1e293b; color: #fff; font-variant-numeric: tabular-nums; }
+
+  .cs-study-nav { position: sticky; top: 8px; z-index: 90; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border: 1px solid #E2E8F0; border-radius: 12px; padding: 6px 8px; box-shadow: 0 2px 10px rgba(15,23,42,.06); margin-bottom: 12px; }
+  .cs-study-nav-track { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .cs-study-nav-track::-webkit-scrollbar { display: none; }
+  .cs-nav-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0; text-decoration: none; border: 1px solid transparent; transition: all .14s ease; }
+  .cs-nav-pill.is-live { color: #1e293b; background: #f8fafc; border-color: #e2e8f0; }
+  .cs-nav-pill.is-live:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .cs-nav-pill.is-active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .cs-nav-pill.is-soon { color: #94a3b8; border-color: #f1f5f9; cursor: not-allowed; }
+  .cs-nav-code { font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 5px; background: rgba(15,23,42,.06); }
+  .cs-nav-pill.is-active .cs-nav-code { background: rgba(255,255,255,.18); color: #fff; }
+  .cs-nav-pill.is-soon .cs-nav-code { background: #f8fafc; color: #94a3b8; }
+  .cs-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+  .cs-nav-pill.is-active .cs-nav-dot { background: #fdba74; }
+
+  .subview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subview-pills { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 10px; background: #F1F5F9; border: 1px solid #E2E8F0; }
+  .subview-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 7px; font-size: 12.4px; font-weight: 700; color: #475569; text-decoration: none; transition: all .14s ease; }
+  .subview-link:hover { color: #0f172a; }
+  .subview-link.active { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+  .subview-badge { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; }
+  .subview-link.active .subview-badge { background: var(--coral-bg); color: var(--coral-dark); }
+
+  /* Strictly 1 full-width visual per row */
+  .ca-visual {
+    background: #fff; border: 1px solid #E5E2DC; border-radius: 14px;
+    padding: 22px 24px 18px; box-shadow: 0 1px 3px rgba(15,23,42,.05);
+    display: flex; flex-direction: column; gap: 13px; margin-bottom: 22px;
+  }
+  .ca-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; border-bottom: 1.5px solid #E5E2DC; padding-bottom: 12px; }
+  .ca-kicker { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--coral); margin-bottom: 4px; }
+  h1.ca-title, h2.ca-title { margin: 0 0 4px; font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; letter-spacing: -.02em; color: #1c1917; line-height: 1.18; }
+  .ca-subtitle { margin: 0; font-size: 13.4px; color: #57534e; max-width: 980px; }
+
+  .sig-filter-group { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #F1F5F9; padding: 4px; border-radius: 999px; }
+  .sig-btn { border: none; background: transparent; color: #334155; font-family: inherit; font-size: 11.4px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all .14s ease; white-space: nowrap; }
+  .sig-btn:hover { color: #0f172a; }
+  .sig-btn.active { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,.1); }
+  .sig-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .spotlight-bar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 8px 12px; border-radius: 9px; background: #FAF9F7; border: 1px solid #E5E2DC;
+    font-size: 11.8px; color: #475569;
+  }
+  .sb-label { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 10.4px; color: #64748B; margin-right: 4px; }
+  .sb-btn { border: 1px solid #CBD5E1; background: #FFFFFF; color: #1E293B; font-family: inherit; font-size: 11.4px; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer; transition: all .14s ease; white-space: nowrap; }
+  .sb-btn:hover { border-color: #475569; background: #F8FAFC; }
+  .sb-btn.is-active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+
+  .ca-scroll-hint { display: none; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: #faf9f6; border: 1px solid #E5E2DC; font-size: 11.5px; font-weight: 600; color: #57534e; }
+  .ca-svg-wrap { width: 100%; overflow-x: auto; border: 1px solid #E5E2DC; border-radius: 10px; background: #fff; padding: 8px 10px; -webkit-overflow-scrolling: touch; }
+  .ca-svg { display: block; width: 100%; min-width: 1080px; height: auto; }
+
+  .comp-pill, .c2-item, .c3-item, .c4-traj, .c5-node { cursor: pointer; transition: opacity .16s ease; }
+  .comp-pill:hover rect.pill-bg, .comp-pill:focus-visible rect.pill-bg { filter: drop-shadow(0 2px 6px rgba(15,23,42,.2)); stroke-width: 2; }
+  .comp-pill:focus-visible, .c2-item:focus-visible, .c3-item:focus-visible, .c4-traj:focus-visible, .c5-node:focus-visible { outline: none; }
+  .is-dimmed { opacity: .13 !important; }
+  .comp-pill.is-lit rect.pill-bg { stroke-width: 2.3; filter: drop-shadow(0 3px 9px rgba(15,23,42,.22)); }
+  .comp-link.is-lit path { stroke-width: 2.8 !important; opacity: 1 !important; }
+  .comp-badge.is-lit rect { stroke-width: 1.9 !important; filter: drop-shadow(0 2px 6px rgba(15,23,42,.2)); }
+  .c4-traj.is-lit path { stroke-width: 4.2 !important; }
+  .c5-node:hover .c5-card, .c5-node:focus-visible .c5-card, .c5-node.is-lit .c5-card { stroke-width: 2.3; filter: drop-shadow(0 4px 12px rgba(15,23,42,.15)); }
+  .c5-node:hover .c5-bubble, .c5-node:focus-visible .c5-bubble { stroke-width: 3.2; filter: drop-shadow(0 4px 12px rgba(15,23,42,.24)); }
+  .c5-force { transition: opacity .16s ease; }
+  .c5-force.is-lit path { stroke-width: 3 !important; opacity: 1 !important; }
+
+  .note-strip { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: #FFFBF8; border: 1px solid var(--coral-border); border-radius: 9px; padding: 11px 16px; font-size: 12.6px; color: #334155; }
+  .note-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--coral-dark); white-space: nowrap; }
+
+  .ca-vis-footer { padding-top: 8px; border-top: 1px solid #E5E2DC; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: #78716c; }
+
+  .cs-chapter-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .cs-pager-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; border: 1px solid #E2E8F0; background: #fff; text-decoration: none; box-shadow: 0 1px 2px rgba(15,23,42,.04); transition: all .14s ease; }
+  a.cs-pager-card:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,.08); }
+  .cs-pager-card.is-next { text-align: right; align-items: flex-end; }
+  .cs-pager-card.is-soon { background: #f8fafc; border-style: dashed; opacity: .82; cursor: default; }
+  .cs-pager-kicker { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); }
+  .cs-pager-card.is-soon .cs-pager-kicker { color: #64748b; }
+  .cs-pager-title { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+  .cs-pager-sub { font-size: 12px; color: #64748b; }
+
+  footer.site { margin-top: 38px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer.site a { color: var(--muted); }
+
+  .ca-tooltip {
+    position: fixed; z-index: 220; pointer-events: none; max-width: 330px;
+    background: rgba(15,23,42,.96); backdrop-filter: blur(8px); color: #f8fafc;
+    border: 1px solid rgba(148,163,184,.28); border-radius: 10px; padding: 10px 12px;
+    box-shadow: 0 16px 40px rgba(15,23,42,.22); opacity: 0; transform: translateY(4px);
+    transition: opacity .12s ease, transform .12s ease;
+  }
+  .ca-tooltip.visible { opacity: 1; transform: translateY(0); }
+  .ca-tt-meta { font-size: 10.5px; font-weight: 700; color: #fdba74; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .ca-tt-title { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 4px; }
+  .ca-tt-summary { font-size: 11.5px; color: #cbd5e1; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ca-tt-prompt { font-size: 10.5px; font-weight: 600; color: #93c5fd; margin-top: 6px; }
+
+  .ca-drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.34); z-index: 250; display: none; justify-content: flex-end; }
+  .ca-drawer-backdrop.open { display: flex; }
+  .ca-drawer { width: 470px; max-width: 94vw; background: #fff; height: 100%; overflow-y: auto; padding: 22px 24px 18px; box-shadow: 0 16px 40px rgba(15,23,42,.22); display: flex; flex-direction: column; gap: 14px; color: #0f172a; }
+  .ca-drawer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid #E2E8F0; border-left: 4px solid var(--coral); padding-left: 12px; padding-bottom: 12px; }
+  .ca-eyebrow { display: inline-flex; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--coral-dark); background: var(--coral-bg); border: 1px solid var(--coral-border); padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+  .ca-dr-heading { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700; color: #0f172a; }
+  .ca-dr-date { font-size: 12.5px; color: #64748b; margin-top: 3px; }
+  .ca-dr-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ca-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: .03em; text-transform: uppercase; }
+  .ca-b-coral { background: var(--coral-bg); color: var(--coral-dark); border: 1px solid var(--coral-border); }
+  .ca-b-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+  .ca-b-purple { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+  .ca-b-slate { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+  .ca-b-amber { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+  .ca-drawer-close { border: 1px solid #E2E8F0; background: #f8fafc; border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; color: #0f172a; cursor: pointer; font-family: inherit; }
+  .ca-drawer-section { border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+  .ca-drawer-evidence { background: #fffbf8; border-color: #f1ddd3; }
+  .ca-drawer-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-bottom: 4px; }
+  .ca-ev-k { color: var(--coral-dark); }
+  .ca-drawer-v { font-size: 13.5px; color: #334155; line-height: 1.5; }
+  .ca-drawer-nav { margin-top: auto; padding-top: 14px; border-top: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ca-drawer-step-btn { border: 1px solid #E2E8F0; background: #fff; color: #0f172a; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .ca-drawer-step-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .ca-drawer-pos { font-size: 11.5px; color: #64748b; text-align: center; flex: 1; }
+  .ca-drawer-kbd { font-size: 11px; color: #64748b; text-align: center; }
+
+  @media (max-width: 1080px) { .ca-scroll-hint { display: flex; } }
+  @media (max-width: 720px) { .cs-chapter-pager { grid-template-columns: minmax(0, 1fr); } .cs-pager-card.is-next { text-align: left; align-items: flex-start; } }
+  @media (max-width: 640px) { .wrap-full { padding: 14px 12px 48px; } .ca-visual { padding: 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap-full">
+  <header class="site">
+    <a class="wordmark" href="https://agentproductnews.com/case-studies/anthropic">
+      <span class="g-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Anthropic Product Strategy Case Study
+    </a>
+    <div class="site-meta-links">
+      <a href="./index.html">03A · Evolution</a>
+      <a href="./monetization-and-scale.html">03B · ARR &amp; Pricing</a>
+      <a href="./claude-code-and-ship-launches.md">Launch Audit (.md)</a>
+    </div>
+  </header>
+
+  <div class="cs-anthropic">
+    <div class="cs-nav-header">
+      <div class="cs-crumb-row">
+        <a class="cs-back" href="https://agentproductnews.com/case-studies/anthropic">&larr; Portfolio Overview</a>
+        <span class="cs-crumb-sep" aria-hidden="true">/</span>
+        <span class="cs-crumb-label">03C &middot; Coding Agent Battleground</span>
+      </div>
+      <span class="cs-status-pill">5 Full-Width Visuals &middot; 5 Rival Platforms</span>
+    </div>
+
+    <nav class="cs-study-nav" aria-label="Anthropic Case Study Chapters">
+      <div class="cs-study-nav-track">
+        <a href="https://agentproductnews.com/case-studies/anthropic" class="cs-nav-pill is-live"><span class="cs-nav-lbl">Overview</span><span class="cs-nav-dot"></span></a>
+        <a href="../01-claude-apps/v3/agent-pm-playbook-01-claude-apps-and-plans.md" class="cs-nav-pill is-live"><span class="cs-nav-code">01</span><span class="cs-nav-lbl">Apps &amp; Plans</span><span class="cs-nav-dot"></span></a>
+        <a href="../02-dev-platform/index.html" class="cs-nav-pill is-live"><span class="cs-nav-code">02</span><span class="cs-nav-lbl">Dev Platform &amp; Models</span><span class="cs-nav-dot"></span></a>
+        <a href="./index.html" class="cs-nav-pill is-live is-active" aria-current="page"><span class="cs-nav-code">03</span><span class="cs-nav-lbl">Claude Code</span><span class="cs-nav-dot"></span></a>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">04</span><span class="cs-nav-lbl">Workplace</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">05</span><span class="cs-nav-lbl">Security</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">06</span><span class="cs-nav-lbl">Verticals</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">07</span><span class="cs-nav-lbl">Design</span></span>
+      </div>
+    </nav>
+
+    <div class="subview-bar">
+      <div class="subview-pills" role="tablist" aria-label="Chapter 03 Views">
+        <a href="./index.html" class="subview-link" role="tab" aria-selected="false">
+          <span class="subview-badge">03A</span>
+          <span>Evolution Trajectory</span>
+        </a>
+        <a href="./monetization-and-scale.html" class="subview-link" role="tab" aria-selected="false">
+          <span class="subview-badge">03B</span>
+          <span>ARR, Pricing &amp; Guardrails</span>
+        </a>
+        <a href="./competitor-landscape.html" class="subview-link active" role="tab" aria-selected="true">
+          <span class="subview-badge">03C</span>
+          <span>Coding Battleground</span>
+        </a>
+      </div>
+      <span style="font-size:12px; color:#64748b;">One full-width visual per row &middot; Zero plain HTML tables</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 1 — VISUAL C1: 5-SWIMLANE TIMELINE + REACTION ARCS       -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-c1" aria-label="Five-Swimlane Coding Agent Battleground Timeline">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">COMPETITIVE TIMELINE &middot; VISUAL C1</div>
+          <h1 class="ca-title">How Did a 4-Month Terminal-Agent Turning Point Pull Every Rival Into Multi-Surface Fleets?</h1>
+          <p class="ca-subtitle">5 coding ecosystems (2023 &ndash; Dec 2026) with <strong>Jan&ndash;Jul 2025 expanded 2.4&times;</strong> &mdash; click any reaction spotlight below to trace unclipped cross-lane responses</p>
+        </div>
+        <div class="sig-filter-group" id="sig-filter-group" role="group" aria-label="Filter move signals">
+          <button type="button" class="sig-btn active" data-sig="all">All Moves</button>
+          <button type="button" class="sig-btn" data-sig="led"><span class="sig-dot" style="background:#D96B43"></span>&#9733; Anthropic Led</button>
+          <button type="button" class="sig-btn" data-sig="follow"><span class="sig-dot" style="background:#475569"></span>&darr; Rival Followed</button>
+          <button type="button" class="sig-btn" data-sig="pressure"><span class="sig-dot" style="background:#7C3AED"></span>&#9889; Late-&rsquo;26 Squeeze</button>
+        </div>
+      </div>
+
+      <div class="spotlight-bar" role="group" aria-label="Spotlight cross-lane reactions">
+        <span class="sb-label">Spotlight Reaction:</span>
+        <button type="button" class="sb-btn is-active" data-rx="all">All Reactions</button>
+        <button type="button" class="sb-btn" data-rx="rx-codex">&#9312; Claude Code &rarr; Codex CLI (+1.7 mo)</button>
+        <button type="button" class="sb-btn" data-rx="rx-copilot">&#9313; Claude Code &rarr; Copilot Agent (+2.8 mo)</button>
+        <button type="button" class="sb-btn" data-rx="rx-gemini">&#9314; Claude Code &rarr; Gemini CLI (+4.0 mo)</button>
+      </div>
+
+      <div class="ca-scroll-hint"><span>&harr; Scroll horizontally to explore all 5 swimlanes</span><span>2023 &ndash; Dec 2026</span></div>
+      <div class="ca-svg-wrap">
+        <svg id="vc1-svg" class="ca-svg" viewBox="0 0 1360 760" role="img" aria-label="Five-swimlane coding agent competitive timeline with Jan-Jul 2025 expanded 2.4x"></svg>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Same-day collision: <strong>Feb 24, 2025</strong> saw both Claude Code Research Preview &amp; GitHub Copilot VS Code Agent Mode + MCP launch on the exact same day.</span>
+        <span>Strict 4-layer SVG z-order &middot; Click any pill to inspect source &amp; strategic context.</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ROW 2 — VISUAL C2: DEVELOPER ADOPTION (STACK OVERFLOW '26)   -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-c2" aria-label="Developer Adoption Stack Overflow 2026">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">DEVELOPER ADOPTION &middot; VISUAL C2</div>
+          <h2 class="ca-title">Claude Code Overtook GitHub Copilot to Lead Stack Overflow 2026 Coding-Agent Adoption (65.5%)</h2>
+          <p class="ca-subtitle">Full-width horizontal comparison across 5 coding agents &mdash; hollow diamonds mark 2025 SO share* (directional only); click any bar to inspect details &amp; caveats</p>
+        </div>
+      </div>
+
+      <div class="ca-scroll-hint"><span>&harr; Scroll horizontally to read full adoption chart</span><span>SO &rsquo;25&ndash;&rsquo;26</span></div>
+      <div class="ca-svg-wrap">
+        <svg id="vc2-svg" class="ca-svg" viewBox="0 0 1320 390" role="img" aria-label="Stack Overflow 2026 coding agent adoption full-width horizontal bar chart"></svg>
+      </div>
+
+      <div class="note-strip">
+        <span class="note-kicker">Methodology Caveat</span>
+        <span>*Stack Overflow <strong>2025</strong> (<em>n=8,323 AI agent users</em>) vs. <strong>2026</strong> coding-agent denominators &amp; question wording differ &mdash; year-over-year shifts are <strong>directional only</strong>. Secondary cross-check: JetBrains May&ndash;Jul 2026 aggregator reports <strong>Claude Code 39%</strong> vs. <strong>Copilot 21%</strong> used at work <code>[Low Conf]</code>.</span>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Sources: Stack Overflow 2025 &amp; 2026 Developer Surveys [Measured &middot; directional]; JetBrains May&ndash;Jul &rsquo;26 aggregator [Low Conf].</span>
+        <span>Click any bar for exact survey numbers and competitive context.</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ROW 3 — VISUAL C3: CODING SPEND & $24B / $34B DUOPOLY        -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-c3" aria-label="Enterprise Coding Spend Share and 2026 Market Concentration">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">CODING SPEND &amp; CONCENTRATION &middot; VISUAL C3</div>
+          <h2 class="ca-title">Anthropic Climbed to 54% Coding Share in 2025 &amp; Formed a $24B / $34B Coding Duopoly With Codex in 2026</h2>
+          <p class="ca-subtitle">Menlo Ventures enterprise coding AI spend expanded 8.5&times; from <strong>$4.0B (2025)</strong> to <strong>$34.0B (2026)</strong> &mdash; click any stacked bar to inspect share shifts &amp; concentration caveats</p>
+        </div>
+      </div>
+
+      <div class="ca-scroll-hint"><span>&harr; Scroll horizontally to read full spend concentration chart</span><span>Menlo &rsquo;25&ndash;&rsquo;26</span></div>
+      <div class="ca-svg-wrap">
+        <svg id="vc3-svg" class="ca-svg" viewBox="0 0 1320 400" role="img" aria-label="Menlo Ventures 2025 enterprise coding share and 2026 $24B of $34B coding duopoly chart"></svg>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Sources: Menlo Ventures Enterprise AI Reports (2025 &amp; 2026) [Measured].</span>
+        <span>Note: Menlo does not publish the exact Anthropic vs. OpenAI split inside the combined $24.0B 2026 figure (divider tint is illustrative only).</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ROW 4 — VISUAL C4: CONVERGENCE & REVERSALS MAP               -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-c4" aria-label="Competitive Trajectory and Form-Factor Convergence Map">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">REVERSALS &amp; FORM-FACTOR CONVERGENCE &middot; VISUAL C4</div>
+          <h2 class="ca-title">Five Starting Surfaces Converged on One Destination: Delegated Multi-Surface Agent Fleets</h2>
+          <p class="ca-subtitle">Each curve traces a rival from its <strong>Feb&ndash;Jun 2025 origin (hollow dot)</strong> to its <strong>Late 2026 architecture (solid arrow)</strong> &mdash; filter to inspect pivots, tool replacements &amp; consolidation</p>
+        </div>
+      </div>
+
+      <div class="spotlight-bar" role="group" aria-label="Filter convergence trajectories">
+        <span class="sb-label">Focus Pivot:</span>
+        <button type="button" class="sb-btn is-active" data-c4="all">All Trajectories</button>
+        <button type="button" class="sb-btn" data-c4="cc">Terminal Wedge &rarr; Fleet (Anthropic)</button>
+        <button type="button" class="sb-btn" data-c4="codex">Cloud &rarr; Local Reversal (Codex)</button>
+        <button type="button" class="sb-btn" data-c4="google">Tool Replacement (Gemini &rarr; Antigravity)</button>
+        <button type="button" class="sb-btn" data-c4="consol">Consolidation ($60B Cursor / Windsurf Split)</button>
+      </div>
+
+      <div class="ca-scroll-hint"><span>&harr; Scroll horizontally to explore convergence trajectories</span><span>Feb &rsquo;25 &rarr; Late &rsquo;26</span></div>
+      <div class="ca-svg-wrap">
+        <svg id="vc4-svg" class="ca-svg" viewBox="0 0 1320 510" role="img" aria-label="Competitive trajectory map showing convergence into delegated multi-surface agent fleets"></svg>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Consolidation context: <strong>Devin</strong> (Mar &rsquo;24) &amp; <strong>Copilot Workspace</strong> (Apr &rsquo;24) pioneered early async prototypes; <strong>Windsurf</strong> (Jul &rsquo;25) saw OpenAI ~$3B collapse, Google $2.4B CEO licensing, &amp; Cognition buy remainder.</span>
+        <span>Click any trajectory curve or endpoint to read the full pivot story.</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ROW 5 — VISUAL C5: 2×2 STRATEGIC POSITIONING & FORCE MAP     -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-c5" aria-label="Strategic Positioning and Competitive Force Map">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">STRATEGIC POSITIONING &amp; FORCE MAP &middot; VISUAL C5</div>
+          <h2 class="ca-title">Where Each Coding Ecosystem Stands in Late 2026 &mdash; And Which Forces Press on Claude Code&rsquo;s Lead</h2>
+          <p class="ca-subtitle">Interactive 2&times;2 map replacing a static comparison table: spotlight the three structural forces or click any ecosystem bubble to open its 5-dimension profile drawer</p>
+        </div>
+      </div>
+
+      <div class="spotlight-bar" role="group" aria-label="Spotlight strategic forces">
+        <span class="sb-label">Spotlight Force:</span>
+        <button type="button" class="sb-btn is-active" data-force="all">All Ecosystems &amp; Forces</button>
+        <button type="button" class="sb-btn" data-force="bundle">&#9312; Bundling &amp; Router Squeeze</button>
+        <button type="button" class="sb-btn" data-force="speed">&#9313; Speed &amp; IDE Multi-Agent Pressure</button>
+        <button type="button" class="sb-btn" data-force="flywheel">&#9314; Model&ndash;Harness&ndash;Ship Flywheel</button>
+      </div>
+
+      <div class="ca-scroll-hint"><span>&harr; Scroll horizontally to explore the 2&times;2 force map</span><span>5 Ecosystems</span></div>
+      <div class="ca-svg-wrap">
+        <svg id="vc5-svg" class="ca-svg" viewBox="0 0 1320 560" role="img" aria-label="2x2 strategic positioning and competitive force map of five AI coding ecosystems in late 2026"></svg>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Positions synthesize verified Late-2026 workspace facts across autonomy depth, SDLC coverage, distribution lock-in &amp; pricing. Click any bubble for full 5-dimension profile.</span>
+        <span>Replaces plain comparison table &middot; 3 directional competitive forces.</span>
+      </div>
+    </section>
+
+    <nav class="cs-chapter-pager" aria-label="Chapter Navigation">
+      <a href="./monetization-and-scale.html" class="cs-pager-card">
+        <span class="cs-pager-kicker">&larr; Previous View</span>
+        <span class="cs-pager-title">03B &middot; ARR, Pricing &amp; Guardrails</span>
+        <span class="cs-pager-sub">$0 &rarr; $2.5B+ ARR curve, visibility boundary &amp; 6-stage ladder</span>
+      </a>
+      <div class="cs-pager-card is-next is-soon">
+        <span class="cs-pager-kicker">Up Next &middot; Coming Soon</span>
+        <span class="cs-pager-title">04 &middot; Workplace &amp; Cowork</span>
+        <span class="cs-pager-sub">Includes Claude Tag (@Claude in Slack &middot; 65% internal code)</span>
+      </div>
+    </nav>
+  </div>
+
+  <footer class="site">
+    <span>Anthropic Product Strategy Case Study &middot; Chapter 03C (Coding Battleground) &middot; Strictly workspace-grounded data</span>
+    <span><a href="https://agentproductnews.com/case-studies/anthropic">Portfolio Overview</a> &middot; <a href="./index.html">03A</a> &middot; <a href="./monetization-and-scale.html">03B</a></span>
+  </footer>
+</div>
+
+<div class="ca-tooltip" id="ca-tooltip" role="tooltip">
+  <div class="ca-tt-meta" id="ca-tt-meta"></div>
+  <div class="ca-tt-title" id="ca-tt-title"></div>
+  <div class="ca-tt-summary" id="ca-tt-summary"></div>
+  <div class="ca-tt-prompt">Click to inspect full profile &rarr;</div>
+</div>
+
+<div class="ca-drawer-backdrop" id="ca-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="ca-dr-title">
+  <div class="ca-drawer">
+    <div class="ca-drawer-top" id="ca-dr-top">
+      <div>
+        <div class="ca-eyebrow" id="ca-dr-eyebrow"></div>
+        <h2 class="ca-dr-heading" id="ca-dr-title"></h2>
+        <div class="ca-dr-date" id="ca-dr-date"></div>
+      </div>
+      <button type="button" class="ca-drawer-close" id="ca-dr-close" aria-label="Close inspector">Close &times;</button>
+    </div>
+    <div class="ca-dr-badges" id="ca-dr-badges"></div>
+    <div id="ca-dr-sections"></div>
+    <div class="ca-drawer-nav">
+      <button type="button" class="ca-drawer-step-btn" id="ca-dr-prev">&larr; Prev</button>
+      <div class="ca-drawer-pos" id="ca-dr-pos"></div>
+      <button type="button" class="ca-drawer-step-btn" id="ca-dr-next">Next &rarr;</button>
+    </div>
+    <div class="ca-drawer-kbd">Use &larr; / &rarr; to step &middot; Esc to close</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, parent = null) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  // Shared Tooltip & Flexible Drawer
+  const tip = document.getElementById("ca-tooltip");
+  function showTip(ev, meta, title, summary) {
+    document.getElementById("ca-tt-meta").textContent = meta;
+    document.getElementById("ca-tt-title").textContent = title;
+    document.getElementById("ca-tt-summary").textContent = summary;
+    tip.classList.add("visible");
+    moveTip(ev.clientX, ev.clientY);
+  }
+  function moveTip(x, y) {
+    const pad = 16, r = tip.getBoundingClientRect();
+    let tx = x + 14, ty = y + 14;
+    if (tx + r.width > window.innerWidth - pad) tx = x - r.width - 14;
+    if (ty + r.height > window.innerHeight - pad) ty = y - r.height - 14;
+    tip.style.left = Math.max(pad, tx) + "px";
+    tip.style.top = Math.max(pad, ty) + "px";
+  }
+  function hideTip() { tip.classList.remove("visible"); }
+
+  let activeList = [], drIdx = -1, lastEl = null;
+  const backdrop = document.getElementById("ca-drawer-backdrop");
+  const drTop = document.getElementById("ca-dr-top");
+  const drClose = document.getElementById("ca-dr-close");
+  const drPrev = document.getElementById("ca-dr-prev");
+  const drNext = document.getElementById("ca-dr-next");
+
+  function renderDrawer() {
+    const it = activeList[drIdx]; if (!it) return;
+    drTop.style.borderLeftColor = it.col || "#D96B43";
+    document.getElementById("ca-dr-eyebrow").textContent = it.eyebrow || "Competitive Move";
+    document.getElementById("ca-dr-title").textContent = it.title;
+    document.getElementById("ca-dr-date").textContent = it.date || "";
+    document.getElementById("ca-dr-badges").innerHTML = (it.badges || []).map(b => `<span class="ca-badge ${b.cls}">${b.txt}</span>`).join("");
+    const secWrap = document.getElementById("ca-dr-sections");
+    secWrap.innerHTML = "";
+    (it.sections || []).forEach(sec => {
+      const box = document.createElement("div");
+      box.className = "ca-drawer-section" + (sec.ev ? " ca-drawer-evidence" : "");
+      box.style.marginBottom = "10px";
+      const k = document.createElement("div");
+      k.className = "ca-drawer-k" + (sec.ev ? " ca-ev-k" : "");
+      k.textContent = sec.k;
+      const v = document.createElement("div");
+      v.className = "ca-drawer-v";
+      v.textContent = sec.v;
+      box.appendChild(k); box.appendChild(v); secWrap.appendChild(box);
+    });
+    document.getElementById("ca-dr-pos").textContent = `${drIdx + 1} / ${activeList.length} items`;
+    drPrev.disabled = drIdx === 0;
+    drNext.disabled = drIdx === activeList.length - 1;
+  }
+  function openDrawer(list, idx, trigger) {
+    hideTip(); activeList = list; drIdx = idx; lastEl = trigger || document.activeElement;
+    renderDrawer(); backdrop.classList.add("open"); drClose.focus();
+  }
+  function closeDrawer() { backdrop.classList.remove("open"); if (lastEl && lastEl.focus) { lastEl.focus(); lastEl = null; } }
+  drClose.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
+  drPrev.addEventListener("click", () => { if (drIdx > 0) { drIdx--; renderDrawer(); } });
+  drNext.addEventListener("click", () => { if (drIdx < activeList.length - 1) { drIdx++; renderDrawer(); } });
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape" && backdrop.classList.contains("open")) closeDrawer();
+    if (!backdrop.classList.contains("open")) return;
+    if (e.key === "ArrowLeft" && drIdx > 0) { drIdx--; renderDrawer(); }
+    if (e.key === "ArrowRight" && drIdx < activeList.length - 1) { drIdx++; renderDrawer(); }
+  });
+
+  // =========================================================================
+  // VISUAL C1: 5-SWIMLANE TIMELINE (STRICT 4-LAYER Z-ORDER)
+  // =========================================================================
+  const s1 = document.getElementById("vc1-svg");
+  const defs1 = el("defs", {}, s1);
+  // Arrowheads for cross-lane reaction arcs
+  [["arr-indigo", "#4F46E5"], ["arr-emerald", "#059669"], ["arr-blue", "#2563EB"]].forEach(([id, col]) => {
+    const m = el("marker", { id, markerWidth: 8, markerHeight: 8, refX: 6.5, refY: 4, orient: "auto" }, defs1);
+    el("path", { d: "M0,1 L7,4 L0,7 Z", fill: col }, m);
+  });
+
+  const leftPad = 196, xRight = 1340;
+  // Piecewise time scale: m = 0 (Jan 2023) to 47 (Dec 2026)
+  // Jan 2023–Jan 2025 (m 0..24) = compressed 185px
+  // Jan–Jul 2025 (m 24..30) = ZOOMED 2.4×! 405px (67.5px/mo)
+  // Jul 2025–Dec 2026 (m 30..47) = 554px (32.6px/mo)
+  function xC1(m) {
+    if (m <= 24) return leftPad + (m / 24) * 185;
+    if (m <= 30) return leftPad + 185 + ((m - 24) / 6) * 405;
+    return leftPad + 590 + ((m - 30) / 17) * (xRight - leftPad - 590);
+  }
+
+  const LANES = [
+    { id: "anth", name: "Anthropic", sub: "Claude Code & Ship", col: "#D96B43", tint: "#FFF9F6" },
+    { id: "ghcp", name: "GitHub Copilot", sub: "Microsoft · 15M+ devs", col: "#4F46E5", tint: "#F7F7FF" },
+    { id: "curs", name: "Cursor", sub: "Anysphere → SpaceX", col: "#D97706", tint: "#FFFBF2" },
+    { id: "oai",  name: "OpenAI Codex", sub: "CLI → Cloud Pivot → CLI", col: "#059669", tint: "#F2FCF8" },
+    { id: "goog", name: "Google", sub: "Gemini CLI → Antigravity", col: "#2563EB", tint: "#F4F8FF" }
+  ];
+  const topY = 58, laneH = 114, corridorH = 22; // Clear white corridors for badges!
+  const laneY = i => topY + i * (laneH + corridorH);
+
+  // Strict 4-layer DOM order
+  const bgLayer = el("g", {}, s1);
+  const linksLayer = el("g", { "pointer-events": "none" }, s1);
+  const pillsLayer = el("g", {}, s1);
+  const badgesLayer = el("g", { "pointer-events": "none" }, s1);
+
+  // Top year axis & zoomed turning-point highlight
+  const z0 = xC1(24), z1 = xC1(30);
+  el("rect", { x: z0, y: 24, width: z1 - z0, height: topY + 5 * (laneH + corridorH) - 46, rx: 6, fill: "#FFF7F3", opacity: 0.55 }, bgLayer);
+  el("rect", { x: z0, y: 24, width: z1 - z0, height: 22, rx: 5, fill: "#D96B43" }, bgLayer);
+  el("text", { x: (z0 + z1) / 2, y: 39, "text-anchor": "middle", "font-size": 10.2, "font-weight": 800, "letter-spacing": "0.05em", fill: "#FFFFFF" }, bgLayer).textContent = "ZOOMED 2.4× · JAN–JUL 2025 TURNING POINT";
+
+  // Lane backgrounds & left labels
+  LANES.forEach((l, i) => {
+    const y = laneY(i);
+    el("rect", { x: 16, y, width: xRight - 16, height: laneH, rx: 10, fill: l.tint, stroke: "#E5E2DC", "stroke-width": 1 }, bgLayer);
+    el("rect", { x: 16, y, width: 6, height: laneH, rx: 3, fill: l.col }, bgLayer);
+    // Keep zoomed band visible inside lane subtly
+    el("rect", { x: z0, y: y + 1, width: z1 - z0, height: laneH - 2, fill: "#FDBA74", opacity: 0.08 }, bgLayer);
+    el("text", { x: 34, y: y + 48, "font-size": 14, "font-weight": 850, fill: "#0F172A" }, bgLayer).textContent = l.name;
+    el("text", { x: 34, y: y + 66, "font-size": 11, "font-weight": 600, fill: "#64748B" }, bgLayer).textContent = l.sub;
+  });
+
+  // Time tick lines
+  [
+    { m: 0, l: "2023" }, { m: 12, l: "2024" }, { m: 24, l: "Jan '25" },
+    { m: 25.8, l: "Feb '25" }, { m: 27, l: "Apr '25" }, { m: 28, l: "May '25" },
+    { m: 29, l: "Jun '25" }, { m: 30, l: "Jul '25" }, { m: 33, l: "Oct '25" },
+    { m: 36, l: "Jan '26" }, { m: 41, l: "Jun '26" }, { m: 44, l: "Sep '26" }, { m: 46, l: "Nov '26" }
+  ].forEach(t => {
+    const x = xC1(t.m);
+    el("line", { x1: x, y1: topY - 4, x2: x, y2: laneY(4) + laneH, stroke: "#CBD5E1", "stroke-dasharray": "2,4", "stroke-width": 0.9 }, bgLayer);
+    el("text", { x, y: laneY(4) + laneH + 18, "text-anchor": "middle", "font-size": 10.2, "font-weight": (t.m === 24 || t.m === 36) ? 800 : 600, fill: "#475569" }, bgLayer).textContent = t.l;
+  });
+
+  // Moves data (laneIdx, m, row 0/1/2 within lane, w, label, sig, rxGroup)
+  const MOVES = [
+    // Anthropic (lane 0)
+    { id: "a-proto", li: 0, m: 22.0, row: 1, w: 118, lbl: "Nov '24 Prototype", sig: "led", date: "Nov 2024", title: "Internal Terminal Prototype", what: "Boris Cherny's internal CLI prototype hit 20% eng adoption Day 1, 50% Day 5.", why: "Fastest path to test raw model loops without IDE UI overhead.", ev: "Pragmatic Engineer, Platformer [Measured]." },
+    { id: "a-cc", li: 0, m: 25.8, row: 0, w: 146, lbl: "★ Feb 24 '25 CC Preview", sig: "led", rx: ["rx-codex", "rx-copilot", "rx-gemini"], date: "Feb 24, 2025", title: "Claude Code Research Preview", what: "Invite-only npm CLI metered at 3.7 Sonnet API rates ($3/$15). Launched same day as VS Code Agent Mode.", why: "Triggered the 4-month industry pivot into terminal and async coding agents.", ev: "Anthropic launch post (Feb 24, 2025) [Observed]." },
+    { id: "a-max", li: 0, m: 27.2, row: 2, w: 112, lbl: "Apr '25 Max $200", sig: "led", date: "Apr 9, 2025", title: "Claude Max ($100 / $200)", what: "5× / 20× Pro flat-rate tiers removed API bill shock.", why: "Catalyzed >10× usage growth in 3 months.", ev: "Anthropic pricing post [Observed]." },
+    { id: "a-ga", li: 0, m: 28.6, row: 0, w: 120, lbl: "May '25 GA + IDE", sig: "led", date: "May 22, 2025", title: "Claude Code GA + Claude 4", what: "GA with Opus 4 & Sonnet 4 (72.7% SWE-bench), IDE integrations & GitHub Actions.", why: "Extended CLI wedge into mainstream editors and CI.", ev: "Anthropic Claude 4 release [Observed]." },
+    { id: "a-ck", li: 0, m: 32.8, row: 0, w: 152, lbl: "★ Sep '25 Checkpts/SDK", sig: "led", date: "Sep 29, 2025", title: "Checkpoints, Subagents & Agent SDK", what: "Paired with Sonnet 4.5 (77.2% SWE) + native VS Code extension.", why: "Made multi-step agent sessions recoverable and extensible.", ev: "Anthropic Sep 29, 2025 post [Observed]." },
+    { id: "a-sb", li: 0, m: 33.6, row: 2, w: 128, lbl: "Oct '25 Sandbox −84%", sig: "led", date: "Oct 20, 2025", title: "Sandboxed Bash + Web", what: "OS sandboxing cut permission prompts by −84% (down from ~93% manual click-through).", why: "Unlocked safe autonomous delegation.", ev: "Anthropic Oct 20, 2025 post [Measured]." },
+    { id: "a-bun", li: 0, m: 35.2, row: 1, w: 112, lbl: "Dec '25 $1B+Bun", sig: "led", date: "Dec 2, 2025", title: "$1B Run-Rate & Bun Acquisition", what: "Hit $1B run-rate post-Opus 4.5 ($5) and acquired Bun JS runtime.", why: "Vertical control of CLI runtime & startup speed.", ev: "Anthropic Dec 2, 2025 [Measured]." },
+    { id: "a-25b", li: 0, m: 37.5, row: 0, w: 122, lbl: "Feb '26 >$2.5B+Sec", sig: "led", date: "Feb 12 & 20, 2026", title: ">$2.5B Run-Rate & CC Security", what: ">50% enterprise, business subs 4×, WAU 2×; launched automated repo vulnerability scanning.", why: "Enterprise procurement took over as growth engine.", ev: "Anthropic Feb 12/20, 2026 [Measured]." },
+    { id: "a-ship", li: 0, m: 45.9, row: 1, w: 132, lbl: "★ Nov '26 Claude Ship", sig: "led", date: "Nov 23, 2026", title: "Claude Ship (Beta)", what: "Bundles Code Review, PR Steward & Approvals on GitHub for Team/Enterprise.", why: "Attacks post-coding PR merge bottleneck created by agentic velocity.", ev: "Anthropic Nov 23, 2026 [Observed]." },
+
+    // GitHub Copilot (lane 1)
+    { id: "g-inc", li: 1, m: 12.0, row: 1, w: 128, lbl: "2021–24 Incumbent", sig: "base", date: "2021 – 2024", title: "GitHub Copilot Incumbent Base", what: "$300M run-rate (2024), reaching 15M developers by May 2025.", why: "Default distribution moat inside VS Code & GitHub Enterprise.", ev: "Microsoft/GitHub disclosures [Measured]." },
+    { id: "g-vsc", li: 1, m: 25.8, row: 0, w: 146, lbl: "Feb 24 '25 Agent Mode", sig: "follow", date: "Feb 24, 2025", title: "VS Code Agent Mode + MCP (Same Day!)", what: "Shipped the exact same day as Claude Code Research Preview.", why: "Defended IDE surface with native agent loop & MCP support.", ev: "GitHub blog (Feb 24, 2025) [Observed]." },
+    { id: "g-ag", li: 1, m: 28.6, row: 2, w: 144, lbl: "↓ May 19 '25 Coding Ag", sig: "follow", rx: ["rx-copilot"], date: "May 19, 2025 (+2.8 mo)", title: "Copilot Coding Agent (+2.8 mo)", what: "Assign GitHub issues to Copilot like a teammate inside PR workflows.", why: "Direct response to Claude Code's autonomous task loop, anchored in GitHub repos.", ev: "GitHub Build 2025 announcement [Observed]." },
+    { id: "g-uni", li: 1, m: 45.2, row: 1, w: 176, lbl: "⚡ Oct '26 Projects + Fusion", sig: "pressure", date: "Oct 28, 2026 (Universe)", title: "Copilot Projects, Fusion Router & Ent Bundle", what: "Multi-repo cloud fleets + Agent Host Protocol + Fusion router (within 2 pts of Opus 5.5 Max at 50% cost / 40% less time) bundled into GitHub Enterprise at $0 extra seat fee.", why: "Strongest enterprise bundling & routing-layer squeeze on Claude Code.", ev: "GitHub Universe (Oct 28, 2026) [Observed]." },
+
+    // Cursor (lane 2)
+    { id: "c-ide", li: 2, m: 2.5, row: 1, w: 108, lbl: "Mar '23 AI IDE", sig: "base", date: "Mar 2023", title: "Cursor AI-Native IDE Launch", what: "Forked VS Code to put AI deeply into editor UX. Reached >$100M ARR Jan '25 (`agg`).", why: "Defined the AI-native IDE category.", ev: "Anysphere public milestones [Observed]." },
+    { id: "c-bg", li: 2, m: 28.4, row: 0, w: 146, lbl: "May '25 >$500M+Bg Ag", sig: "follow", date: "May–Jun 2025", title: ">$500M ARR + Background Agents", what: "Crossed $500M ARR ($9.9B valuation Jun '25); added background agents, Slack & $200 plan.", why: "Expanded beyond tab-complete into async multi-file delegation.", ev: "Cursor announcements & press [Measured]." },
+    { id: "c-20", li: 2, m: 33.9, row: 1, w: 136, lbl: "Oct '25 2.0+Composer", sig: "pressure", date: "Oct 29, 2025", title: "Cursor 2.0 + Proprietary Composer", what: "Launched in-house Composer coding model reducing pure third-party model reliance.", why: "Protected speed, UX, and margin independence.", ev: "Cursor Oct 29, 2025 blog [Observed]." },
+    { id: "c-spx", li: 2, m: 41.2, row: 0, w: 130, lbl: "Jun–Aug '26 $60B Acq", sig: "pressure", date: "Jun 16 / Aug 14, 2026", title: "Acquired by SpaceX for $60B", what: "Massive capital & distribution backing for Cursor's agent platform.", why: "Eliminated standalone startup capital constraints.", ev: "Reuters / press reports [Observed]." },
+    { id: "c-mlt", li: 2, m: 45.6, row: 2, w: 162, lbl: "⚡ Sep–Nov '26 SDK+Multi", sig: "pressure", date: "Sep 2 – Nov 10, 2026", title: "Cloud Agents, SDK & Multiplayer Projects", what: "Self-hosted cloud agents (Sep 2), Projects (Sep 10), Rollouts/Security bots (Sep 23), Agent SDK (Oct 20), Multiplayer Projects (Nov 10).", why: "Matched Anthropic's harness + PR bots while leaning into collaborative IDE workflows.", ev: "Cursor changelog Fall 2026 [Observed]." },
+
+    // OpenAI Codex (lane 3)
+    { id: "o-cli", li: 3, m: 27.5, row: 0, w: 144, lbl: "↓ Apr 16 '25 Codex CLI", sig: "follow", rx: ["rx-codex"], date: "Apr 16, 2025 (+1.7 mo)", title: "Apache 2.0 Codex CLI (+1.7 mo)", what: "Open-source terminal coding agent launched 51 days after Claude Code Research Preview.", why: "Fastest direct rival validation of Anthropic's terminal-first thesis.", ev: "OpenAI Apr 16, 2025 release [Observed]." },
+    { id: "o-cld", li: 3, m: 28.5, row: 2, w: 142, lbl: "May '25 Cloud (Pivoted)", sig: "follow", date: "May 16, 2025", title: "Codex Cloud Preview → Local Pivot", what: "Launched sandboxed cloud coding agent; lacked PMF by summer '25 (`Every`) and pivoted back to local CLI/IDE.", why: "Showed pure cloud isolation without local dev-loop ergonomics lagged.", ev: "OpenAI May 16, '25 & Every analysis [Observed]." },
+    { id: "o-uf", li: 3, m: 44.5, row: 0, w: 158, lbl: "⚡ Sep '26 Ultrafast 300/s", sig: "pressure", date: "Sep 29, 2026", title: "GPT-6 Astra Ultrafast (300 tok/s)", what: "8× faster inference speed inside Codex.", why: "Competed directly on interactive coding loop latency.", ev: "OpenAI Fall 2026 release [Observed]." },
+    { id: "o-62", li: 3, m: 46.1, row: 2, w: 118, lbl: "Nov '26 GPT-6.2", sig: "pressure", date: "Nov 17, 2026", title: "GPT-6.2 Astra & Sol in Codex", what: "Flagship late-2026 coding update inside Codex.", why: "Sustained duopoly share ($24B of $34B coding market combined with Claude Code).", ev: "OpenAI Nov 17, 2026 [Observed]." },
+
+    // Google (lane 4)
+    { id: "go-cli", li: 4, m: 29.8, row: 0, w: 148, lbl: "↓ Jun 25 '25 Gemini CLI", sig: "follow", rx: ["rx-gemini"], date: "Jun 25, 2025 (+4.0 mo)", title: "Open-Source Gemini CLI (+4.0 mo)", what: "Apache 2.0 CLI with aggressive free tier: 60 req/min & 1,000 req/day.", why: "Used Google's compute advantage to undercut Anthropic/OpenAI terminal pricing.", ev: "Google blog (Jun 25, 2025) [Observed]." },
+    { id: "go-ws", li: 4, m: 30.8, row: 2, w: 138, lbl: "Jul '25 Windsurf $2.4B", sig: "pressure", date: "Jul 2025", title: "Windsurf $2.4B Licensing Deal", what: "After OpenAI ~$3B bid collapsed, Google struck $2.4B CEO/team licensing deal; Cognition bought remainder.", why: "Bought agentic IDE talent directly amid fierce talent consolidation.", ev: "Reuters / press reports [Observed]." },
+    { id: "go-ag", li: 4, m: 42.5, row: 1, w: 158, lbl: "2026 → Antigravity CLI", sig: "follow", date: "2026", title: "Gemini CLI Retired → Antigravity CLI", what: "Google replaced Gemini CLI with Antigravity CLI, reaching 16.0% SO '26 coding-agent share.", why: "Reset product architecture, though brand/tool churn weighed on adoption velocity.", ev: "Stack Overflow 2026 Survey [Measured]." }
+  ];
+
+  // Position & draw pills (layer 3)
+  const pillById = new Map();
+  const rowOffsets = [10, 43, 76];
+  const drawerC1 = MOVES.map(mv => ({
+    col: LANES[mv.li].col, eyebrow: `${LANES[mv.li].name} · ${LANES[mv.li].sub}`,
+    title: mv.title, date: mv.date,
+    badges: [
+      { cls: mv.sig === "led" ? "ca-b-coral" : (mv.sig === "pressure" ? "ca-b-purple" : "ca-b-slate"),
+        txt: mv.sig === "led" ? "★ Anthropic Led" : (mv.sig === "pressure" ? "⚡ Late-'26 Squeeze" : (mv.sig === "follow" ? "↓ Rival Followed" : "Incumbent Base")) }
+    ],
+    sections: [
+      { k: "What Shipped", v: mv.what },
+      { k: "Strategic Context", v: mv.why },
+      { k: "Source & Evidence", v: mv.ev, ev: true }
+    ]
+  }));
+
+  MOVES.forEach((mv, idx) => {
+    const cx = Math.min(Math.max(xC1(mv.m), leftPad + mv.w / 2), xRight - mv.w / 2 - 4);
+    const y = laneY(mv.li) + rowOffsets[mv.row];
+    mv._cx = cx; mv._y = y; mv._cy = y + 14;
+    pillById.set(mv.id, mv);
+
+    const g = el("g", {
+      class: "comp-pill", tabindex: 0, role: "button",
+      "aria-label": `${mv.title} (${mv.date})`,
+      "data-sig": mv.sig, "data-rx": (mv.rx || []).join(" ")
+    }, pillsLayer);
+    const lCol = LANES[mv.li].col;
+    const isHero = mv.lbl.startsWith("★");
+    const isPress = mv.sig === "pressure";
+    const fill = isHero ? "#FFF7F3" : (isPress ? "#F5F3FF" : "#FFFFFF");
+    const stroke = isPress ? "#7C3AED" : lCol;
+    el("rect", { x: cx - mv.w / 2, y, width: mv.w, height: 28, rx: 14, fill, stroke, "stroke-width": isHero ? 2 : 1.35, class: "pill-bg" }, g);
+    el("text", { x: cx, y: y + 17.5, "text-anchor": "middle", "font-size": 10.1, "font-weight": isHero ? 850 : 700, fill: isPress ? "#5B21B6" : (isHero ? "#9A3412" : "#1E293B") }, g).textContent = mv.lbl;
+
+    g.addEventListener("mouseenter", ev => showTip(ev, `${LANES[mv.li].name} · ${mv.date}`, mv.title, mv.what));
+    g.addEventListener("mousemove", ev => moveTip(ev.clientX, ev.clientY));
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("click", () => openDrawer(drawerC1, idx, g));
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openDrawer(drawerC1, idx, g); } });
+  });
+
+  // Cross-lane Reaction Arcs (layer 2 links + layer 4 UNCLIPPED corridor badges)
+  const REACTIONS = [
+    { id: "rx-copilot", from: "a-cc", to: "g-ag", col: "#4F46E5", marker: "arr-indigo", badge: "CC → Copilot Ag (+2.8 mo)", bx: 558, by: laneY(0) + laneH + 11, curve: 32 },
+    { id: "rx-codex",   from: "a-cc", to: "o-cli", col: "#059669", marker: "arr-emerald", badge: "CC → Codex CLI (+1.7 mo)", bx: 396, by: laneY(2) + laneH + 11, curve: -24 },
+    { id: "rx-gemini",  from: "a-cc", to: "go-cli", col: "#2563EB", marker: "arr-blue", badge: "CC → Gemini CLI (+4.0 mo)", bx: 688, by: laneY(3) + laneH + 11, curve: 46 }
+  ];
+  REACTIONS.forEach(rx => {
+    const a = pillById.get(rx.from), b = pillById.get(rx.to);
+    if (!a || !b) return;
+    const x1 = a._cx + 12, y1 = a._y + 28;
+    const x2 = b._cx, y2 = b._y;
+    const lg = el("g", { class: "comp-link", "data-rx": rx.id }, linksLayer);
+    const midY = (y1 + y2) / 2;
+    el("path", {
+      d: `M${x1},${y1} C${x1 + rx.curve},${midY} ${x2 - rx.curve * 0.4},${midY} ${x2},${y2 - 2}`,
+      fill: "none", stroke: rx.col, "stroke-width": 1.9, "stroke-dasharray": "5,4", opacity: 0.72,
+      "marker-end": `url(#${rx.marker})`
+    }, lg);
+
+    // Strictly TOP layer badge seated neatly in empty white corridor!
+    const bg = el("g", { class: "comp-badge", "data-rx": rx.id }, badgesLayer);
+    const bw = 166;
+    el("rect", { x: rx.bx - bw / 2, y: rx.by - 10, width: bw, height: 20, rx: 10, fill: "#FFFFFF", stroke: rx.col, "stroke-width": 1.4 }, bg);
+    el("text", { x: rx.bx, y: rx.by + 3.6, "text-anchor": "middle", "font-size": 9.8, "font-weight": 800, fill: rx.col }, bg).textContent = rx.badge;
+  });
+
+  // C1 Filter & Reaction Spotlight Controls
+  let curSig = "all", curRx = "all";
+  function updateC1() {
+    s1.querySelectorAll(".comp-pill").forEach(p => {
+      const rxList = (p.dataset.rx || "").split(" ").filter(Boolean);
+      const hitRx = curRx === "all" || rxList.includes(curRx);
+      const hitSig = curSig === "all" || p.dataset.sig === curSig;
+      p.classList.toggle("is-dimmed", !(hitRx && hitSig));
+      p.classList.toggle("is-lit", curRx !== "all" && rxList.includes(curRx));
+    });
+    s1.querySelectorAll(".comp-link, .comp-badge").forEach(elx => {
+      const hit = curRx === "all" || elx.dataset.rx === curRx;
+      elx.classList.toggle("is-dimmed", !hit || curSig !== "all");
+      elx.classList.toggle("is-lit", curRx !== "all" && elx.dataset.rx === curRx);
+    });
+  }
+  document.querySelectorAll("#sig-filter-group .sig-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      curSig = btn.dataset.sig; curRx = "all";
+      document.querySelectorAll("#sig-filter-group .sig-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll('[data-rx]').forEach(b => { if (b.classList.contains("sb-btn")) b.classList.toggle("is-active", b.dataset.rx === "all"); });
+      updateC1();
+    });
+  });
+  document.querySelectorAll('.sb-btn[data-rx]').forEach(btn => {
+    btn.addEventListener("click", () => {
+      curRx = btn.dataset.rx; curSig = "all";
+      document.querySelectorAll('.sb-btn[data-rx]').forEach(b => b.classList.toggle("is-active", b === btn));
+      document.querySelectorAll("#sig-filter-group .sig-btn").forEach(b => b.classList.toggle("active", b.dataset.sig === "all"));
+      updateC1();
+    });
+  });
+
+  // =========================================================================
+  // VISUAL C2: FULL-WIDTH DEVELOPER ADOPTION (STACK OVERFLOW 2026)
+  // =========================================================================
+  const s2 = document.getElementById("vc2-svg");
+  const drawerC2 = [];
+
+  el("text", { x: 42, y: 30, "font-size": 12.6, "font-weight": 850, fill: "#0F172A" }, s2).textContent = "Stack Overflow 2026 Coding Agent Adoption (%)";
+  el("text", { x: 42, y: 48, "font-size": 10.8, "font-weight": 600, fill: "#64748B" }, s2).textContent = "Solid bar = 2026 SO share  ·  Hollow diamond (◇) = 2025 SO share* (directional only — denominators differ)";
+
+  // Legend pill top-right inside SVG
+  el("rect", { x: 1004, y: 18, width: 274, height: 30, rx: 15, fill: "#F8FAFC", stroke: "#E2E8F0" }, s2);
+  el("rect", { x: 1020, y: 28, width: 16, height: 10, rx: 3, fill: "#D96B43" }, s2);
+  el("text", { x: 1042, y: 37, "font-size": 10.5, "font-weight": 700, fill: "#334155" }, s2).textContent = "2026 Share";
+  el("polygon", { points: "1136,27 1142,33 1136,39 1130,33", fill: "#FFFFFF", stroke: "#0F172A", "stroke-width": 1.6 }, s2);
+  el("text", { x: 1148, y: 37, "font-size": 10.5, "font-weight": 700, fill: "#334155" }, s2).textContent = "2025 Share* (n=8,323)";
+
+  const SO = [
+    { name: "Claude Code", v26: 65.5, v25: 40.8, col: "#D96B43", note: "2025: 40.8%*  ·  #1 in 2026", what: "Surged to #1 coding agent in SO 2026 (65.5%), up from 40.8% in SO 2025 (n=8,323 AI agent users).", why: "Only player that started terminal-first before expanding to IDE/Web/PRs.", ev: "Stack Overflow 2025 & 2026 Developer Surveys [Measured · directional]." },
+    { name: "GitHub Copilot", v26: 58.7, v25: 67.9, col: "#4F46E5", note: "2025: 67.9%*  ·  15M+ devs (May '25)", what: "Incumbent leader at 67.9% in SO 2025, 58.7% in SO 2026 — massive installed base remains intact.", why: "Enterprise seat bundling & Fusion router (Oct '26) defend renewal footprint.", ev: "Stack Overflow 2025 & 2026 Developer Surveys [Measured · directional]." },
+    { name: "OpenAI Codex", v26: 29.5, v25: null, col: "#059669", note: "CLI Apr '25  ·  300 tok/s Ultrafast", what: "Reached 29.5% in SO 2026 after pivoting from May '25 Cloud preview back to local CLI/IDE.", why: "Paired with GPT-6 Astra Ultrafast (300 tok/s) to hold #2 revenue share.", ev: "Stack Overflow 2026 Survey [Measured]." },
+    { name: "Cursor", v26: 25.5, v25: null, col: "#D97706", note: "AI-Native IDE  ·  $60B SpaceX Acq", what: "25.5% SO 2026 coding agent share; acquired by SpaceX for $60B (Jun/Aug '26).", why: "Strongest AI-native IDE experience with Composer + Multiplayer Projects.", ev: "Stack Overflow 2026 Survey [Measured]." },
+    { name: "Google Antigravity", v26: 16.0, v25: null, col: "#2563EB", note: "Replaced Gemini CLI  ·  Free tier reset", what: "16.0% SO 2026 share after replacing the earlier free-tier Gemini CLI.", why: "Brand/tool reset weighed on momentum despite Google compute advantage.", ev: "Stack Overflow 2026 Survey [Measured]." }
+  ];
+  const bx0 = 216, barMaxW = 790;
+  [0, 10, 20, 30, 40, 50, 60, 70, 80].forEach(t => {
+    const x = bx0 + (t / 80) * barMaxW;
+    el("line", { x1: x, y1: 68, x2: x, y2: 300, stroke: t % 20 === 0 ? "#E2E8F0" : "#F1F5F9", "stroke-width": 1 }, s2);
+    el("text", { x, y: 316, "text-anchor": "middle", "font-size": 10.6, "font-weight": 600, fill: "#64748B" }, s2).textContent = `${t}%`;
+  });
+  SO.forEach((d, i) => {
+    const y = 78 + i * 44;
+    const g = el("g", { class: "c2-item", tabindex: 0, role: "button" }, s2);
+    el("text", { x: bx0 - 16, y: y + 19, "text-anchor": "end", "font-size": 13, "font-weight": 800, fill: "#1E293B" }, g).textContent = d.name;
+    el("rect", { x: bx0, y: y + 3, width: barMaxW, height: 24, rx: 6, fill: "#F8FAFC" }, g);
+    const w = (d.v26 / 80) * barMaxW;
+    el("rect", { x: bx0, y: y + 3, width: w, height: 24, rx: 6, fill: d.col }, g);
+    if (d.v25 !== null) {
+      const mx = bx0 + (d.v25 / 80) * barMaxW;
+      el("polygon", { points: `${mx},${y + 6} ${mx + 7.5},${y + 15} ${mx},${y + 24} ${mx - 7.5},${y + 15}`, fill: "#FFFFFF", stroke: "#0F172A", "stroke-width": 1.9 }, g);
+    }
+    const rightAnchor = Math.max(bx0 + w + 14, (d.v25 !== null && d.v25 > d.v26) ? bx0 + (d.v25 / 80) * barMaxW + 16 : bx0 + w + 14);
+    el("text", { x: rightAnchor, y: y + 20, "font-size": 13.4, "font-weight": 850, fill: d.col }, g).textContent = `${d.v26}%`;
+    el("text", { x: rightAnchor + 52, y: y + 19.5, "font-size": 10.8, "font-weight": 600, fill: "#64748B" }, g).textContent = d.note;
+
+    const idx = drawerC2.length;
+    drawerC2.push({ col: d.col, eyebrow: "Stack Overflow Survey", title: `${d.name} (${d.v26}%)`, date: "2025–2026", badges: [{ cls: "ca-b-teal", txt: "Measured" }], sections: [{ k: "Finding", v: d.what }, { k: "Strategic Takeaway", v: d.why }, { k: "Source & Caveat", v: d.ev, ev: true }] });
+    g.addEventListener("mouseenter", ev => showTip(ev, "SO 2026 Survey", `${d.name} — ${d.v26}%`, d.what));
+    g.addEventListener("mousemove", ev => moveTip(ev.clientX, ev.clientY));
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("click", () => openDrawer(drawerC2, idx, g));
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openDrawer(drawerC2, idx, g); } });
+  });
+
+  // Full-width JetBrains cross-check strip inside Visual C2
+  el("rect", { x: 42, y: 332, width: 1236, height: 42, rx: 9, fill: "#FFFBEB", stroke: "#FDE68A", "stroke-width": 1.2 }, s2);
+  el("text", { x: 60, y: 357, "font-size": 11.2, "font-weight": 800, fill: "#B45309" }, s2).textContent = "SECONDARY CROSS-CHECK · JETBRAINS SURVEY (MAY–JUL 2026, AGGREGATOR) [LOW CONF]:";
+  el("text", { x: 632, y: 357, "font-size": 12.2, "font-weight": 800, fill: "#1E293B" }, s2).textContent = "Used at work — Claude Code 39%   vs.   GitHub Copilot 21%   (1.86× lead at work)";
+
+  // =========================================================================
+  // VISUAL C3: FULL-WIDTH MENLO CODING SPEND SHARE & $24B / $34B DUOPOLY
+  // =========================================================================
+  const s3 = document.getElementById("vc3-svg");
+  const drawerC3 = [];
+
+  el("text", { x: 42, y: 30, "font-size": 12.6, "font-weight": 850, fill: "#0F172A" }, s3).textContent = "A. Enterprise Coding AI Spend Share — 2025 ($4.0B Total Market)";
+  el("text", { x: 42, y: 48, "font-size": 10.8, "font-weight": 600, fill: "#64748B" }, s3).textContent = "Anthropic gained +12 percentage points in H2 2025 while OpenAI held flat at 21%";
+
+  const mx0 = 248, fullBarW = 1030;
+  const shareRows = [
+    { lbl: "Mid-2025 Share", anth: 42, oai: 21, y: 74, sub: "42% vs. 21%" },
+    { lbl: "End-2025 Share", anth: 54, oai: 21, y: 132, sub: "+12 pts in H2 '25" }
+  ];
+  shareRows.forEach(sr => {
+    const g = el("g", { class: "c3-item", tabindex: 0, role: "button" }, s3);
+    el("text", { x: mx0 - 16, y: sr.y + 20, "text-anchor": "end", "font-size": 13, "font-weight": 800, fill: "#1E293B" }, g).textContent = sr.lbl;
+    el("text", { x: mx0 - 16, y: sr.y + 34, "text-anchor": "end", "font-size": 10.4, "font-weight": 600, fill: "#64748B" }, g).textContent = sr.sub;
+    const aw = (sr.anth / 100) * fullBarW;
+    const ow = (sr.oai / 100) * fullBarW;
+    const restPct = 100 - sr.anth - sr.oai;
+    el("rect", { x: mx0, y: sr.y + 2, width: fullBarW, height: 38, rx: 8, fill: "#E2E8F0" }, g);
+    el("rect", { x: mx0, y: sr.y + 2, width: aw, height: 38, rx: 8, fill: "#D96B43" }, g);
+    el("text", { x: mx0 + aw / 2, y: sr.y + 26, "text-anchor": "middle", "font-size": 13.4, "font-weight": 850, fill: "#FFFFFF" }, g).textContent = `Anthropic  ${sr.anth}%`;
+    el("rect", { x: mx0 + aw + 4, y: sr.y + 2, width: ow - 4, height: 38, rx: 8, fill: "#059669" }, g);
+    el("text", { x: mx0 + aw + 2 + ow / 2, y: sr.y + 26, "text-anchor": "middle", "font-size": 13, "font-weight": 850, fill: "#FFFFFF" }, g).textContent = `OpenAI  ${sr.oai}%`;
+    el("text", { x: mx0 + aw + ow + (fullBarW - aw - ow) / 2, y: sr.y + 26, "text-anchor": "middle", "font-size": 12.2, "font-weight": 800, fill: "#334155" }, g).textContent = `All Others  ${restPct}%`;
+
+    const idx = drawerC3.length;
+    drawerC3.push({ col: "#D96B43", eyebrow: "Menlo Ventures 2025", title: `${sr.lbl} ($4.0B Market)`, date: "2025", badges: [{ cls: "ca-b-teal", txt: "Measured" }], sections: [{ k: "Share Breakdown", v: `Anthropic ${sr.anth}% · OpenAI ${sr.oai}% · Other ${restPct}% of $4.0B enterprise coding AI spend.` }, { k: "Strategic Shift", v: "Anthropic expanded its coding share by +12 percentage points between Mid-2025 and End-2025 while OpenAI stayed flat at 21%." }, { k: "Source", v: "Menlo Ventures Enterprise AI Report (2025) [Measured].", ev: true }] });
+    g.addEventListener("mouseenter", ev => showTip(ev, "Menlo Ventures 2025", sr.lbl, `Anthropic ${sr.anth}% vs. OpenAI ${sr.oai}% vs. Other ${restPct}%`));
+    g.addEventListener("mousemove", ev => moveTip(ev.clientX, ev.clientY));
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("click", () => openDrawer(drawerC3, idx, g));
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openDrawer(drawerC3, idx, g); } });
+  });
+
+  // Divider between 2025 share and 2026 market scale
+  el("line", { x1: 42, y1: 204, x2: 1278, y2: 204, stroke: "#E5E2DC", "stroke-width": 1.3 }, s3);
+
+  // Lower half: 2026 $34.0B total market (8.5× expansion!)
+  el("text", { x: 42, y: 236, "font-size": 12.6, "font-weight": 850, fill: "#0F172A" }, s3).textContent = "B. 2026 Total Coding Market: $34.0B (8.5× Expansion vs. $4.0B in 2025)";
+  el("text", { x: 42, y: 254, "font-size": 10.8, "font-weight": 600, fill: "#64748B" }, s3).textContent = "Extreme duopoly concentration: Claude Code + OpenAI Codex captured $24.0B (70.6%) of the entire market";
+
+  const mg = el("g", { class: "c3-item", tabindex: 0, role: "button" }, s3);
+  const dupW = (24 / 34) * fullBarW;
+  el("text", { x: mx0 - 16, y: 298, "text-anchor": "end", "font-size": 13, "font-weight": 800, fill: "#1E293B" }, mg).textContent = "2026 Market";
+  el("text", { x: mx0 - 16, y: 314, "text-anchor": "end", "font-size": 10.4, "font-weight": 700, fill: "#D96B43" }, mg).textContent = "$34.0B total";
+  el("rect", { x: mx0, y: 274, width: fullBarW, height: 58, rx: 10, fill: "#E2E8F0" }, mg);
+  el("rect", { x: mx0, y: 274, width: dupW, height: 58, rx: 10, fill: "#1E293B" }, mg);
+  // Subtle illustrative two-tone split hint (not claimed as exact split)
+  el("rect", { x: mx0, y: 274, width: dupW * 0.56, height: 58, rx: 10, fill: "#D96B43" }, mg);
+  el("text", { x: mx0 + dupW / 2, y: 300, "text-anchor": "middle", "font-size": 15, "font-weight": 850, fill: "#FFFFFF" }, mg).textContent = "Claude Code + OpenAI Codex  =  $24.0B  (70.6%)";
+  el("text", { x: mx0 + dupW / 2, y: 319, "text-anchor": "middle", "font-size": 10.9, "font-weight": 700, fill: "#FDE68A" }, mg).textContent = "Combined duopoly figure — exact Anthropic vs. OpenAI split not published (tint is illustrative only)";
+  el("text", { x: mx0 + dupW + (fullBarW - dupW) / 2, y: 300, "text-anchor": "middle", "font-size": 13.4, "font-weight": 850, fill: "#334155" }, mg).textContent = "All Others: $10.0B";
+  el("text", { x: mx0 + dupW + (fullBarW - dupW) / 2, y: 318, "text-anchor": "middle", "font-size": 10.4, "font-weight": 600, fill: "#64748B" }, mg).textContent = "Copilot, Cursor, Google (29.4%)";
+
+  const mIdx = drawerC3.length;
+  drawerC3.push({ col: "#1E293B", eyebrow: "Menlo Ventures 2026", title: "$24.0B of $34.0B Coding Market", date: "2026", badges: [{ cls: "ca-b-teal", txt: "Measured" }], sections: [{ k: "Extreme Concentration", v: "Menlo estimates Claude Code + OpenAI Codex combined generated $24.0B of the $34.0B coding market in 2026 — leaving $10.0B for Copilot, Cursor, Google, and all others." }, { k: "Caveat", v: "Exact Anthropic vs. OpenAI split within the $24.0B is not disaggregated in Menlo's figure (bar tint is illustrative only)." }, { k: "Source", v: "Menlo Ventures 2026 Report [Measured].", ev: true }] });
+  mg.addEventListener("mouseenter", ev => showTip(ev, "Menlo Ventures 2026", "$24.0B / $34.0B Duopoly", "Claude Code + OpenAI Codex captured 70.6% of the $34B coding market."));
+  mg.addEventListener("mousemove", ev => moveTip(ev.clientX, ev.clientY));
+  mg.addEventListener("mouseleave", hideTip);
+  mg.addEventListener("click", () => openDrawer(drawerC3, mIdx, mg));
+  mg.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openDrawer(drawerC3, mIdx, mg); } });
+
+  // Scale reference strip at bottom of C3
+  el("rect", { x: mx0, y: 348, width: (4 / 34) * fullBarW, height: 14, rx: 4, fill: "#94A3B8" }, s3);
+  el("text", { x: mx0 + (4 / 34) * fullBarW + 10, y: 359, "font-size": 10.6, "font-weight": 700, fill: "#475569" }, s3).textContent = "2025 enterprise coding AI spend ($4.0B) drawn to the exact same horizontal scale — 8.5× smaller than 2026's $34.0B market";
+
+  // =========================================================================
+  // VISUAL C4: CONVERGENCE & REVERSALS MAP
+  // =========================================================================
+  const s4 = document.getElementById("vc4-svg");
+  const d4 = el("defs", {}, s4);
+  [["t-coral", "#D96B43"], ["t-indigo", "#4F46E5"], ["t-amber", "#D97706"], ["t-emerald", "#059669"], ["t-blue", "#2563EB"]].forEach(([id, c]) => {
+    const mk = el("marker", { id, markerWidth: 9, markerHeight: 9, refX: 7, refY: 4.5, orient: "auto" }, d4);
+    el("path", { d: "M0,1 L8,4.5 L0,8 Z", fill: c }, mk);
+  });
+
+  // Grid & axes
+  const p4L = 92, p4R = 1272, p4T = 36, p4B = 446;
+  el("rect", { x: p4L, y: p4T, width: p4R - p4L, height: p4B - p4T, rx: 10, fill: "#FAFAF9", stroke: "#E5E2DC" }, s4);
+  el("line", { x1: (p4L + p4R) / 2, y1: p4T, x2: (p4L + p4R) / 2, y2: p4B, stroke: "#CBD5E1", "stroke-dasharray": "4,5" }, s4);
+  el("line", { x1: p4L, y1: (p4T + p4B) / 2, x2: p4R, y2: (p4T + p4B) / 2, stroke: "#CBD5E1", "stroke-dasharray": "4,5" }, s4);
+
+  // 2026 Convergence Zone
+  el("rect", { x: 805, y: 46, width: 444, height: 210, rx: 14, fill: "#FFF7F3", stroke: "#D96B43", "stroke-width": 1.6, "stroke-dasharray": "7,5" }, s4);
+  el("text", { x: 1027, y: 69, "text-anchor": "middle", "font-size": 11.4, "font-weight": 850, "letter-spacing": "0.06em", fill: "#B54720" }, s4).textContent = "2026 CONVERGENCE ZONE";
+  el("text", { x: 1027, y: 85, "text-anchor": "middle", "font-size": 10.5, "font-weight": 600, fill: "#7C2D12" }, s4).textContent = "Delegated Multi-Surface Agent Fleets (CLI + IDE + Web + PRs)";
+
+  // Axis labels
+  el("text", { x: p4L, y: p4B + 26, "font-size": 11.6, "font-weight": 700, fill: "#475569" }, s4).textContent = "← Single Surface (Terminal or IDE)";
+  el("text", { x: (p4L + p4R) / 2, y: p4B + 44, "text-anchor": "middle", "font-size": 12.6, "font-weight": 800, fill: "#0F172A" }, s4).textContent = "Surface Breadth";
+  el("text", { x: p4R, y: p4B + 26, "text-anchor": "end", "font-size": 11.6, "font-weight": 700, fill: "#475569" }, s4).textContent = "Multi-Surface (CLI + IDE + Web + PRs) →";
+  el("text", { x: 34, y: (p4T + p4B) / 2, "text-anchor": "middle", "font-size": 12.4, "font-weight": 800, fill: "#0F172A", transform: `rotate(-90 34 ${(p4T + p4B) / 2})` }, s4).textContent = "Autonomy: Pair Coding → Delegated Fleet ↑";
+
+  const TRAJS = [
+    {
+      id: "cc", group: "cc", col: "#D96B43", mk: "t-coral",
+      d: "M196,192 C480,152 840,126 1170,126",
+      sx: 196, sy: 192, slbl: "Feb '25 CLI", sdx: 0, sdy: 22,
+      ex: 1170, ey: 126, elbl: "Claude Code → Ship", edx: -16, edy: -14, eanc: "end",
+      title: "Claude Code → Claude Ship (Terminal Wedge → Fleet)", date: "Feb 2025 – Nov 2026",
+      what: "Started high-autonomy in a bare terminal (Feb '25) → layered VS Code/JetBrains, Web sandbox (−84%), 16-agent workflows, and Claude Ship PR Governance (Nov '26).",
+      why: "Highest-autonomy starting point meant rivals spent 2025–26 climbing up to match Anthropic's loop.",
+      ev: "Anthropic launch chronology [Observed]."
+    },
+    {
+      id: "curs", group: "consol", col: "#D97706", mk: "t-amber",
+      d: "M318,320 C560,250 830,175 1072,158",
+      sx: 318, sy: 320, slbl: "Feb '25 AI IDE", sdx: 0, sdy: 22,
+      ex: 1072, ey: 158, elbl: "Cursor ($60B SpaceX)", edx: -10, edy: -13, eanc: "end",
+      title: "Cursor (AI IDE → SpaceX $60B Multi-Agent Platform)", date: "2023 – Nov 2026",
+      what: "Scaled from AI-native IDE fork (>$500M ARR May '25) to Composer model (Oct '25), $60B SpaceX acquisition (Jun/Aug '26), Agent SDK & Multiplayer Projects (Sep–Nov '26).",
+      why: "Moved fast from editor pair-programming into cloud agents and security/rollout bots.",
+      ev: "Cursor changelog & Reuters [Observed]."
+    },
+    {
+      id: "ghcp", group: "consol", col: "#4F46E5", mk: "t-indigo",
+      d: "M446,396 C660,310 890,235 1138,204",
+      sx: 446, sy: 396, slbl: "Feb '25 IDE Preview", sdx: 0, sdy: 22,
+      ex: 1138, ey: 204, elbl: "Copilot Projects + Fusion", edx: 0, edy: 23, eanc: "middle",
+      title: "GitHub Copilot (Autocomplete → Enterprise Fleet + Fusion)", date: "Feb 2025 – Oct 2026",
+      what: "Started at lower-autonomy IDE preview (15M devs May '25) → added Copilot Coding Agent (May '25) → Projects, Agent Host Protocol & Fusion router bundled in GH Enterprise (Oct '26).",
+      why: "Enterprise distribution lets GitHub converge from below at $0 incremental seat cost.",
+      ev: "GitHub Universe Oct 28, 2026 [Observed]."
+    },
+    {
+      id: "codex", group: "codex", col: "#059669", mk: "t-emerald",
+      d: "M742,272 C765,248 845,212 1002,212",
+      sx: 742, sy: 272, slbl: "May '25 Cloud (Pivoted!)", sdx: -6, sdy: 22,
+      ex: 1002, ey: 212, elbl: "Codex Local + 300 tok/s", edx: -10, edy: -13, eanc: "end",
+      title: "OpenAI Codex (Cloud → Local CLI/IDE Reversal)", date: "Apr 2025 – Nov 2026",
+      what: "Launched CLI (Apr '25) then Cloud preview (May '25). Cloud lacked PMF by summer '25 (`Every`), forcing a pivot back to local CLI/IDE before shipping GPT-6 Ultrafast (300 tok/s, 8× faster).",
+      why: "Classic reversal proving developers demand local ergonomics + blazing latency before pure cloud delegation.",
+      ev: "OpenAI & Every summer '25 analysis [Observed]."
+    },
+    {
+      id: "goog", group: "google", col: "#2563EB", mk: "t-blue",
+      d: "M220,336 C440,295 690,260 882,232",
+      sx: 220, sy: 336, slbl: "Jun '25 Gemini CLI", sdx: 0, sdy: 22,
+      ex: 882, ey: 232, elbl: "Antigravity CLI (16%)", edx: -8, edy: -15, eanc: "end",
+      title: "Google (Gemini CLI Retired → Antigravity CLI)", date: "Jun 2025 – Late 2026",
+      what: "Entered with free open-source Gemini CLI (1,000 req/day, +4.0 mo after CC) and Jul '25 Windsurf $2.4B licensing deal, then retired Gemini CLI in favor of Antigravity CLI (16.0% SO '26).",
+      why: "Tool/brand reset slowed momentum even as Google entered the convergence zone.",
+      ev: "Google blog & Stack Overflow 2026 [Observed / Measured]."
+    }
+  ];
+
+  const drawerC4 = TRAJS.map(t => ({
+    col: t.col, eyebrow: "Convergence Trajectory", title: t.title, date: t.date,
+    badges: [{ cls: "ca-b-coral", txt: "Pivot / Trajectory" }],
+    sections: [{ k: "Origin → Late 2026 Path", v: t.what }, { k: "Strategic Implication", v: t.why }, { k: "Source", v: t.ev, ev: true }]
+  }));
+
+  TRAJS.forEach((t, idx) => {
+    const g = el("g", { class: "c4-traj", tabindex: 0, role: "button", "data-c4": t.group }, s4);
+    el("path", { d: t.d, fill: "none", stroke: t.col, "stroke-width": 3, "marker-end": `url(#${t.mk})` }, g);
+    el("circle", { cx: t.sx, cy: t.sy, r: 7, fill: "#FFFFFF", stroke: t.col, "stroke-width": 2.6 }, g);
+    el("text", { x: t.sx + t.sdx, y: t.sy + t.sdy, "text-anchor": "middle", "font-size": 10.4, "font-weight": 700, fill: "#475569" }, g).textContent = t.slbl;
+    el("circle", { cx: t.ex, cy: t.ey, r: 7.5, fill: t.col, stroke: "#FFFFFF", "stroke-width": 2 }, g);
+    el("text", { x: t.ex + t.edx, y: t.ey + t.edy, "text-anchor": t.eanc, "font-size": 11.4, "font-weight": 850, fill: t.col }, g).textContent = t.elbl;
+
+    g.addEventListener("mouseenter", ev => showTip(ev, t.date, t.title, t.what));
+    g.addEventListener("mousemove", ev => moveTip(ev.clientX, ev.clientY));
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("click", () => openDrawer(drawerC4, idx, g));
+  });
+
+  document.querySelectorAll('.sb-btn[data-c4]').forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.c4;
+      document.querySelectorAll('.sb-btn[data-c4]').forEach(b => b.classList.toggle("is-active", b === btn));
+      s4.querySelectorAll(".c4-traj").forEach(elx => {
+        const hit = k === "all" || elx.dataset.c4 === k;
+        elx.classList.toggle("is-dimmed", !hit);
+        elx.classList.toggle("is-lit", k !== "all" && hit);
+      });
+    });
+  });
+
+  // =========================================================================
+  // VISUAL C5: 2×2 STRATEGIC POSITIONING & COMPETITIVE FORCE MAP (NO TABLE!)
+  // =========================================================================
+  const s5 = document.getElementById("vc5-svg");
+  const d5 = el("defs", {}, s5);
+  [["f-indigo", "#4F46E5"], ["f-amber", "#D97706"], ["f-coral", "#D96B43"]].forEach(([id, c]) => {
+    const mk = el("marker", { id, markerWidth: 9, markerHeight: 9, refX: 7, refY: 4.5, orient: "auto" }, d5);
+    el("path", { d: "M0,1 L8,4.5 L0,8 Z", fill: c }, mk);
+  });
+
+  const qL = 88, qR = 1272, qT = 40, qB = 492, qMX = (qL + qR) / 2, qMY = (qT + qB) / 2;
+  // 4 Quadrant fills
+  el("rect", { x: qL, y: qT, width: qMX - qL, height: qMY - qT, fill: "#FFF9F6", stroke: "#E5E2DC" }, s5);
+  el("rect", { x: qMX, y: qT, width: qR - qMX, height: qMY - qT, fill: "#F7F7FF", stroke: "#E5E2DC" }, s5);
+  el("rect", { x: qL, y: qMY, width: qMX - qL, height: qB - qMY, fill: "#F8FAFC", stroke: "#E5E2DC" }, s5);
+  el("rect", { x: qMX, y: qMY, width: qR - qMX, height: qB - qMY, fill: "#F4F8FF", stroke: "#E5E2DC" }, s5);
+
+  // Quadrant titles
+  el("text", { x: qL + 16, y: qT + 24, "font-size": 10.6, "font-weight": 850, "letter-spacing": "0.06em", fill: "#B54720" }, s5).textContent = "HIGH-AUTONOMY TERMINAL & SDLC LEADER";
+  el("text", { x: qR - 16, y: qT + 24, "text-anchor": "end", "font-size": 10.6, "font-weight": 850, "letter-spacing": "0.06em", fill: "#4338CA" }, s5).textContent = "BUNDLED ENTERPRISE & FLEET PLATFORM";
+  el("text", { x: qL + 16, y: qB - 14, "font-size": 10.6, "font-weight": 850, "letter-spacing": "0.06em", fill: "#64748B" }, s5).textContent = "FAST-FOLLOWER / OPEN-SOURCE WEDGE";
+  el("text", { x: qR - 16, y: qB - 14, "text-anchor": "end", "font-size": 10.6, "font-weight": 850, "letter-spacing": "0.06em", fill: "#475569" }, s5).textContent = "INCUMBENT SEAT DISTRIBUTION";
+
+  // Center axes
+  el("line", { x1: qMX, y1: qT, x2: qMX, y2: qB, stroke: "#94A3B8", "stroke-width": 1.4, "stroke-dasharray": "5,5" }, s5);
+  el("line", { x1: qL, y1: qMY, x2: qR, y2: qMY, stroke: "#94A3B8", "stroke-width": 1.4, "stroke-dasharray": "5,5" }, s5);
+  el("text", { x: qL, y: qB + 26, "font-size": 11.4, "font-weight": 700, fill: "#475569" }, s5).textContent = "← Bottom-Up Developer Pull";
+  el("text", { x: qMX, y: qB + 46, "text-anchor": "middle", "font-size": 12.6, "font-weight": 800, fill: "#0F172A" }, s5).textContent = "Developer Distribution & Enterprise Seat Lock-In →";
+  el("text", { x: qR, y: qB + 26, "text-anchor": "end", "font-size": 11.4, "font-weight": 700, fill: "#475569" }, s5).textContent = "Bundled Enterprise / IDE Control →";
+  el("text", { x: 34, y: qMY, "text-anchor": "middle", "font-size": 12.4, "font-weight": 800, fill: "#0F172A", transform: `rotate(-90 34 ${qMY})` }, s5).textContent = "Autonomous Agent Loop & SDLC Depth ↑";
+
+  // 3 Competitive Force Arrows
+  const forcesG = el("g", {}, s5);
+  const f1 = el("g", { class: "c5-force", "data-force": "bundle" }, forcesG);
+  el("path", { d: "M992,162 C820,118 680,118 525,148", fill: "none", stroke: "#4F46E5", "stroke-width": 2.4, "stroke-dasharray": "7,5", opacity: 0.78, "marker-end": "url(#f-indigo)" }, f1);
+  el("rect", { x: 666, y: 102, width: 202, height: 22, rx: 11, fill: "#EEF2FF", stroke: "#4F46E5", "stroke-width": 1.2 }, f1);
+  el("text", { x: 767, y: 117, "text-anchor": "middle", "font-size": 9.8, "font-weight": 800, fill: "#3730A3" }, f1).textContent = "① Bundling & 50% Router Squeeze";
+
+  const f2 = el("g", { class: "c5-force", "data-force": "speed" }, forcesG);
+  el("path", { d: "M826,282 C700,256 600,224 495,180", fill: "none", stroke: "#D97706", "stroke-width": 2.4, "stroke-dasharray": "6,5", opacity: 0.78, "marker-end": "url(#f-amber)" }, f2);
+  el("rect", { x: 568, y: 224, width: 214, height: 22, rx: 11, fill: "#FFFBEB", stroke: "#D97706", "stroke-width": 1.2 }, f2);
+  el("text", { x: 675, y: 239, "text-anchor": "middle", "font-size": 9.8, "font-weight": 800, fill: "#B45309" }, f2).textContent = "② 300 tok/s & IDE Multi-Agent Push";
+
+  const f3 = el("g", { class: "c5-force", "data-force": "flywheel" }, forcesG);
+  el("path", { d: "M420,254 C390,222 396,196 426,174", fill: "none", stroke: "#D96B43", "stroke-width": 2.6, opacity: 0.85, "marker-end": "url(#f-coral)" }, f3);
+  el("rect", { x: 188, y: 222, width: 198, height: 22, rx: 11, fill: "#FFF7F3", stroke: "#D96B43", "stroke-width": 1.3 }, f3);
+  el("text", { x: 287, y: 237, "text-anchor": "middle", "font-size": 9.8, "font-weight": 800, fill: "#9A3412" }, f3).textContent = "③ Model → Bun → Ship Flywheel";
+
+  // 5 Ecosystem Bubbles + Non-Overlapping Spec Cards
+  const ECOS = [
+    {
+      id: "anth", name: "Claude Code & Ship", col: "#D96B43", bx: 452, by: 146, r: 30,
+      cx: 130, cy: 96, cw: 274, l1: "65.5% SO '26 (#1) · >$2.5B ARR", l2: "Terminal → Web/IDE → Ship PR Governance",
+      forces: ["bundle", "speed", "flywheel"],
+      badge: "ca-b-coral", badgeTxt: "Leader · Terminal Wedge",
+      s1: "Terminal CLI (Feb 24, '25) — skipped IDE rebuild to feel the raw model (50% internal Day 5).",
+      s2: "Multi-surface: CLI + native VS Code/JetBrains + Web sandbox (−84% prompts) + Bun runtime + Claude Ship (Code Review, PR Steward, Approvals).",
+      s3: "Pro $20 → Max $100/$200 → Team/Ent Premium seats + Compliance API (>50% enterprise revenue Feb '26).",
+      s4: ">$2.5B ARR Feb '26 [Measured] (Sacra ~$8B May '26 [Low Conf]); 65.5% SO '26; 54% Menlo coding share (End-'25).",
+      s5: "Primary risks: GitHub Enterprise bundling + Fusion router cost compression, Cursor's $60B IDE backing, and post-coding PR review bottlenecks."
+    },
+    {
+      id: "ghcp", name: "GitHub Copilot", col: "#4F46E5", bx: 1030, by: 174, r: 27,
+      cx: 954, cy: 84, cw: 282, l1: "58.7% SO '26 · 15M+ Devs (May '25)", l2: "Projects + Fusion (50% cost) + Ent Bundle",
+      forces: ["bundle"],
+      badge: "ca-b-slate", badgeTxt: "Incumbent · Microsoft",
+      s1: "IDE autocomplete incumbent (2021–24, $300M run-rate '24). Shipped VS Code Agent Mode same day as CC (Feb 24, '25).",
+      s2: "Copilot Projects (multi-repo cloud fleets) + Agent Host Protocol + Copilot Fusion router (within 2 pts of Opus 5.5 Max at 50% cost / 40% less time).",
+      s3: "Bundled into GitHub Enterprise at $0 incremental seat fee — massive CFO procurement advantage.",
+      s4: "58.7% SO '26 (#2); 15M+ developers (May '25); JetBrains aggregator 21% at work [Low Conf].",
+      s5: "Biggest threat to Anthropic: owns the repo host, enterprise seats, AND routing layer — commoditizing standalone model margin."
+    },
+    {
+      id: "curs", name: "Cursor (SpaceX)", col: "#D97706", bx: 856, by: 292, r: 24,
+      cx: 912, cy: 266, cw: 290, l1: "25.5% SO '26 · $60B SpaceX Acq", l2: "Composer + Agent SDK + Multiplayer",
+      forces: ["speed"],
+      badge: "ca-b-amber", badgeTxt: "AI-Native IDE · $60B Exit",
+      s1: "VS Code fork (Mar '23) — scaled >$100M Jan '25 → >$500M ARR May '25 ($9.9B valuation Jun '25).",
+      s2: "Cursor 2.0 + proprietary Composer model (Oct '25); Sep–Nov '26 wave: cloud agents, Projects, Rollouts/Security bots, Agent SDK, Multiplayer Projects.",
+      s3: "Subscription + team seats; SpaceX acquisition ($60B Jun/Aug '26) removed capital constraints.",
+      s4: "25.5% SO '26; >$500M ARR May '25 [Measured].",
+      s5: "Threatens developer loyalty by combining multiplayer IDE UX with its own model stack and massive balance-sheet backing."
+    },
+    {
+      id: "codex", name: "OpenAI Codex", col: "#059669", bx: 500, by: 312, r: 24,
+      cx: 130, cy: 306, cw: 292, l1: "29.5% SO '26 · Shared $24B Duopoly", l2: "Cloud → Local Pivot · 300 tok/s Ultrafast",
+      forces: ["speed"],
+      badge: "ca-b-teal", badgeTxt: "Fastest Rival · Duopoly",
+      s1: "Apache 2.0 CLI (Apr 16, '25, +1.7 mo after CC), then Cloud preview (May 16, '25) — lacked PMF by summer '25 and pivoted back to local CLI/IDE.",
+      s2: "GPT-6 Astra Ultrafast (300 tok/s, 8× faster, Sep 29, '26) and GPT-6.2 Astra/Sol (Nov 17, '26).",
+      s3: "ChatGPT Pro ($200) + Enterprise bundles + OpenAI API platform distribution.",
+      s4: "29.5% SO '26 (#3); 21% Menlo coding share (2025); shares $24.0B / $34.0B 2026 coding market with Claude Code.",
+      s5: "Closest direct revenue peer; differentiates on raw interactive token speed (300 tok/s)."
+    },
+    {
+      id: "goog", name: "Google Antigravity", col: "#2563EB", bx: 356, by: 416, r: 19,
+      cx: 418, cy: 394, cw: 286, l1: "16.0% SO '26 · Free Tier Reset", l2: "Replaced Gemini CLI · Windsurf $2.4B",
+      forces: ["flywheel"],
+      badge: "ca-b-slate", badgeTxt: "Compute Reset · Google",
+      s1: "Apache 2.0 Gemini CLI (Jun 25, '25, +4.0 mo after CC) with aggressive free tier (60 req/min, 1,000/day). Windsurf $2.4B licensing deal (Jul '25).",
+      s2: "Retired Gemini CLI and replaced it with Antigravity CLI in 2026.",
+      s3: "Generous free quota + Workspace / GCP enterprise rails.",
+      s4: "16.0% SO '26 coding-agent share (#5).",
+      s5: "Lower immediate threat than Copilot/Codex due to tool/brand churn, though free compute remains a persistent price floor."
+    }
+  ];
+
+  const drawerC5 = ECOS.map(e => ({
+    col: e.col, eyebrow: "2026 Ecosystem Profile", title: e.name, date: "Late 2026 Standing",
+    badges: [{ cls: e.badge, txt: e.badgeTxt }],
+    sections: [
+      { k: "1. Starting Surface & Pivot", v: e.s1 },
+      { k: "2. Late-2026 Architecture", v: e.s2 },
+      { k: "3. Monetization & Distribution", v: e.s3 },
+      { k: "4. Verified Scale", v: e.s4 },
+      { k: "5. Strategic Threat / Risk vs. Anthropic", v: e.s5, ev: true }
+    ]
+  }));
+
+  ECOS.forEach((e, idx) => {
+    const g = el("g", { class: "c5-node", tabindex: 0, role: "button", "data-forces": e.forces.join(" ") }, s5);
+    // Connector line from card to bubble
+    const cxEdge = e.cx < e.bx ? e.cx + e.cw : e.cx;
+    el("line", { x1: cxEdge, y1: e.cy + 26, x2: e.bx, y2: e.by, stroke: e.col, "stroke-width": 1.2, opacity: 0.45, "stroke-dasharray": "3,3" }, g);
+    // Bubble
+    el("circle", { cx: e.bx, cy: e.by, r: e.r + 7, fill: e.col, opacity: 0.14 }, g);
+    el("circle", { cx: e.bx, cy: e.by, r: e.r, fill: e.col, stroke: "#FFFFFF", "stroke-width": 2.6, class: "c5-bubble" }, g);
+    el("text", { x: e.bx, y: e.by + 4.5, "text-anchor": "middle", "font-size": 10.6, "font-weight": 850, fill: "#FFFFFF" }, g).textContent = e.id === "anth" ? "CC" : (e.id === "ghcp" ? "GH" : (e.id === "curs" ? "CU" : (e.id === "codex" ? "CX" : "AG")));
+    // Spec Callout Card
+    el("rect", { x: e.cx, y: e.cy, width: e.cw, height: 54, rx: 9, fill: "#FFFFFF", stroke: e.col, "stroke-width": 1.5, class: "c5-card" }, g);
+    el("text", { x: e.cx + 12, y: e.cy + 18, "font-size": 12.2, "font-weight": 850, fill: "#0F172A" }, g).textContent = e.name;
+    el("text", { x: e.cx + 12, y: e.cy + 34, "font-size": 10.4, "font-weight": 700, fill: e.col }, g).textContent = e.l1;
+    el("text", { x: e.cx + 12, y: e.cy + 47, "font-size": 9.8, "font-weight": 600, fill: "#64748B" }, g).textContent = e.l2;
+
+    g.addEventListener("mouseenter", ev => showTip(ev, e.badgeTxt, e.name, e.s4));
+    g.addEventListener("mousemove", ev => moveTip(ev.clientX, ev.clientY));
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("click", () => openDrawer(drawerC5, idx, g));
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openDrawer(drawerC5, idx, g); } });
+  });
+
+  document.querySelectorAll('.sb-btn[data-force]').forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.force;
+      document.querySelectorAll('.sb-btn[data-force]').forEach(b => b.classList.toggle("is-active", b === btn));
+      s5.querySelectorAll(".c5-node").forEach(n => {
+        const hit = f === "all" || (n.dataset.forces || "").split(" ").includes(f);
+        n.classList.toggle("is-dimmed", !hit);
+        n.classList.toggle("is-lit", f !== "all" && hit);
+      });
+      s5.querySelectorAll(".c5-force").forEach(elx => {
+        const hit = f === "all" || elx.dataset.force === f;
+        elx.classList.toggle("is-dimmed", !hit);
+        elx.classList.toggle("is-lit", f !== "all" && hit);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02B · Model Cadence &amp; Pricing · Foundation Models + Product Line 02</title>
+<meta name="description" content="Two full-width interactive visuals exploring Anthropic's 31 foundation model releases (2.6× cadence acceleration, 2023–2026) and log-scale API input pricing trajectories (80× spread driving Auto Model Router).">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D96B43'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF'%3E2B%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-2: #f8f9fa;
+    --ink: #202124;
+    --muted: #5f6368;
+    --faint: #80868b;
+    --line: #dadce0;
+    --accent: #1a73e8;
+    --accent-hover: #174ea6;
+    --g-blue: #4285f4;
+    --g-red: #ea4335;
+    --g-yellow: #fbbc05;
+    --g-green: #34a853;
+    --coral: #D96B43;
+    --coral-dark: #B54720;
+    --coral-bg: #FFF7F3;
+    --coral-border: #F3C4B0;
+    --teal: #0F766E;
+    --teal-bg: #F0FDF9;
+    --teal-border: #99F6E4;
+    --purple: #7C3AED;
+    --blue: #2563EB;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; max-width: 100%; overflow-x: clip;
+    background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+  .wrap-full { max-width: 1480px; margin: 0 auto; padding: 24px 22px 72px; }
+
+  header.site {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    margin-bottom: 24px; padding-bottom: 14px; position: relative;
+  }
+  header.site::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: linear-gradient(to right, var(--g-blue) 0 25%, var(--g-red) 25% 50%, var(--g-yellow) 50% 75%, var(--g-green) 75% 100%);
+  }
+  .wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .g-mark { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .g-mark i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+  .g-mark i:nth-child(1) { background: var(--g-blue); }
+  .g-mark i:nth-child(2) { background: var(--g-red); }
+  .g-mark i:nth-child(3) { background: var(--g-yellow); }
+  .g-mark i:nth-child(4) { background: var(--g-green); }
+  .site-meta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
+  .site-meta-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .site-meta-links a:hover { color: var(--ink); }
+
+  .cs-anthropic { color: #0f172a; min-width: 0; max-width: 100%; }
+  .cs-nav-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cs-crumb-row { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+  .cs-back { font-size: 13px; font-weight: 600; color: #64748b; text-decoration: none; }
+  .cs-back:hover { color: #0f172a; }
+  .cs-crumb-sep { color: #cbd5e1; font-size: 12px; }
+  .cs-crumb-label { font-size: 13px; font-weight: 700; color: #0f172a; }
+  .cs-status-pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #1e293b; color: #fff; font-variant-numeric: tabular-nums; }
+
+  .cs-study-nav {
+    position: sticky; top: 8px; z-index: 90;
+    background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+    border: 1px solid #E2E8F0; border-radius: 12px; padding: 6px 8px;
+    box-shadow: 0 2px 10px rgba(15,23,42,.06); margin-bottom: 12px;
+  }
+  .cs-study-nav-track { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .cs-study-nav-track::-webkit-scrollbar { display: none; }
+  .cs-nav-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0; text-decoration: none; border: 1px solid transparent; transition: all .14s ease; }
+  .cs-nav-pill.is-live { color: #1e293b; background: #f8fafc; border-color: #e2e8f0; }
+  .cs-nav-pill.is-live:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .cs-nav-pill.is-active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .cs-nav-pill.is-soon { color: #94a3b8; border-color: #f1f5f9; cursor: not-allowed; }
+  .cs-nav-code { font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 5px; background: rgba(15,23,42,.06); }
+  .cs-nav-pill.is-active .cs-nav-code { background: rgba(255,255,255,.18); color: #fff; }
+  .cs-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+  .cs-nav-pill.is-active .cs-nav-dot { background: #fdba74; }
+
+  .subview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subview-pills { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 10px; background: #F1F5F9; border: 1px solid #E2E8F0; }
+  .subview-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 7px; font-size: 12.4px; font-weight: 700; color: #475569; text-decoration: none; transition: all .14s ease; }
+  .subview-link:hover { color: #0f172a; }
+  .subview-link.active { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+  .subview-badge { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; }
+  .subview-link.active .subview-badge { background: var(--coral-bg); color: var(--coral-dark); }
+
+  .ca-visual {
+    background: #fff; border: 1px solid #E5E2DC; border-radius: 14px;
+    padding: 22px 24px 18px; box-shadow: 0 1px 3px rgba(15,23,42,.05);
+    display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px;
+  }
+  .ca-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    flex-wrap: wrap; border-bottom: 1.5px solid #E5E2DC; padding-bottom: 12px;
+  }
+  .ca-kicker { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--coral); margin-bottom: 4px; }
+  h1.ca-title, h2.ca-title { margin: 0 0 4px; font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; letter-spacing: -.02em; color: #1c1917; line-height: 1.18; }
+  .ca-subtitle { margin: 0; font-size: 13.5px; color: #57534e; max-width: 960px; }
+
+  .tier-filter-group { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #F1F5F9; padding: 4px; border-radius: 999px; }
+  .tier-btn {
+    border: none; background: transparent; color: #334155; font-family: inherit;
+    font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all .14s ease;
+  }
+  .tier-btn:hover { color: #0f172a; }
+  .tier-btn.active { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+  .tier-swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .ca-scroll-hint { display: none; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: #faf9f6; border: 1px solid #E5E2DC; font-size: 11.5px; font-weight: 600; color: #57534e; }
+  .ca-svg-wrap { width: 100%; overflow-x: auto; border: 1px solid #E5E2DC; border-radius: 10px; background: #fff; padding: 8px 12px; -webkit-overflow-scrolling: touch; }
+  .ca-svg { display: block; width: 100%; min-width: 1040px; height: auto; }
+
+  .p-series { transition: opacity .18s ease; }
+  .p-series.is-dimmed { opacity: .14; }
+  .p-dot { cursor: pointer; }
+  .p-dot:hover circle.p-dot-main, .p-dot:focus-visible circle.p-dot-main { filter: drop-shadow(0 0 6px rgba(15,23,42,.42)); stroke-width: 2.5; }
+  .p-dot:focus-visible { outline: none; }
+
+  .ca-kpi-stack { display: flex; flex-direction: column; gap: 6px; }
+  .ca-kpi-row { border-radius: 8px; padding: 10px 16px; display: flex; align-items: center; gap: 16px; }
+  .ca-kpi-coral { background: var(--coral-bg); border: 1px solid var(--coral-border); }
+  .ca-kpi-coral .ca-kpi-metric { color: var(--coral-dark); }
+  .ca-kpi-teal { background: var(--teal-bg); border: 1px solid var(--teal-border); }
+  .ca-kpi-teal .ca-kpi-metric { color: var(--teal); }
+  .ca-kpi-neutral { background: #faf9f6; border: 1px solid #E5E2DC; }
+  .ca-kpi-neutral .ca-kpi-metric { color: #1c1917; }
+  .ca-kpi-metric { width: 170px; flex-shrink: 0; white-space: nowrap; font-size: 19px; font-weight: 850; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ca-kpi-desc { font-size: 12.8px; color: #1c1917; line-height: 1.4; }
+
+  .ca-ctx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ca-ctx-item { background: #f8fafc; border: 1px solid #E2E8F0; border-radius: 10px; padding: 13px 15px; }
+  .ca-ctx-item h3 { margin: 0 0 5px; font-size: 13.6px; font-weight: 800; color: #0f172a; }
+  .ca-ctx-item p { margin: 0; font-size: 12.5px; color: #334155; line-height: 1.48; }
+
+  .ca-vis-footer { padding-top: 8px; border-top: 1px solid #E5E2DC; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: #78716c; }
+
+  .cs-chapter-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .cs-pager-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; border: 1px solid #E2E8F0; background: #fff; text-decoration: none; box-shadow: 0 1px 2px rgba(15,23,42,.04); transition: all .14s ease; }
+  a.cs-pager-card:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,.08); }
+  .cs-pager-card.is-next { text-align: right; align-items: flex-end; }
+  .cs-pager-kicker { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); }
+  .cs-pager-title { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+  .cs-pager-sub { font-size: 12px; color: #64748b; }
+
+  footer.site { margin-top: 38px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer.site a { color: var(--muted); }
+
+  .ca-tooltip {
+    position: fixed; z-index: 220; pointer-events: none; max-width: 320px;
+    background: rgba(15,23,42,.96); backdrop-filter: blur(8px); color: #f8fafc;
+    border: 1px solid rgba(148,163,184,.28); border-radius: 10px; padding: 10px 12px;
+    box-shadow: 0 16px 40px rgba(15,23,42,.22); opacity: 0; transform: translateY(4px);
+    transition: opacity .12s ease, transform .12s ease;
+  }
+  .ca-tooltip.visible { opacity: 1; transform: translateY(0); }
+  .ca-tt-meta { font-size: 10.5px; font-weight: 700; color: #fdba74; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .ca-tt-title { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 4px; }
+  .ca-tt-summary { font-size: 11.5px; color: #cbd5e1; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ca-tt-prompt { font-size: 10.5px; font-weight: 600; color: #93c5fd; margin-top: 6px; }
+
+  .ca-drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.34); z-index: 250; display: none; justify-content: flex-end; }
+  .ca-drawer-backdrop.open { display: flex; }
+  .ca-drawer { width: 460px; max-width: 94vw; background: #fff; height: 100%; overflow-y: auto; padding: 22px 24px 18px; box-shadow: 0 16px 40px rgba(15,23,42,.22); display: flex; flex-direction: column; gap: 14px; color: #0f172a; }
+  .ca-drawer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid #E2E8F0; border-left: 4px solid var(--coral); padding-left: 12px; padding-bottom: 12px; }
+  .ca-eyebrow { display: inline-flex; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--coral-dark); background: var(--coral-bg); border: 1px solid var(--coral-border); padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+  .ca-dr-heading { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700; color: #0f172a; }
+  .ca-dr-date { font-size: 12.5px; color: #64748b; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .ca-dr-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ca-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: .03em; text-transform: uppercase; }
+  .ca-b-measured { background: #ecfdf5; color: #047857; border: 1px solid #A7F3D0; }
+  .ca-b-observed { background: #f1f5f9; color: #334155; border: 1px solid #CBD5E1; }
+  .ca-b-coral { background: var(--coral-bg); color: var(--coral-dark); border: 1px solid var(--coral-border); }
+  .ca-b-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+  .ca-b-purple { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+  .ca-b-blue { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .ca-drawer-close { border: 1px solid #E2E8F0; background: #f8fafc; border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; color: #0f172a; cursor: pointer; font-family: inherit; }
+  .ca-drawer-section { border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+  .ca-drawer-evidence { background: #fffbf8; border-color: #f1ddd3; }
+  .ca-drawer-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-bottom: 4px; }
+  .ca-ev-k { color: var(--coral-dark); }
+  .ca-drawer-v { font-size: 13.5px; color: #334155; line-height: 1.5; }
+  .ca-drawer-nav { margin-top: auto; padding-top: 14px; border-top: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ca-drawer-step-btn { border: 1px solid #E2E8F0; background: #fff; color: #0f172a; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .ca-drawer-step-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .ca-drawer-pos { font-size: 11.5px; color: #64748b; text-align: center; flex: 1; }
+  .ca-drawer-kbd { font-size: 11px; color: #64748b; text-align: center; }
+
+  @media (max-width: 1080px) { .ca-scroll-hint { display: flex; } .ca-ctx-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) { .ca-kpi-row { flex-direction: column; align-items: flex-start; gap: 4px; } .ca-kpi-metric { width: auto; } }
+  @media (max-width: 720px) { .cs-chapter-pager { grid-template-columns: minmax(0, 1fr); } .cs-pager-card.is-next { text-align: left; align-items: flex-start; } }
+  @media (max-width: 640px) { .wrap-full { padding: 14px 12px 48px; } .ca-visual { padding: 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap-full">
+  <header class="site">
+    <a class="wordmark" href="https://agentproductnews.com/case-studies/anthropic">
+      <span class="g-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Anthropic Product Strategy Case Study
+    </a>
+    <div class="site-meta-links">
+      <a href="./index.html">02A · Evolution</a>
+      <a href="./competitor-landscape.html">02C · Competitors</a>
+      <a href="./dev-platform-and-models-launches.md">Launch Inventory (.md)</a>
+    </div>
+  </header>
+
+  <div class="cs-anthropic">
+    <div class="cs-nav-header">
+      <div class="cs-crumb-row">
+        <a class="cs-back" href="https://agentproductnews.com/case-studies/anthropic">&larr; Portfolio Overview</a>
+        <span class="cs-crumb-sep" aria-hidden="true">/</span>
+        <span class="cs-crumb-label">02B &middot; Model Cadence &amp; Pricing</span>
+      </div>
+      <span class="cs-status-pill">31 Distinct Models &middot; 80&times; API Price Spread</span>
+    </div>
+
+    <nav class="cs-study-nav" aria-label="Anthropic Case Study Chapters">
+      <div class="cs-study-nav-track" id="cs-study-nav-track">
+        <a href="https://agentproductnews.com/case-studies/anthropic" class="cs-nav-pill is-live"><span class="cs-nav-lbl">Overview</span><span class="cs-nav-dot"></span></a>
+        <a href="../01-claude-apps/v3/agent-pm-playbook-01-claude-apps-and-plans.md" class="cs-nav-pill is-live"><span class="cs-nav-code">01</span><span class="cs-nav-lbl">Apps &amp; Plans</span><span class="cs-nav-dot"></span></a>
+        <a href="./index.html" class="cs-nav-pill is-live is-active" aria-current="page"><span class="cs-nav-code">02</span><span class="cs-nav-lbl">Dev Platform &amp; Models</span><span class="cs-nav-dot"></span></a>
+        <a href="../03-claude-code/index.html" class="cs-nav-pill is-live" title="03 · Claude Code &amp; Ship"><span class="cs-nav-code">03</span><span class="cs-nav-lbl">Claude Code</span><span class="cs-nav-dot"></span></a>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">04</span><span class="cs-nav-lbl">Workplace</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">05</span><span class="cs-nav-lbl">Security</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">06</span><span class="cs-nav-lbl">Verticals</span></span>
+        <span class="cs-nav-pill is-soon" aria-disabled="true"><span class="cs-nav-code">07</span><span class="cs-nav-lbl">Design</span></span>
+      </div>
+    </nav>
+
+    <!-- 3-Tab Sub-view Switcher -->
+    <div class="subview-bar">
+      <div class="subview-pills" role="tablist" aria-label="Chapter 02 Views">
+        <a href="./index.html" class="subview-link" role="tab" aria-selected="false">
+          <span class="subview-badge">02A</span>
+          <span>Evolution Trajectory</span>
+        </a>
+        <a href="./pricing.html" class="subview-link active" role="tab" aria-selected="true">
+          <span class="subview-badge">02B</span>
+          <span>Model Cadence &amp; Pricing</span>
+        </a>
+        <a href="./competitor-landscape.html" class="subview-link" role="tab" aria-selected="false">
+          <span class="subview-badge">02C</span>
+          <span>Competitor Landscape</span>
+        </a>
+      </div>
+      <span style="font-size:12px; color:#64748b;">One full-width visual per row &middot; Each chart tells one complete story</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ROW 1 — VISUAL P1: RELEASE CADENCE ACCELERATION              -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-p1" aria-label="Model Release Cadence Acceleration">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">MODEL CADENCE &amp; TIERING REGIMES &middot; VISUAL P1</div>
+          <h1 class="ca-title">Anthropic Accelerated Foundation Model Releases 2.6&times; While Expanding from 2 Lines to 5 Tiers</h1>
+          <p class="ca-subtitle">31 distinct model launches (2023–2026), counting paired Fable/Mythos drops as 1 launch each &mdash; use tier filters to isolate any model family</p>
+        </div>
+        <div class="tier-filter-group" data-filter-target="p1" role="group" aria-label="Filter cadence tiers">
+          <button type="button" class="tier-btn active" data-tier="all">All Tiers</button>
+          <button type="button" class="tier-btn" data-tier="haiku"><span class="tier-swatch" style="background:#0F766E"></span>Haiku</button>
+          <button type="button" class="tier-btn" data-tier="sonnet"><span class="tier-swatch" style="background:#2563EB"></span>Sonnet</button>
+          <button type="button" class="tier-btn" data-tier="opus"><span class="tier-swatch" style="background:#D96B43"></span>Opus</button>
+          <button type="button" class="tier-btn" data-tier="fable"><span class="tier-swatch" style="background:#7C3AED"></span>Fable / Mythos</button>
+        </div>
+      </div>
+
+      <div class="ca-scroll-hint"><span>Scroll chart horizontally &rarr;</span><span>2023 – 2026</span></div>
+
+      <div class="ca-svg-wrap">
+        <svg viewBox="0 0 1440 398" class="ca-svg" id="vp1-svg" role="img" aria-label="Full-width stacked column chart showing distinct Claude model launches rising from 5 in 2023 to 6 in 2024, 7 in 2025, and 13 in 2026 alongside the four tiering regimes">
+          <!-- Y-axis gridlines (0 at y=322, 15 at y=52; 18px per model) -->
+          <g font-size="11" fill="#64748B" text-anchor="end">
+            <line x1="80" y1="322" x2="900" y2="322" stroke="#CBD5E1" stroke-width="1.4"></line><text x="68" y="326">0</text>
+            <line x1="80" y1="268" x2="900" y2="268" stroke="#F1F5F9" stroke-width="1"></line><text x="68" y="272">3</text>
+            <line x1="80" y1="214" x2="900" y2="214" stroke="#F1F5F9" stroke-width="1"></line><text x="68" y="218">6</text>
+            <line x1="80" y1="160" x2="900" y2="160" stroke="#F1F5F9" stroke-width="1"></line><text x="68" y="164">9</text>
+            <line x1="80" y1="106" x2="900" y2="106" stroke="#F1F5F9" stroke-width="1"></line><text x="68" y="110">12</text>
+            <line x1="80" y1="52" x2="900" y2="52" stroke="#F1F5F9" stroke-width="1"></line><text x="68" y="56">15</text>
+          </g>
+
+          <!-- 2.6x Acceleration Callout -->
+          <rect x="112" y="64" width="248" height="58" rx="8" fill="#FFF7F3" stroke="#F3C4B0" stroke-width="1.3"></rect>
+          <text x="128" y="88" font-size="14" font-weight="800" fill="#B54720">2.6&times; Launch Acceleration</text>
+          <text x="128" y="108" font-size="11.2" fill="#57534E">5 models ('23) &rarr; 13 distinct launches ('26)</text>
+
+          <!-- Trend arrow from 2023 top (204,220) to 2026 top (764,78) -->
+          <path d="M 244 206 Q 530 175 724 88" fill="none" stroke="#D96B43" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.7"></path>
+          <polygon points="732,84 720,84 725,94" fill="#D96B43"></polygon>
+
+          <!-- 2023 Bar (5 Claude 1/2) -->
+          <g class="p-series" data-tier="legacy">
+            <rect x="148" y="232" width="112" height="90" rx="4" fill="#475569"></rect>
+            <text x="204" y="282" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">5</text>
+          </g>
+          <text x="204" y="220" text-anchor="middle" font-size="16" font-weight="800" fill="#1C1917">5</text>
+          <text x="204" y="346" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C1917">2023</text>
+          <text x="204" y="362" text-anchor="middle" font-size="10.2" fill="#64748B">Claude 1/2 &middot; Instant</text>
+
+          <!-- 2024 Bar (2 Haiku + 3 Sonnet + 1 Opus = 6) -->
+          <g class="p-series" data-tier="haiku">
+            <rect x="336" y="286" width="112" height="36" fill="#0F766E"></rect>
+            <text x="392" y="309" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">2</text>
+          </g>
+          <g class="p-series" data-tier="sonnet">
+            <rect x="336" y="232" width="112" height="54" fill="#2563EB"></rect>
+            <text x="392" y="264" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">3</text>
+          </g>
+          <g class="p-series" data-tier="opus">
+            <rect x="336" y="214" width="112" height="18" rx="3" fill="#D96B43"></rect>
+            <text x="392" y="227.5" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">1</text>
+          </g>
+          <text x="392" y="202" text-anchor="middle" font-size="16" font-weight="800" fill="#1C1917">6</text>
+          <text x="392" y="346" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C1917">2024</text>
+          <text x="392" y="362" text-anchor="middle" font-size="10.2" fill="#64748B">3-Tier Vision Family</text>
+
+          <!-- 2025 Bar (1 Haiku + 3 Sonnet + 3 Opus = 7) -->
+          <g class="p-series" data-tier="haiku">
+            <rect x="524" y="304" width="112" height="18" fill="#0F766E"></rect>
+            <text x="580" y="317.5" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">1</text>
+          </g>
+          <g class="p-series" data-tier="sonnet">
+            <rect x="524" y="250" width="112" height="54" fill="#2563EB"></rect>
+            <text x="580" y="282" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">3</text>
+          </g>
+          <g class="p-series" data-tier="opus">
+            <rect x="524" y="196" width="112" height="54" rx="3" fill="#D96B43"></rect>
+            <text x="580" y="228" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">3</text>
+          </g>
+          <text x="580" y="184" text-anchor="middle" font-size="16" font-weight="800" fill="#1C1917">7</text>
+          <text x="580" y="346" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C1917">2025</text>
+          <text x="580" y="362" text-anchor="middle" font-size="10.2" fill="#64748B">Hybrid Reasoning + 4.5</text>
+
+          <!-- 2026 Bar (1 Haiku + 3 Sonnet + 5 Opus + 4 Mythos/Fable = 13) -->
+          <g class="p-series" data-tier="haiku">
+            <rect x="712" y="304" width="112" height="18" fill="#0F766E"></rect>
+            <text x="768" y="317.5" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">1</text>
+          </g>
+          <g class="p-series" data-tier="sonnet">
+            <rect x="712" y="250" width="112" height="54" fill="#2563EB"></rect>
+            <text x="768" y="282" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">3</text>
+          </g>
+          <g class="p-series" data-tier="opus">
+            <rect x="712" y="160" width="112" height="90" fill="#D96B43"></rect>
+            <text x="768" y="210" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">5</text>
+          </g>
+          <g class="p-series" data-tier="fable">
+            <rect x="712" y="88" width="112" height="72" rx="4" fill="#7C3AED"></rect>
+            <text x="768" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">4</text>
+          </g>
+          <text x="768" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#1C1917">13</text>
+          <text x="768" y="346" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C1917">2026</text>
+          <text x="768" y="362" text-anchor="middle" font-size="10.2" fill="#64748B">5 Tiers + Gated Mythos</text>
+
+          <!-- Legend inside left area bottom -->
+          <g transform="translate(148, 386)" font-size="11" font-weight="700" fill="#334155">
+            <rect x="0" y="-9" width="11" height="11" rx="2" fill="#475569"></rect><text x="16" y="1">Claude 1/2 &amp; Instant</text>
+            <rect x="168" y="-9" width="11" height="11" rx="2" fill="#0F766E"></rect><text x="184" y="1">Haiku (fast/cheap)</text>
+            <rect x="330" y="-9" width="11" height="11" rx="2" fill="#2563EB"></rect><text x="346" y="1">Sonnet (balanced)</text>
+            <rect x="488" y="-9" width="11" height="11" rx="2" fill="#D96B43"></rect><text x="504" y="1">Opus (workhorse)</text>
+            <rect x="640" y="-9" width="11" height="11" rx="2" fill="#7C3AED"></rect><text x="656" y="1">Mythos / Fable (top)</text>
+          </g>
+
+          <!-- Right-hand Integrated Annotation Rail: 4 Tiering Regimes -->
+          <line x1="934" y1="32" x2="934" y2="366" stroke="#E5E2DC" stroke-width="1.2"></line>
+          <text x="960" y="42" font-size="10.5" font-weight="800" fill="#64748B" letter-spacing="0.07em">FOUR TIERING REGIMES (SAME STORY)</text>
+
+          <rect x="960" y="58" width="454" height="66" rx="8" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+          <rect x="960" y="58" width="5" height="66" rx="2" fill="#475569"></rect>
+          <text x="978" y="80" font-size="11.8" font-weight="800" fill="#0F172A">1. Mar–Nov 2023 &middot; Two Lines (5 releases)</text>
+          <text x="978" y="99" font-size="10.5" fill="#475569">Claude (1.x &rarr; 2.x) + faster Claude Instant. Key differentiation:</text>
+          <text x="978" y="114" font-size="10.5" fill="#475569">100K/200K context window and beta tool use (Nov '23).</text>
+
+          <rect x="960" y="138" width="454" height="66" rx="8" fill="#FAF9F6" stroke="#E5E2DC"></rect>
+          <rect x="960" y="138" width="5" height="66" rx="2" fill="#2563EB"></rect>
+          <text x="978" y="160" font-size="11.8" font-weight="800" fill="#0F172A">2. Mar 2024–2025 &middot; Three-Tier Family (13 releases)</text>
+          <text x="978" y="179" font-size="10.5" fill="#475569">Haiku / Sonnet / Opus became the default API standard.</text>
+          <text x="978" y="194" font-size="10.5" fill="#475569">3.5 Sonnet (Jun/Oct '24) &amp; Sonnet 4.5 drove agent coding wins.</text>
+
+          <rect x="960" y="218" width="454" height="66" rx="8" fill="#FFF7F3" stroke="#F3C4B0"></rect>
+          <rect x="960" y="218" width="5" height="66" rx="2" fill="#D96B43"></rect>
+          <text x="978" y="240" font-size="11.8" font-weight="800" fill="#B54720">3. Apr 2026 &middot; Gated Top Tier Debuts</text>
+          <text x="978" y="259" font-size="10.5" fill="#475569">Mythos Preview (93.9% SWE-bench Verified vs. 80.8% Opus 4.6)</text>
+          <text x="978" y="274" font-size="10.5" fill="#475569">withheld for Project Glasswing vetted security defenders.</text>
+
+          <rect x="960" y="298" width="454" height="66" rx="8" fill="#F5F3FF" stroke="#DDD6FE"></rect>
+          <rect x="960" y="298" width="5" height="66" rx="2" fill="#7C3AED"></rect>
+          <text x="978" y="320" font-size="11.8" font-weight="800" fill="#6D28D9">4. Jun–Dec 2026 &middot; Five Tiers + Auto Routing (13 total '26)</text>
+          <text x="978" y="339" font-size="10.5" fill="#475569">Fable 5–5.2 serves as GA sibling of gated Mythos 5–5.2,</text>
+          <text x="978" y="354" font-size="10.5" fill="#475569">routing risky cyber/bio/distillation prompts to Opus 4.8.</text>
+        </svg>
+      </div>
+
+      <div class="ca-kpi-row ca-kpi-neutral">
+        <div class="ca-kpi-metric">~1 / month</div>
+        <div class="ca-kpi-desc"><strong>2026 release velocity broke hardcoded model strings</strong> &mdash; With 13 distinct drops in 2026 (up from 5 in 2023), product teams could no longer treat model selection as an annual migration; they needed automated routing and evaluation harnesses.</div>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Note: Paired Fable/Mythos drops (Mythos Preview, 5, 5.1, 5.2) count as 1 launch each per workspace tracker.</span>
+        <span>Data cut-off: Dec 15, 2026 | Sources: Anthropic Product &amp; Launch Tracker</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ROW 2 — VISUAL P2: FULL-WIDTH LOG-SCALE API PRICING          -->
+    <!-- ============================================================ -->
+    <section class="ca-visual" id="visual-p2" aria-label="Log-Scale API Input List Pricing">
+      <div class="ca-head">
+        <div>
+          <div class="ca-kicker">API LIST PRICING &amp; UNIT ECONOMICS &middot; VISUAL P2</div>
+          <h2 class="ca-title">Workhorse Prices Fell 33%–90% While Fable Opened an $8 Top Tier&mdash;Creating an 80&times; Spread</h2>
+          <p class="ca-subtitle">USD per 1M input tokens (log scale, output = 5&times; input across tiers, Mar '24 – Dec '26) &mdash; click any dot for exact launch pricing &amp; benchmarks</p>
+        </div>
+        <div class="tier-filter-group" data-filter-target="p2" role="group" aria-label="Filter pricing tiers">
+          <button type="button" class="tier-btn active" data-tier="all">All Tiers</button>
+          <button type="button" class="tier-btn" data-tier="haiku"><span class="tier-swatch" style="background:#0F766E"></span>Haiku</button>
+          <button type="button" class="tier-btn" data-tier="sonnet"><span class="tier-swatch" style="background:#2563EB"></span>Sonnet</button>
+          <button type="button" class="tier-btn" data-tier="opus"><span class="tier-swatch" style="background:#D96B43"></span>Opus</button>
+          <button type="button" class="tier-btn" data-tier="fable"><span class="tier-swatch" style="background:#7C3AED"></span>Fable / Mythos</button>
+        </div>
+      </div>
+
+      <div class="ca-scroll-hint"><span>Scroll pricing chart horizontally &rarr;</span><span>Log scale: $0.10 – $15</span></div>
+
+      <div class="ca-svg-wrap">
+        <svg viewBox="0 0 1440 460" class="ca-svg" id="vp2-svg" role="img" aria-label="Full-width log-scale API input list price chart from March 2024 to December 2026 showing Haiku falling to $0.10, Sonnet to $2, Opus to $4, and Fable 5.2 at $8 per million input tokens">
+          <!-- Export-control halt band (Jun 12 – Jul 1, 2026): Mar '24 = 96, 33px/mo -->
+          <rect x="999" y="54" width="21" height="332" fill="#EDE9FE" opacity="0.88"></rect>
+          <line x1="999" y1="54" x2="999" y2="386" stroke="#A78BFA" stroke-width="1" stroke-dasharray="3 2"></line>
+          <line x1="1020" y1="54" x2="1020" y2="386" stroke="#A78BFA" stroke-width="1" stroke-dasharray="3 2"></line>
+          <text x="1009" y="45" text-anchor="middle" font-size="10.2" font-weight="800" fill="#6D28D9">19-day export-control halt (Jun 12–Jul 1, '26)</text>
+
+          <!-- Horizontal Log-Scale Gridlines ($0.08–$20 mapped to y=386..54, span 332px) -->
+          <g font-size="11" fill="#64748B" text-anchor="end">
+            <line x1="96" y1="71.3" x2="1194" y2="71.3" stroke="#F1F5F9" stroke-width="1"></line><text x="84" y="75.3">$15</text>
+            <line x1="96" y1="95.7" x2="1194" y2="95.7" stroke="#F1F5F9" stroke-width="1"></line><text x="84" y="99.7">$10</text>
+            <line x1="96" y1="137.4" x2="1194" y2="137.4" stroke="#F1F5F9" stroke-width="1"></line><text x="84" y="141.4">$5</text>
+            <line x1="96" y1="168.1" x2="1194" y2="168.1" stroke="#F1F5F9" stroke-width="1"></line><text x="84" y="172.1">$3</text>
+            <line x1="96" y1="192.5" x2="1194" y2="192.5" stroke="#F1F5F9" stroke-width="1"></line><text x="84" y="196.5">$2</text>
+            <line x1="96" y1="234.1" x2="1194" y2="234.1" stroke="#E2E8F0" stroke-width="1.2"></line><text x="84" y="238.1">$1</text>
+            <line x1="96" y1="275.8" x2="1194" y2="275.8" stroke="#F1F5F9" stroke-width="1"></line><text x="84" y="279.8">$0.50</text>
+            <line x1="96" y1="317.5" x2="1194" y2="317.5" stroke="#F1F5F9" stroke-width="1"></line><text x="84" y="321.5">$0.25</text>
+            <line x1="96" y1="372.6" x2="1194" y2="372.6" stroke="#F1F5F9" stroke-width="1"></line><text x="84" y="376.6">$0.10</text>
+          </g>
+
+          <!-- X-axis ticks (Mar '24 = 96, 33px/mo) -->
+          <line x1="96" y1="386" x2="1194" y2="386" stroke="#CBD5E1" stroke-width="1.3"></line>
+          <g font-size="10.8" font-weight="600" fill="#64748B" text-anchor="middle">
+            <text x="96" y="407">Mar '24</text>
+            <line x1="228" y1="386" x2="228" y2="392" stroke="#CBD5E1"></line><text x="228" y="407">Jul '24</text>
+            <line x1="360" y1="386" x2="360" y2="392" stroke="#CBD5E1"></line><text x="360" y="407">Nov '24</text>
+            <line x1="492" y1="386" x2="492" y2="392" stroke="#CBD5E1"></line><text x="492" y="407">Mar '25</text>
+            <line x1="624" y1="386" x2="624" y2="392" stroke="#CBD5E1"></line><text x="624" y="407">Jul '25</text>
+            <line x1="756" y1="386" x2="756" y2="392" stroke="#CBD5E1"></line><text x="756" y="407">Nov '25</text>
+            <line x1="888" y1="386" x2="888" y2="392" stroke="#CBD5E1"></line><text x="888" y="407">Mar '26</text>
+            <line x1="1020" y1="386" x2="1020" y2="392" stroke="#CBD5E1"></line><text x="1020" y="407">Jul '26</text>
+            <line x1="1152" y1="386" x2="1152" y2="392" stroke="#CBD5E1"></line><text x="1152" y="407">Nov '26</text>
+          </g>
+
+          <!-- 80× Spread Bracket -->
+          <g class="p-spread">
+            <line x1="1202" y1="113" x2="1202" y2="368" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3"></line>
+            <polygon points="1202,109 1197.5,117 1206.5,117" fill="#64748B"></polygon>
+            <polygon points="1202,372 1197.5,364 1206.5,364" fill="#64748B"></polygon>
+            <rect x="1216" y="228" width="166" height="46" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"></rect>
+            <text x="1299" y="248" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">80&times; Price Spread</text>
+            <text x="1299" y="264" text-anchor="middle" font-size="9.8" fill="#64748B">Haiku $0.10 &rarr; Fable $8.00</text>
+          </g>
+
+          <!-- Dynamic Series Layer -->
+          <g id="vp2-series-layer"></g>
+
+          <!-- Callout Annotations -->
+          <g class="p-series" data-tier="opus">
+            <rect x="488" y="84" width="236" height="46" rx="7" fill="#FFF7F3" stroke="#F3C4B0" stroke-width="1.2"></rect>
+            <text x="502" y="103" font-size="11.2" font-weight="800" fill="#B54720">Opus 4.5 Reset (Nov 24, '25)</text>
+            <text x="502" y="119" font-size="10" fill="#57534E">$15 &rarr; $5 (-67%) + 76% fewer output tokens</text>
+            <line x1="724" y1="107" x2="778" y2="135" stroke="#D96B43" stroke-width="1.2" stroke-dasharray="3 2"></line>
+          </g>
+
+          <g class="p-series" data-tier="haiku">
+            <rect x="150" y="258" width="206" height="46" rx="7" fill="#F0FDF9" stroke="#99F6E4" stroke-width="1.2"></rect>
+            <text x="164" y="277" font-size="11.2" font-weight="800" fill="#0F766E">3.5 Haiku 4&times; Hike (Nov '24)</text>
+            <text x="164" y="293" font-size="10" fill="#57534E">Priced $0.25 &rarr; $1; reversed in Oct '26</text>
+            <line x1="322" y1="258" x2="361" y2="236" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 2"></line>
+          </g>
+
+          <!-- Direct Right-Edge Labels -->
+          <g font-size="11.8" font-weight="800">
+            <text class="p-series" data-tier="fable" x="1216" y="113" fill="#6D28D9">Fable 5.2: $8 (-20%)</text>
+            <text class="p-series" data-tier="opus" x="1216" y="155" fill="#B54720">Opus 5.5: $4 (-73%)</text>
+            <text class="p-series" data-tier="sonnet" x="1216" y="197" fill="#1D4ED8">Sonnet 5.5: $2 (-33%)</text>
+            <text class="p-series" data-tier="haiku" x="1216" y="377" fill="#0F766E">Haiku 5.5: $0.10 (-90%)</text>
+          </g>
+
+          <!-- Footnote inside SVG -->
+          <text x="96" y="438" font-size="10.2" fill="#64748B">Note: Haiku 5.5 $0.10/$0.50 applies up to 100K prompt tokens. Prompt Caching reads cut base input cost 90%; Fable 5.1 cache reads dropped 75% to $0.25/1M.</text>
+        </svg>
+      </div>
+
+      <div class="ca-ctx-grid">
+        <div class="ca-ctx-item">
+          <h3>1. Cost-per-task beat price-per-token</h3>
+          <p>Opus 4.5 (Nov '25) cut list input <strong>67%</strong> ($15&rarr;$5) <em>and</em> solved matched SWE-bench tasks with <strong>76% fewer output tokens</strong>&mdash;compounding effective unit-cost deflation for multi-turn agents.</p>
+        </div>
+        <div class="ca-ctx-item">
+          <h3>2. Subagent &amp; open-weight pressure hit Haiku</h3>
+          <p>After briefly hiking 3.5 Haiku 4&times; ($0.25&rarr;$1), Anthropic reversed <strong>-90%</strong> to $0.10 with Haiku 5.5 (Oct '26) to keep polling, verification, and subagent loops viable vs. open-weight rivals (69% of OpenRouter dev tokens).</p>
+        </div>
+        <div class="ca-ctx-item">
+          <h3>3. 80&times; spread forced Auto Model Router</h3>
+          <p>Running every step on Fable 5.2 ($8) wastes margin; running hard steps on Haiku 5.5 ($0.10) drops reliability. The Dec '26 <strong>Auto Model Router beta</strong> pushed tier selection into the platform layer.</p>
+        </div>
+      </div>
+
+      <div class="ca-vis-footer">
+        <span>Click any model dot above to inspect its date, input/output price, verified benchmarks &amp; platform unlock.</span>
+        <span>All list prices verified from Anthropic launch posts in workspace tracker (cut-off Dec 15, 2026)</span>
+      </div>
+    </section>
+
+    <!-- Chapter Pager -->
+    <nav class="cs-chapter-pager" aria-label="Chapter Navigation">
+      <a class="cs-pager-card" href="./index.html">
+        <span class="cs-pager-kicker">&larr; Previous View · 02A</span>
+        <span class="cs-pager-title">02A &middot; Evolution Trajectory</span>
+        <span class="cs-pager-sub">45-month causal chronology linking 4 foundation model waves to 19 PL02 launches</span>
+      </a>
+      <a class="cs-pager-card is-next" href="./competitor-landscape.html">
+        <span class="cs-pager-kicker">Next View &rarr; 02C</span>
+        <span class="cs-pager-title">02C &middot; Competitor Landscape</span>
+        <span class="cs-pager-sub">5 full-width visuals: swimlane rivalry, lead/lag, Menlo share &amp; benchmark convergence</span>
+      </a>
+    </nav>
+  </div>
+
+  <footer class="site">
+    <span>Interactive Cadence &amp; Pricing Explorer &middot; Zero-dependency static HTML/SVG</span>
+    <span>
+      <a href="./index.html">02A · Evolution</a> &middot;
+      <a href="./competitor-landscape.html">02C · Competitors</a> &middot;
+      <a href="./dev-platform-and-models-launches.md">Full Launch Table</a>
+    </span>
+  </footer>
+</div>
+
+<div class="ca-tooltip" id="ca-tooltip" role="tooltip" aria-hidden="true">
+  <div class="ca-tt-meta" id="ca-tt-meta"></div>
+  <div class="ca-tt-title" id="ca-tt-title"></div>
+  <div class="ca-tt-summary" id="ca-tt-summary"></div>
+  <div class="ca-tt-prompt">Click to inspect details &rarr;</div>
+</div>
+
+<div class="ca-drawer-backdrop" id="ca-drawer-backdrop">
+  <aside class="ca-drawer" role="dialog" aria-modal="true" aria-labelledby="ca-dr-title">
+    <div class="ca-drawer-top" id="ca-dr-top">
+      <div>
+        <div class="ca-eyebrow" id="ca-dr-eyebrow">Model</div>
+        <h2 id="ca-dr-title" class="ca-dr-heading"></h2>
+        <div id="ca-dr-date" class="ca-dr-date"></div>
+      </div>
+      <button type="button" class="ca-drawer-close" id="ca-dr-close" title="Close (Esc)">Close &times;</button>
+    </div>
+    <div class="ca-dr-badges" id="ca-dr-badges"></div>
+    <div class="ca-drawer-section">
+      <div class="ca-drawer-k">Capability / Market Context</div>
+      <div class="ca-drawer-v" id="ca-dr-prob"></div>
+    </div>
+    <div class="ca-drawer-section">
+      <div class="ca-drawer-k">Pricing &amp; Verified Specs</div>
+      <div class="ca-drawer-v" id="ca-dr-built"></div>
+    </div>
+    <div class="ca-drawer-section ca-drawer-evidence">
+      <div class="ca-drawer-k ca-ev-k">Platform Impact &middot; Agent PM Takeaway</div>
+      <div class="ca-drawer-v" id="ca-dr-why"></div>
+    </div>
+    <div class="ca-drawer-nav">
+      <button type="button" class="ca-drawer-step-btn" id="ca-dr-prev">&larr; Previous</button>
+      <div class="ca-drawer-pos" id="ca-dr-pos"></div>
+      <button type="button" class="ca-drawer-step-btn" id="ca-dr-next">Next &rarr;</button>
+    </div>
+    <div class="ca-drawer-kbd">Keyboard: &larr; / &rarr; to step priced models &middot; Esc to close</div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  // X: Mar '24 = 96, 33 px/mo -> Nov '26 = 1152, END_X = 1194
+  const X_MAR24 = 96, PX_PER_MO = 33, END_X = 1194;
+  function dateToX(year, month, day = 15) {
+    const months = (year - 2024) * 12 + (month - 3) + (day - 1) / 30;
+    return +(X_MAR24 + months * PX_PER_MO).toFixed(1);
+  }
+  // Y: $0.08–$20 log scale mapped to y=386..54 (span 332px)
+  function priceToY(p) {
+    const lo = Math.log10(0.08), hi = Math.log10(20);
+    return +(386 - ((Math.log10(p) - lo) / (hi - lo)) * 332).toFixed(1);
+  }
+
+  const TIER_META = {
+    fable: { label: "Fable / Mythos", color: "#7C3AED", badgeClass: "ca-b-purple" },
+    opus: { label: "Opus", color: "#D96B43", badgeClass: "ca-b-coral" },
+    sonnet: { label: "Sonnet", color: "#2563EB", badgeClass: "ca-b-blue" },
+    haiku: { label: "Haiku", color: "#0F766E", badgeClass: "ca-b-teal" }
+  };
+
+  const MODELS = [
+    { id: "m-fable-5", tier: "fable", y: 2026, m: 6, d: 9, price: 10, outPrice: 50, date: "Jun 9, 2026", title: "Claude Fable 5 & Mythos 5", stage: "Fable / Mythos Tier · New Top Tier", ev: "Observed",
+      prob: "Frontier cyber/bio reasoning capabilities exceeded safe unrestricted release thresholds.",
+      built: "$10/$50 per 1M tokens for Fable 5 (GA form of restricted Mythos 5). Routes risky cyber, biology, and distillation prompts to Opus 4.8. Suspended Jun 12–Jul 1 due to export controls.",
+      why: "Established a new premium tier above Opus where access gating and dynamic safety routing became built-in product features." },
+    { id: "m-fable-51", tier: "fable", y: 2026, m: 9, d: 1, price: 10, outPrice: 50, date: "Sep 1, 2026", title: "Claude Fable 5.1 & Mythos 5.1", stage: "Fable / Mythos Tier", ev: "Measured",
+      prob: "Long top-tier agent traces incurred high cache-read bills at $10/1M base input.",
+      built: "Held list price at $10/$50 while slashing Fable 5.1 cache reads 75% to $0.25/1M tokens. Terminal-Bench 4.0: 55.8% (vs GPT-5.6 Sol 37.3%). (Date note: Sep 1 release notes vs Sep 15 index.)",
+      why: "Cut effective agent-loop cost via cache-read pricing without dropping the headline list anchor." },
+    { id: "m-fable-52", tier: "fable", y: 2026, m: 11, d: 9, price: 8, outPrice: 40, date: "Nov 9, 2026", title: "Claude Fable 5.2 & Mythos 5.2", stage: "Fable / Mythos Tier", ev: "Measured",
+      prob: "Top-tier pricing needed to track near-parity frontier rivals.",
+      built: "Cut 20% to $8/$40 per 1M tokens. FrontierCode 2.0: 49.1%, SWE v2: 69.9% (vs GPT-6 Astra 42.8% / 65.5%); AutomationBench: 51.4% (vs Gemini 4 Carbon 53.9%).",
+      why: "Matched OpenAI GPT-6.2 Astra's $8/$40 list price; highlights late-2026 frontier convergence." },
+
+    { id: "m-opus-3", tier: "opus", y: 2024, m: 3, d: 4, price: 15, outPrice: 75, date: "Mar 4, 2024", title: "Claude 3 Opus", stage: "Opus Tier · Flagship Baseline", ev: "Observed",
+      prob: "Enterprises needed a top-intelligence multimodal model with 200K context.",
+      built: "Launched at $15/$75 per 1M tokens alongside Claude 3 Sonnet and Haiku (Mar 13).",
+      why: "Set the 3-tier naming convention and the $15 input anchor that later fell 73% by Opus 5.5." },
+    { id: "m-opus-4", tier: "opus", y: 2025, m: 5, d: 22, price: 15, outPrice: 75, date: "May 22, 2025", title: "Claude Opus 4", stage: "Opus Tier", ev: "Observed",
+      prob: "Autonomous multi-hour coding runs drifted off-task without stronger endurance and safeguards.",
+      built: "$15/$75 per 1M tokens. Activated ASL-3 protections alongside Claude Code GA, Code Exec, and Files API.",
+      why: "Anchored enterprise flagship reliability at the onset of server-side agent execution." },
+    { id: "m-opus-41", tier: "opus", y: 2025, m: 8, d: 5, price: 15, outPrice: 75, date: "Aug 5, 2025", title: "Claude Opus 4.1", stage: "Opus Tier", ev: "Measured",
+      prob: "Hard repository tasks needed incremental accuracy lifts prior to the 4.5 generation.",
+      built: "$15/$75 per 1M tokens; reached 74.5% on SWE-bench Verified.",
+      why: "Final release at the legacy $15/$75 Opus list price before the Nov '25 reset." },
+    { id: "m-opus-45", tier: "opus", y: 2025, m: 11, d: 24, price: 5, outPrice: 25, date: "Nov 24, 2025", title: "Claude Opus 4.5", stage: "Opus Tier · Price Reset", ev: "Measured",
+      prob: "$15/$75 flagship rates priced Opus out of routine multi-agent loops.",
+      built: "Slashed 67% to $5/$25 per 1M tokens; matched Sonnet 4.5's best SWE-bench score using 76% fewer output tokens.",
+      why: "Biggest price reset in Anthropic's history — combined lower rates with lower token consumption per task." },
+    { id: "m-opus-46", tier: "opus", y: 2026, m: 2, d: 5, price: 5, outPrice: 25, date: "Feb 5, 2026", title: "Claude Opus 4.6", stage: "Opus Tier", ev: "Measured",
+      prob: "Large monorepos exceeded 200K windows and static thinking wasted tokens.",
+      built: "$5/$25 per 1M tokens; 1M-token context beta, adaptive thinking, agent teams; ~144 Elo above GPT-5.2 on GDPval-AA.",
+      why: "Enabled repository-wide reasoning and dynamic thinking depth ahead of Managed Agents." },
+    { id: "m-opus-47", tier: "opus", y: 2026, m: 4, d: 16, price: 5, outPrice: 25, date: "Apr 16, 2026", title: "Claude Opus 4.7", stage: "Opus Tier", ev: "Observed",
+      prob: "Developers needed finer top-end control over quality vs. latency and spend.",
+      built: "Unchanged $5/$25 per 1M tokens; introduced the xhigh effort level.",
+      why: "Paired with Managed Agents (Apr 8) to let teams dial reasoning effort per workflow." },
+    { id: "m-opus-48", tier: "opus", y: 2026, m: 5, d: 28, price: 5, outPrice: 25, date: "May 28, 2026", title: "Claude Opus 4.8", stage: "Opus Tier", ev: "Measured",
+      prob: "Automated code audits still risked silently skipping subtle flaws.",
+      built: "Unchanged $5/$25; ~4× less likely than Opus 4.7 to leave code flaws unremarked.",
+      why: "Also became the safe fallback target for Fable 5's risky-request router (Jun '26)." },
+    { id: "m-opus-5", tier: "opus", y: 2026, m: 7, d: 24, price: 5, outPrice: 25, date: "Jul 24, 2026", title: "Claude Opus 5", stage: "Opus Tier", ev: "Observed",
+      prob: "Teams wanted near-Fable 5 quality without paying $10/$50 list rates.",
+      built: "$5/$25 per 1M tokens — close to Fable 5 capability at half the cost.",
+      why: "Reinforced Anthropic's positioning of Opus as the everyday flagship workhorse." },
+    { id: "m-opus-55", tier: "opus", y: 2026, m: 9, d: 22, price: 4, outPrice: 20, date: "Sep 22, 2026", title: "Claude Opus 5.5", stage: "Opus Tier", ev: "Measured",
+      prob: "Proactive VM agents (Duet) demanded faster, cheaper flagship inference.",
+      built: "$4/$20 per 1M tokens (-73% vs 3 Opus, 40% cheaper than Opus 5, 30% faster). Terminal-Bench 4.0: 66.4% vs GPT-6 Astra 57.9%.",
+      why: "Became the default engine for proactive background agents like Claude Duet." },
+
+    { id: "m-sonnet-3", tier: "sonnet", y: 2024, m: 3, d: 4, price: 3, outPrice: 15, date: "Mar 4, 2024", title: "Claude 3 Sonnet", stage: "Sonnet Tier · Balanced Workhorse", ev: "Observed",
+      prob: "Production apps needed balanced speed, vision, and accuracy below $15/1M.",
+      built: "Launched at $3/$15 per 1M tokens with 200K context and vision.",
+      why: "Held the $3/$15 price anchor for over two years (Mar '24 – Feb '26)." },
+    { id: "m-sonnet-35", tier: "sonnet", y: 2024, m: 6, d: 20, price: 3, outPrice: 15, date: "Jun 20, 2024", title: "Claude 3.5 Sonnet", stage: "Sonnet Tier · Coding Inflection", ev: "Measured",
+      prob: "Developers wanted flagship coding accuracy at mid-tier speed and cost.",
+      built: "$3/$15 per 1M tokens; 64% on internal agentic coding eval (vs 38% Opus 3) at 2× speed.",
+      why: "Breakout developer model that accelerated enterprise migration from GPT-4." },
+    { id: "m-sonnet-35u", tier: "sonnet", y: 2024, m: 10, d: 22, price: 3, outPrice: 15, date: "Oct 22, 2024", title: "Claude 3.5 Sonnet (Upgraded)", stage: "Sonnet Tier", ev: "Measured",
+      prob: "Non-API apps required reliable pixel-level desktop GUI control.",
+      built: "$3/$15 per 1M tokens; 49.0% SWE-bench Verified, 14.9% OSWorld (vs 7.8% next-best). Unlocked Computer Use beta.",
+      why: "Proved mid-tier pricing could carry frontier agentic benchmarks." },
+    { id: "m-sonnet-37", tier: "sonnet", y: 2025, m: 2, d: 24, price: 3, outPrice: 15, date: "Feb 24, 2025", title: "Claude 3.7 Sonnet", stage: "Sonnet Tier", ev: "Observed",
+      prob: "Complex coding tasks needed multi-step reasoning without always losing instant latency.",
+      built: "$3/$15 per 1M tokens; first hybrid reasoning model with visible thinking budget. Shipped with Claude Code Preview.",
+      why: "Kickstarted Anthropic's terminal coding-agent flywheel." },
+    { id: "m-sonnet-4", tier: "sonnet", y: 2025, m: 5, d: 22, price: 3, outPrice: 15, date: "May 22, 2025", title: "Claude Sonnet 4", stage: "Sonnet Tier", ev: "Measured",
+      prob: "Agentic loops needed stronger tool adherence at $3/$15 economics.",
+      built: "$3/$15 per 1M tokens; 72.7% SWE-bench Verified (vs o3 69.1%, Gemini 2.5 Pro 63.2%, GPT-4.1 54.6%).",
+      why: "Powered Claude Code GA and the new server-side API agent primitives." },
+    { id: "m-sonnet-45", tier: "sonnet", y: 2025, m: 9, d: 29, price: 3, outPrice: 15, date: "Sep 29, 2025", title: "Claude Sonnet 4.5", stage: "Sonnet Tier", ev: "Measured",
+      prob: "Desktop delegation still failed too often to ship to non-coders.",
+      built: "$3/$15 per 1M tokens; 77.2% SWE-bench Verified, 61.4% OSWorld (4.1× jump from 14.9%). Shipped with Agent SDK.",
+      why: "Crossed the reliability threshold making Claude Cowork viable four months later." },
+    { id: "m-sonnet-46", tier: "sonnet", y: 2026, m: 2, d: 17, price: 3, outPrice: 15, date: "Feb 17, 2026", title: "Claude Sonnet 4.6", stage: "Sonnet Tier", ev: "Measured",
+      prob: "Mid-tier models needed to absorb workloads previously routed to Opus 4.5.",
+      built: "$3/$15 per 1M tokens; preferred over Opus 4.5 in 59% of comparisons (Anthropic-reported).",
+      why: "Compressed the cost-vs-intelligence gap between Sonnet and the prior Opus flagship." },
+    { id: "m-sonnet-5", tier: "sonnet", y: 2026, m: 6, d: 30, price: 2, outPrice: 10, date: "Jun 30, 2026", title: "Claude Sonnet 5", stage: "Sonnet Tier · Price Cut", ev: "Observed",
+      prob: "Competitive mid-tier pricing squeezed the 2024–2025 $3/$15 floor.",
+      built: "Cut 33% to $2/$10 per 1M tokens.",
+      why: "Expanded economic headroom for scaled enterprise workflows." },
+    { id: "m-sonnet-55", tier: "sonnet", y: 2026, m: 9, d: 28, price: 2, outPrice: 10, date: "Sep 28, 2026", title: "Claude Sonnet 5.5", stage: "Sonnet Tier", ev: "Measured",
+      prob: "Teams needed strong terminal execution below Opus pricing.",
+      built: "$2/$10 per 1M tokens; 70.6% on Terminal-Bench 4.0.",
+      why: "Anchors the middle rung of the Auto Model Router stack." },
+
+    { id: "m-haiku-3", tier: "haiku", y: 2024, m: 3, d: 13, price: 0.25, outPrice: 1.25, date: "Mar 13, 2024", title: "Claude 3 Haiku", stage: "Haiku Tier · Fast & Low-Cost", ev: "Observed",
+      prob: "High-volume classification and chat apps needed sub-dollar multimodal inference.",
+      built: "Launched at $0.25/$1.25 per 1M tokens with 200K context and vision.",
+      why: "Set the ultra-cheap baseline before the Nov '24 capability repricing." },
+    { id: "m-haiku-35", tier: "haiku", y: 2024, m: 11, d: 4, price: 1, outPrice: 5, date: "Oct 22 / Nov 4, 2024", title: "Claude 3.5 Haiku", stage: "Haiku Tier · 4× Price Hike", ev: "Observed",
+      prob: "New Haiku approached prior Opus-class performance, creating internal margin inversion.",
+      built: "Repriced 4× upward to $1/$5 per 1M tokens ('to reflect its increase in intelligence').",
+      why: "Rare upward repricing experiment — later reversed by 90% in Haiku 5.5." },
+    { id: "m-haiku-45", tier: "haiku", y: 2025, m: 10, d: 15, price: 1, outPrice: 5, date: "Oct 15, 2025", title: "Claude Haiku 4.5", stage: "Haiku Tier", ev: "Observed",
+      prob: "Subagents and rapid Skills pipelines needed fresher intelligence at $1/$5.",
+      built: "$1/$5 per 1M tokens, launched the day before Agent Skills.",
+      why: "Served as the high-speed worker tier across 2025–2026." },
+    { id: "m-haiku-55", tier: "haiku", y: 2026, m: 10, d: 7, price: 0.1, outPrice: 0.5, date: "Oct 7, 2026", title: "Claude Haiku 5.5", stage: "Haiku Tier · -90% Reset", ev: "Observed",
+      prob: "Continuous background polling, subagent verification, and open-weight rivals crushed tolerance for $1 input costs.",
+      built: "Slashed 90% to $0.10/$0.50 per 1M tokens (for prompts ≤100K tokens).",
+      why: "Opened an 80× price spread vs. Fable 5.2 ($8/$40), directly making Auto Model Router essential." }
+  ];
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  function sEl(tag, attrs = {}, parent = null) {
+    const n = document.createElementNS(svgNS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  const vp2Layer = document.getElementById("vp2-series-layer");
+  ["fable", "opus", "sonnet", "haiku"].forEach(tier => {
+    const meta = TIER_META[tier];
+    const pts = MODELS.filter(m => m.tier === tier);
+    const gSeries = sEl("g", { class: "p-series", "data-tier": tier }, vp2Layer);
+    let d = "";
+    pts.forEach((p, idx) => {
+      const px = dateToX(p.y, p.m, p.d);
+      const py = priceToY(p.price);
+      if (idx === 0) d += `M ${px} ${py}`;
+      else d += ` L ${px} ${priceToY(pts[idx - 1].price)} L ${px} ${py}`;
+    });
+    d += ` L ${END_X} ${priceToY(pts[pts.length - 1].price)}`;
+    sEl("path", { d, fill: "none", stroke: meta.color, "stroke-width": 2.8, "stroke-linejoin": "round", "stroke-linecap": "round" }, gSeries);
+
+    pts.forEach(p => {
+      const px = dateToX(p.y, p.m, p.d);
+      const py = priceToY(p.price);
+      const dotG = sEl("g", {
+        class: "p-dot", tabindex: "0", role: "button", "data-model-id": p.id,
+        "aria-label": `${p.title} (${p.date}): $${p.price}/$${p.outPrice} per 1M tokens`
+      }, gSeries);
+      sEl("circle", { cx: px, cy: py, r: 10, fill: "transparent" }, dotG);
+      sEl("circle", { class: "p-dot-main", cx: px, cy: py, r: 5, fill: meta.color, stroke: "#FFFFFF", "stroke-width": 1.8 }, dotG);
+      dotG.addEventListener("mouseenter", e => showTooltip(e, p, meta.label));
+      dotG.addEventListener("mousemove", e => positionTooltip(e.clientX, e.clientY));
+      dotG.addEventListener("mouseleave", hideTooltip);
+      const idx = MODELS.indexOf(p);
+      dotG.addEventListener("click", () => openDrawer(idx, dotG));
+      dotG.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(idx, dotG); } });
+    });
+  });
+
+  // Independent tier filter pills for P1 and P2
+  document.querySelectorAll(".tier-filter-group").forEach(group => {
+    const target = group.dataset.filterTarget;
+    const svgEl = document.getElementById(target === "p1" ? "vp1-svg" : "vp2-svg");
+    const btns = Array.from(group.querySelectorAll(".tier-btn"));
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tier = btn.dataset.tier;
+        btns.forEach(b => b.classList.toggle("active", b === btn));
+        svgEl.querySelectorAll(".p-series").forEach(el => {
+          el.classList.toggle("is-dimmed", tier !== "all" && el.dataset.tier !== tier);
+        });
+        const spread = svgEl.querySelector(".p-spread");
+        if (spread) spread.style.opacity = tier === "all" ? "1" : "0.18";
+      });
+    });
+  });
+
+  // Tooltip & Drawer
+  const tooltip = document.getElementById("ca-tooltip");
+  const ttMeta = document.getElementById("ca-tt-meta");
+  const ttTitle = document.getElementById("ca-tt-title");
+  const ttSummary = document.getElementById("ca-tt-summary");
+  function positionTooltip(x0, y0) {
+    const pad = 14, w = tooltip.offsetWidth || 300, h = tooltip.offsetHeight || 110;
+    let x = x0 + 16, y = y0 - h / 2;
+    if (x + w > window.innerWidth - pad) x = x0 - w - 16;
+    if (x < pad) x = pad;
+    if (y + h > window.innerHeight - pad) y = window.innerHeight - h - pad;
+    if (y < pad) y = pad;
+    tooltip.style.left = x + "px"; tooltip.style.top = y + "px";
+  }
+  function showTooltip(e, item, tag) {
+    ttMeta.textContent = `${item.date} · $${item.price}/$${item.outPrice} · ${tag}`;
+    ttTitle.textContent = item.title;
+    ttSummary.textContent = item.why;
+    tooltip.classList.add("visible");
+    tooltip.setAttribute("aria-hidden", "false");
+    positionTooltip(e.clientX, e.clientY);
+  }
+  function hideTooltip() { tooltip.classList.remove("visible"); tooltip.setAttribute("aria-hidden", "true"); }
+
+  let drIdx = -1, lastEl = null;
+  const backdrop = document.getElementById("ca-drawer-backdrop");
+  const drTop = document.getElementById("ca-dr-top");
+  const drClose = document.getElementById("ca-dr-close");
+  const drPrev = document.getElementById("ca-dr-prev");
+  const drNext = document.getElementById("ca-dr-next");
+  const drPos = document.getElementById("ca-dr-pos");
+  function renderDrawer() {
+    if (drIdx < 0 || drIdx >= MODELS.length) return;
+    const it = MODELS[drIdx], meta = TIER_META[it.tier];
+    drTop.style.borderLeftColor = meta.color;
+    document.getElementById("ca-dr-eyebrow").textContent = it.stage;
+    document.getElementById("ca-dr-title").textContent = it.title;
+    document.getElementById("ca-dr-date").textContent = `${it.date} · API List Price: $${it.price} in / $${it.outPrice} out per 1M tokens`;
+    document.getElementById("ca-dr-badges").innerHTML = `<span class="ca-badge ${meta.badgeClass}">${meta.label}</span><span class="ca-badge ${it.ev === "Measured" ? "ca-b-measured" : "ca-b-observed"}">${it.ev}</span>`;
+    document.getElementById("ca-dr-prob").textContent = it.prob;
+    document.getElementById("ca-dr-built").textContent = it.built;
+    document.getElementById("ca-dr-why").textContent = it.why;
+    drPrev.disabled = drIdx === 0;
+    drNext.disabled = drIdx === MODELS.length - 1;
+    drPos.textContent = `${drIdx + 1} / ${MODELS.length} priced models`;
+  }
+  function openDrawer(idx, trigger) { hideTooltip(); lastEl = trigger || document.activeElement; drIdx = idx; renderDrawer(); backdrop.classList.add("open"); drClose.focus(); }
+  function closeDrawer() { backdrop.classList.remove("open"); if (lastEl && typeof lastEl.focus === "function") { lastEl.focus(); lastEl = null; } }
+  drClose.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
+  drPrev.addEventListener("click", () => { if (drIdx > 0) { drIdx--; renderDrawer(); } });
+  drNext.addEventListener("click", () => { if (drIdx < MODELS.length - 1) { drIdx++; renderDrawer(); } });
+  window.addEventListener("keydown", e => {
+    if (!backdrop.classList.contains("open")) return;
+    if (e.key === "Escape") closeDrawer();
+    if (e.key === "ArrowLeft" && drIdx > 0) { drIdx--; renderDrawer(); }
+    if (e.key === "ArrowRight" && drIdx < MODELS.length - 1) { drIdx++; renderDrawer(); }
+  });
+})();
+</script>
+</body>
+</html>
