@@ -372,20 +372,22 @@
   .b-dot:hover circle.b-ring, .b-dot:focus-visible circle.b-ring { opacity: .34; }
   .b-dot:focus-visible { outline: none; }
   .mi-card { background: #fff; border: 1px solid #E5E2DC; border-radius: 14px; padding: 20px 24px 18px; box-shadow: 0 1px 3px rgba(15,23,42,.05); margin-bottom: 20px; }
-  .mi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-  .mi-item { background: #FAF9F7; border: 1px solid #E5E2DC; border-radius: 10px; padding: 14px 14px 13px; border-top: 3.5px solid var(--coral); display: flex; flex-direction: column; gap: 6px; }
-  .mi-item.teal { border-top-color: var(--teal); background: #F8FEFC; }
-  .mi-item.blue { border-top-color: var(--blue); background: #F8FBFF; }
-  .mi-item.purple { border-top-color: var(--purple); background: #FBFAFF; }
-  .mi-item.navy { border-top-color: #0F172A; background: #F8FAFC; }
-  .mi-stat { font-size: 15.5px; font-weight: 850; color: #0F172A; letter-spacing: -.015em; line-height: 1.15; }
-  .mi-kicker { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748B; }
-  .mi-item h3 { margin: 0; font-size: 13.4px; font-weight: 800; color: #1C1917; line-height: 1.28; }
-  .mi-item p { margin: 0; font-size: 12.1px; color: #334155; line-height: 1.48; }
-  .mi-item code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: #fff; border: 1px solid #E2E8F0; border-radius: 4px; padding: 0 3px; color: #0F172A; }
+  .mi-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  .mi-item { background: #FAF9F7; border: 1px solid #E5E2DC; border-left: 4px solid var(--coral); border-radius: 10px; padding: 14px 18px; display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 22px; row-gap: 3px; align-items: baseline; }
+  .mi-item.teal { border-left-color: var(--teal); background: #F8FEFC; }
+  .mi-item.blue { border-left-color: var(--blue); background: #F8FBFF; }
+  .mi-item.purple { border-left-color: var(--purple); background: #FBFAFF; }
+  .mi-item.navy { border-left-color: #0F172A; background: #F8FAFC; }
+  .mi-kicker { grid-column: 1; grid-row: 1; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748B; }
+  .mi-stat { grid-column: 1; grid-row: 2; font-size: 16.5px; font-weight: 850; color: #0F172A; letter-spacing: -.015em; line-height: 1.2; }
+  .mi-item h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 14px; font-weight: 800; color: #1C1917; line-height: 1.3; }
+  .mi-item p { grid-column: 2; grid-row: 2; margin: 0; font-size: 12.8px; color: #334155; line-height: 1.5; }
+  .mi-item code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.2px; background: #fff; border: 1px solid #E2E8F0; border-radius: 4px; padding: 0 4px; color: #0F172A; }
   .mi-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid #E5E2DC; font-size: 11.6px; color: #64748B; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
-  @media (max-width: 1180px) { .mi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 780px) { .mi-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 780px) {
+    .mi-item { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+    .mi-kicker, .mi-stat, .mi-item h3, .mi-item p { grid-column: 1; grid-row: auto; }
+  }
 
   /* Visual 02 series dimming */
   .v2-svg .v2-series { transition: opacity .18s ease; }
@@ -483,14 +485,15 @@
   }
   .ca-ctx-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
   .ca-ctx-item {
     background: #f8fafc;
     border: 1px solid #E2E8F0;
+    border-left: 4px solid #1E293B;
     border-radius: 10px;
-    padding: 14px 15px;
+    padding: 14px 18px;
   }
   .ca-ctx-item h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.3; }
   .ca-ctx-item p { margin: 0; font-size: 12.8px; color: #334155; line-height: 1.5; }
